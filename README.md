@@ -32,6 +32,7 @@ A single scrolling page plus one photo-album page, in plain HTML, CSS and JavaSc
 - **Photos:** add `park-21.jpg` (1200 px wide) and `park-21-600.jpg` to `Images/album`, add a caption `a_park_21` to each language in `translations.js` (English goes in the `EN` block), and raise `count` in `ALBUMS` in `main.js`. Add the same photo to `album-park.html`.
 - **New document:** add a row to the table in `#materials`, newest first (there's a commented example), and put the file in `/Documents`. Delete the "Documents will be posted here" row once the first document is added.
 - **Text changes:** change the English in `index.html` and the matching key in `translations.js` for each language.
+- **Publishing a change:** the CSS and JS links end in `?v=4`. Raise the number in both HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
 
 ## Before launch
 

@@ -352,10 +352,8 @@ button { cursor: pointer; }
 /* markers, shared by chart, list and key */
 .key--meeting, .ti--meeting::before { width: 13px; height: 11px; background: var(--black); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .key--doc, .ti--doc::before {
-  width: 13px; height: 13px;
-  background:
-    linear-gradient(45deg, transparent calc(50% - 1.2px), var(--black) calc(50% - 1.2px), var(--black) calc(50% + 1.2px), transparent calc(50% + 1.2px)),
-    linear-gradient(-45deg, transparent calc(50% - 1.2px), var(--black) calc(50% - 1.2px), var(--black) calc(50% + 1.2px), transparent calc(50% + 1.2px));
+  width: 13px; height: 13px; background: var(--black);
+  clip-path: polygon(14% 0, 50% 36%, 86% 0, 100% 14%, 64% 50%, 100% 86%, 86% 100%, 50% 64%, 14% 100%, 0 86%, 36% 50%, 0 14%);
 }
 .key--gather, .ti--gather::before {
   width: 18px; height: 18px; border-radius: 50%; background: var(--d-coral); border: 2px solid var(--cream);
