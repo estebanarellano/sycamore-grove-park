@@ -1,6 +1,6 @@
 /* Sycamore Grove Park & Ramona Hall Master Plan: page behavior.
    No libraries. The page reads fine without this file; it adds the menu, language switching,
-   the timeline layout, the highlighted values, the map switch and the forms. */
+   the timeline layout, the map switch, the photo window and the forms. */
 
 /* ---------- Settings ----------
    FORM_ENDPOINT: the Google Apps Script web app URL RAP uses for the sister sites' forms.
@@ -88,36 +88,14 @@ var SITE_ID = 'sgv';
     if (langList) langList.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-lang') === LANG ? 'true' : 'false'); });
     try { localStorage.setItem('sgv-lang', LANG); } catch (e) { /* storage unavailable */ }
 
-    activeTerm = null; showTip(null);
     drawTimeline();
+    renderPhoto();
   }
   if (langList) langList.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); setLangMenu(false); langBtn.focus(); });
   });
 
-  /* ---------- Opening: highlighted values ---------- */
-  var values = document.querySelector('.landing__values');
-  var tip = document.getElementById('value-tip');
-  var tipText = tip && tip.querySelector('.landing__tip-text');
-  var activeTerm = null;
-  function showTip(key) {
-    if (!tipText) return;
-    tipText.textContent = key ? t('tip_' + key) : (T[LANG] && T[LANG].tip_default) || original(tipText, 'Text');
-    tip.classList.toggle('is-active', !!key);
-  }
-  if (values) {
-    values.addEventListener('click', function (e) {
-      var b = e.target.closest('.term'); if (!b) return;
-      var key = b.getAttribute('data-tip');
-      activeTerm = activeTerm === key ? null : key;
-      values.querySelectorAll('.term').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-tip') === activeTerm ? 'true' : 'false'); });
-      showTip(activeTerm);
-    });
-    values.addEventListener('mouseover', function (e) { var b = e.target.closest('.term'); if (b) showTip(b.getAttribute('data-tip')); });
-    values.addEventListener('mouseout', function (e) { if (e.target.closest('.term')) showTip(activeTerm); });
-  }
-
-  /* ---------- Map: Today / Historic ---------- */
+  /* ---------- Map: Current / Past ---------- */
   document.querySelectorAll('.seg [data-view]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var view = btn.getAttribute('data-view');
@@ -125,6 +103,89 @@ var SITE_ID = 'sgv';
       document.querySelectorAll('[data-view-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-view-panel') !== view; });
     });
   });
+  /* pointing at a name in the list lights up its number on the map */
+  document.querySelectorAll('.map__key li[data-pin]').forEach(function (li) {
+    function hot(on) {
+      var pin = document.querySelector('.map__pins [data-pin="' + li.getAttribute('data-pin') + '"]');
+      if (pin) pin.classList.toggle('is-hot', on);
+    }
+    li.addEventListener('mouseenter', function () { hot(true); });
+    li.addEventListener('mouseleave', function () { hot(false); });
+  });
+
+  /* ---------- Photo window ----------
+     Opens over the page instead of a new tab. Drag it by its top bar; it stays open while you scroll.
+     To add photos, add files to Images/album (park-21.jpg and park-21-600.jpg) and a caption (a_park_21) in translations.js. */
+  var ALBUMS = { park: { count: 20, path: 'Images/album/park-', caption: 'a_park_' } };
+  var win = document.getElementById('photo-win');
+  var photo = { album: null, i: 0, trigger: null, moved: false };
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function renderPhoto() {
+    if (!win || win.hidden || !photo.album) return;
+    var a = ALBUMS[photo.album], n = pad(photo.i + 1);
+    var img = win.querySelector('.photo-win__stage img');
+    img.srcset = a.path + n + '-600.jpg 600w, ' + a.path + n + '.jpg 1200w';
+    img.sizes = '(max-width: 600px) 94vw, 560px';
+    img.src = a.path + n + '-600.jpg';
+    win.querySelector('.photo-win__count').textContent = (photo.i + 1) + ' / ' + a.count;
+    win.querySelector('.photo-win__cap').textContent = t(a.caption + n);
+    var next = new Image(); next.src = a.path + pad((photo.i + 1) % a.count + 1) + '-600.jpg';
+  }
+  function stepPhoto(d) { var c = ALBUMS[photo.album].count; photo.i = (photo.i + d + c) % c; renderPhoto(); }
+  function placeWin(x, y) {
+    var w = win.offsetWidth, h = win.offsetHeight;
+    var maxX = Math.max(8, window.innerWidth - w - 8), maxY = Math.max(8, window.innerHeight - h - 8);
+    win.style.left = Math.min(Math.max(8, x), maxX) + 'px';
+    win.style.top = Math.min(Math.max(8, y), maxY) + 'px';
+  }
+  function openPhotos(album, trigger) {
+    if (!win || !ALBUMS[album]) return false;
+    var reopen = !win.hidden && photo.album === album;
+    photo.album = album; photo.trigger = trigger;
+    if (!reopen) photo.i = 0;
+    win.hidden = false;
+    renderPhoto();
+    if (!photo.moved) placeWin((window.innerWidth - win.offsetWidth) / 2, Math.max(80, (window.innerHeight - win.offsetHeight) / 2));
+    win.querySelector('[data-photo="next"]').focus({ preventScroll: true });
+    return true;
+  }
+  function closePhotos() {
+    if (!win || win.hidden) return;
+    win.hidden = true;
+    if (photo.trigger) photo.trigger.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-album]').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (openPhotos(a.getAttribute('data-album'), a)) e.preventDefault(); });
+  });
+  if (win) {
+    win.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-photo]'); if (!b) return;
+      var act = b.getAttribute('data-photo');
+      if (act === 'prev') stepPhoto(-1); else if (act === 'next') stepPhoto(1); else closePhotos();
+    });
+    win.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { stepPhoto(-1); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { stepPhoto(1); e.preventDefault(); }
+      else if (e.key === 'Escape') { closePhotos(); e.preventDefault(); }
+    });
+    /* drag by the top bar */
+    var bar = win.querySelector('.photo-win__bar'), drag = null;
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button') || e.button > 0) return;
+      var r = win.getBoundingClientRect();
+      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+      bar.setPointerCapture(e.pointerId); win.classList.add('is-dragging'); e.preventDefault();
+    });
+    bar.addEventListener('pointermove', function (e) { if (drag) { placeWin(e.clientX - drag.dx, e.clientY - drag.dy); photo.moved = true; } });
+    function endDrag() { drag = null; win.classList.remove('is-dragging'); }
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+    /* swipe on touch screens */
+    var stage = win.querySelector('.photo-win__stage'), sx = null;
+    stage.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') sx = e.clientX; });
+    stage.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 40) stepPhoto(e.clientX < sx ? 1 : -1); sx = null; });
+    window.addEventListener('resize', function () { if (!win.hidden) placeWin(win.offsetLeft, win.offsetTop); });
+  }
 
   /* ---------- Timeline ----------
      Every item carries its own date (data-at, or data-from and data-to).

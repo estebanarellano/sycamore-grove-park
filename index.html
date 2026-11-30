@@ -13,7 +13,7 @@
   <!-- Figtree stands in for CircularXX until the RAP font files are added to /Fonts. Remove these three lines then. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.className += ' js';</script>
 </head>
@@ -135,24 +135,23 @@
   <section class="screen screen--cream landing" id="intro" aria-labelledby="intro-title">
     <div class="wrap landing__grid">
       <div class="landing__text">
-        <p class="landing__kicker" data-i18n="intro_kicker">We are working in community to develop</p>
-        <h1 class="landing__title" id="intro-title" data-i18n="intro_title">a shared vision for Sycamore Grove Park &amp; Ramona Hall Community Center,</h1>
-        <p class="landing__values" data-i18n-html="intro_values">where <span class="tw"><button type="button" class="term" data-tip="stability" aria-controls="value-tip" aria-pressed="false">neighborhood stability</button>,</span> <span class="tw"><button type="button" class="term" data-tip="climate" aria-controls="value-tip" aria-pressed="false">climate resilience</button>,</span> <span class="tw"><button type="button" class="term" data-tip="access" aria-controls="value-tip" aria-pressed="false">accessibility</button>,</span> <span class="tw"><button type="button" class="term" data-tip="celebration" aria-controls="value-tip" aria-pressed="false">celebration</button>,</span> <span class="tw"><button type="button" class="term" data-tip="play" aria-controls="value-tip" aria-pressed="false">play</button>,</span> and <span class="tw"><button type="button" class="term" data-tip="connect" aria-controls="value-tip" aria-pressed="false">connectivity</button></span> shape the future of this place.</p>
-        <p class="landing__tip" id="value-tip" aria-live="polite"><span class="landing__tip-text" data-i18n="tip_default">Tap or hover over a highlighted word to see what it means here.</span></p>
-
-        <div class="save">
-          <span class="stamp" data-i18n="stamp">Save the date</span>
-          <p class="save__text"><strong data-i18n="gathering_1">Public Gathering #1</strong> <time datetime="2027-02-20T13:00" data-i18n="gathering_1_date">Saturday, February 20, 2027 · 1 PM</time></p>
-        </div>
+        <h1 class="sr-only" id="intro-title" data-i18n="site_name">Sycamore Grove Park &amp; Ramona Hall Master Plan</h1>
+        <p class="landing__lead" data-i18n-html="intro_lead">We are working in community to develop a shared vision for <strong>Sycamore Grove Park &amp; Ramona Hall Community Center</strong>, where neighborhood stability, climate resilience, accessibility, celebration, play, and connectivity shape the future of this place.</p>
       </div>
       <figure class="landing__photo">
         <img src="Images/landing-grove-1200.jpg"
              srcset="Images/landing-grove-700.jpg 700w, Images/landing-grove-1200.jpg 1200w"
-             sizes="(min-width: 900px) 40vw, 100vw"
+             sizes="(min-width: 900px) 36vw, 80vw"
              width="1200" height="1500"
              alt="Sycamores leaning over the lawn at Sycamore Grove Park."
              data-i18n-alt="alt_landing"
              fetchpriority="high">
+        <!-- Save the date: links down to Get Involved, where the details are -->
+        <a class="stamp" href="#involved">
+          <span class="stamp__top" data-i18n="stamp">Save the date!</span>
+          <span class="stamp__what" data-i18n="gathering_1">Public Gathering #1</span>
+          <time class="stamp__when" datetime="2027-02-20" data-i18n="gathering_1_short">Sat, Feb 20, 2027</time>
+        </a>
       </figure>
     </div>
   </section>
@@ -162,76 +161,91 @@
     <div class="wrap park__grid">
       <div class="park__text">
         <h2 class="sec-title" id="park-title"><span data-i18n="sec_park">The Park</span><span class="sec-num" aria-hidden="true">01</span></h2>
-        <p class="statement" data-i18n="park_1">One of Los Angeles&rsquo; oldest city parks, on the ancestral land of the Tongva people.</p>
-        <p class="statement statement--sub" data-i18n="park_2">Its sycamores grew along North Branch Creek, which was buried over the 20th century.</p>
-
-        <ul class="albums">
-          <li>
-            <a class="album-card" href="album-park.html" target="_blank" rel="noopener">
-              <img src="Images/cover-park-600.jpg" width="600" height="400" alt="" loading="lazy">
-              <span class="album-card__text">
-                <span class="album-card__title" data-i18n="album_park">The park today</span>
-                <span class="album-card__meta"><span data-i18n="album_park_count">20 photos</span> · <span data-i18n="new_tab">opens in a new tab</span> <span aria-hidden="true">&nearr;</span></span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="album-card" href="album-picnic.html" target="_blank" rel="noopener">
-              <img src="Images/cover-picnic-600.jpg" width="600" height="400" alt="" loading="lazy">
-              <span class="album-card__text">
-                <span class="album-card__title" data-i18n="album_picnic">Picnic in the park, June 2026</span>
-                <span class="album-card__meta"><span data-i18n="album_picnic_count">13 photos</span> · <span data-i18n="new_tab">opens in a new tab</span> <span aria-hidden="true">&nearr;</span></span>
-              </span>
-            </a>
-          </li>
-        </ul>
+        <p data-i18n="park_text_1">Sycamore Grove is a beloved community park with a long history of serving Highland Park residents. It is one of Los Angeles&rsquo; oldest city parks. It is a valued site for celebration, exercise, and play. After more than 120 years as an official Los Angeles City Park&mdash;and many more as ancestral land of the Tongva people&mdash;the park is ready for a new vision that taps its full potential for the community and nature.</p>
+        <p data-i18n="park_text_2">The park is a critical connection to the Arroyo Seco watershed. While the park&rsquo;s namesake Sycamores have long provided cool shade for residents, they thrive in a moist environment originally created by North Branch Creek. Over the 20th century, this tributary was buried and eventually redirected to the municipal stormwater system because of high contaminant levels. Ramona Hall has not been upgraded since 1999, and reviving the creek and modernizing the park&rsquo;s amenities could help many future generations continue to enjoy this unique spot.</p>
       </div>
 
-      <figure class="map" aria-labelledby="map-title">
-        <div class="map__bar">
-          <p class="label" id="map-title" data-i18n="map_title">Map of the park</p>
-          <div class="seg" role="group" aria-label="Map view" data-i18n-aria="map_view">
-            <button type="button" aria-pressed="true" data-view="today" data-i18n="map_today">Today</button>
-            <button type="button" aria-pressed="false" data-view="past" data-i18n="map_past">Historic</button>
-          </div>
-        </div>
-        <div class="map__body">
-          <div class="map__frame" data-view-panel="today">
-            <img src="Images/park-map-900.jpg"
-                 srcset="Images/park-map-900.jpg 900w, Images/park-map-1600.jpg 1600w"
-                 sizes="(min-width: 900px) 40vw, 100vw"
-                 width="900" height="900" loading="lazy"
-                 alt="Aerial map of Sycamore Grove Park, a long, narrow park between Figueroa Street and the Arroyo Seco Parkway. Numbered places match the list."
-                 data-i18n-alt="alt_map">
-            <ul class="map__streets" aria-hidden="true">
-              <li class="map__street" style="--x:35.6%;--y:47%;--r:-64deg" data-i18n="m_figueroa">Figueroa St</li>
-              <li class="map__street" style="--x:52%;--y:67%;--r:-50deg" data-i18n="m_parkway">Arroyo Seco Parkway (SR 110)</li>
-              <li class="map__street map__street--water" style="--x:86%;--y:40%;--r:-58deg" data-i18n="m_arroyo">Arroyo Seco</li>
-              <li class="map__street" style="--x:90%;--y:66%;--r:0deg" data-i18n="m_debs">Debs Park</li>
-              <li class="map__street" style="--x:62%;--y:85%;--r:0deg" data-i18n-html="m_montecito">Montecito Heights<br>Recreation Center</li>
+      <!-- MAP: the team's aerials (Images/map-current-*.jpg, Images/map-1931-*.jpg) cropped to a circle.
+           The red outline and buildings are traced from their Project Map PDF (same 1728 x 1728 frame).
+           Labels and numbers are live text so they translate; move one by changing its --x / --y (percent of the image). -->
+      <div class="map" role="group" aria-labelledby="map-title">
+        <div class="map__circle">
+          <div class="map__view" data-view-panel="current">
+            <img src="Images/map-current-800.jpg"
+                 srcset="Images/map-current-800.jpg 800w, Images/map-current-1400.jpg 1400w"
+                 sizes="(min-width: 900px) 40vw, 92vw" width="1400" height="1400" loading="lazy"
+                 alt="Aerial map of Sycamore Grove Park today, a long, narrow park between Figueroa Street and the Arroyo Seco Parkway, outlined in red. Numbered buildings match the list."
+                 data-i18n-alt="alt_map_now">
+            <svg class="map__lines" viewBox="0 0 1728 1728" aria-hidden="true" focusable="false"><path class="map__edge" d="M352.7 1430.4L464.3 1487.5L474.1 1479.5L578.1 1552.8L650.1 1418.6L683.4 1435.0C683.4 1435.0 879.4 1059.6 900.7 1031.2C922.1 1002.7 1027.9 865.9 1075.0 817.0C1122.1 768.1 1406.4 440.7 1406.4 440.7L1377.9 415.0L1363.0 429.4L1036.7 192.1L948.7 204.5L744.3 952.1C744.3 952.1 694.1 1170.9 567.3 1246.1L429.8 1348.1C429.8 1348.1 397.2 1367.0 377.6 1393.1C358.1 1419.2 352.7 1430.4 352.7 1430.4"/><path class="map__bldg" d="M447.3 1357.0L498.8 1377.7L501.5 1369.9L521.7 1378.1L518.6 1387.7L529.5 1391.7L518.4 1420.6L522.1 1421.9L506.6 1464.8L424.1 1425.5L425.0 1424.1L419.3 1422.1L447.3 1357.0M894.7 888.3L894.7 888.3L911.6 892.7L897.0 945.6L879.9 940.5L884.3 925.0L873.4 922.1L877.9 904.1L889.5 907.0L894.7 888.3M1117.5 690.7L1103.7 678.0L1093.6 689.0L1107.5 701.7L1117.5 690.7M992.6 730.5L1006.5 707.8L994.5 700.5L980.6 723.1L992.6 730.5M985.7 741.7L1013.6 696.4L1005.9 691.7L978.0 737.0L985.7 741.7M1112.1 696.7L1100.9 686.5L1090.8 697.4L1102.0 707.7L1112.1 696.7M1132.6 674.4L1125.7 668.0L1086.7 710.7L1093.6 717.0L1132.6 674.4M976.0 853.3L963.8 842.1L946.3 861.3L958.5 872.5L976.0 853.3M980.6 723.1L976.2 720.4L976.3 712.6L982.9 702.1L989.8 697.5L994.6 700.4"/></svg>
+            <ul class="map__labels" aria-hidden="true">
+          <li class="map__label map__label--street" style="--x:46.73%;--y:34.81%;--r:-75.6deg" data-i18n="m_figueroa">Figueroa St</li>
+          <li class="map__label map__label--street" style="--x:48.9%;--y:70.31%;--r:-62.4deg" data-i18n="m_parkway">Arroyo Seco Parkway</li>
+          <li class="map__label map__label--water" style="--x:81.48%;--y:36.0%;--r:-48.1deg" data-i18n="m_arroyo_ch">Arroyo Seco (channelized)</li>
+          <li class="map__label" style="--x:14.73%;--y:39.93%" data-i18n-html="m_swmuseum">Southwest<br>Museum</li>
+          <li class="map__label map__label--metro map__label--minor" style="--x:10.2%;--y:67.6%" data-i18n-html="m_metro">LA Metro<br>SW Museum</li>
+          <li class="map__label" style="--x:24.45%;--y:66.87%" data-i18n="m_adobe">Casa de Adobe</li>
+          <li class="map__label" style="--x:58.19%;--y:87.33%" data-i18n-html="m_montecito">Montecito<br>Heights<br>Recreation<br>Center</li>
+          <li class="map__label" style="--x:77.0%;--y:83.51%" data-i18n-html="m_audubon">Audubon<br>Center</li>
+          <li class="map__label" style="--x:89.0%;--y:60.1%" data-i18n="m_debs">Debs Park</li>
             </ul>
-            <ol class="map__pins" aria-hidden="true">
-              <li style="--x:27.5%;--y:81.6%">1</li>
-              <li style="--x:51.7%;--y:53.1%">2</li>
-              <li style="--x:55.5%;--y:49.7%">3</li>
-              <li style="--x:57.4%;--y:41.5%">4</li>
-              <li style="--x:64.1%;--y:40.1%">5</li>
-              <li style="--x:65.3%;--y:51.3%">6</li>
-            </ol>
           </div>
-          <div class="map__frame map__frame--past" data-view-panel="past" hidden>
-            <p data-i18n="map_past_soon">Historic aerial photo to come.</p>
+          <div class="map__view" data-view-panel="past" hidden>
+            <img src="Images/map-1931-800.jpg"
+                 srcset="Images/map-1931-800.jpg 800w, Images/map-1931-1400.jpg 1400w"
+                 sizes="(min-width: 900px) 40vw, 92vw" width="1400" height="1400" loading="lazy"
+                 alt="Aerial photo of Sycamore Grove Park in 1931, outlined in red, with the railway along its eastern edge. Numbered places match the list."
+                 data-i18n-alt="alt_map_1931">
+            <svg class="map__lines" viewBox="0 0 1728 1728" aria-hidden="true" focusable="false"><path class="map__edge" d="M352.7 1430.4L464.3 1487.5L474.1 1479.5L578.1 1552.8L650.1 1418.6L683.4 1435.0C683.4 1435.0 879.4 1059.6 900.7 1031.2C922.1 1002.7 1027.9 865.9 1075.0 817.0C1122.1 768.1 1406.4 440.7 1406.4 440.7L1377.9 415.0L1363.0 429.4L1036.7 192.1L948.7 204.5L744.3 952.1C744.3 952.1 694.1 1170.9 567.3 1246.1L429.8 1348.1C429.8 1348.1 397.2 1367.0 377.6 1393.1C358.1 1419.2 352.7 1430.4 352.7 1430.4"/><path class="map__bldg" d="M889.7 894.3L889.7 894.3L906.6 898.7L892.0 951.6L874.9 946.5L879.3 931.0L868.4 928.1L872.9 910.1L884.5 913.0L889.7 894.3M1117.5 690.7L1103.7 678.0L1093.6 689.0L1107.5 701.7L1117.5 690.7M992.6 730.5L1006.5 707.8L994.5 700.5L980.6 723.1L992.6 730.5M1132.6 674.4L1125.7 668.0L1104.9 690.8L1111.8 697.1L1132.6 674.4M980.6 723.1L976.2 720.4L976.3 712.6L982.9 702.1L989.8 697.5L994.6 700.4"/><path class="map__bldg map__bldg--later" d="M447.3 1357.0L498.8 1377.7L501.5 1369.9L521.7 1378.1L518.6 1387.7L529.5 1391.7L518.4 1420.6L522.1 1421.9L506.6 1464.8L424.1 1425.5L425.0 1424.1L419.3 1422.1L447.3 1357.0M976.0 853.3L963.8 842.1L946.3 861.3L958.5 872.5L976.0 853.3"/></svg>
+            <ul class="map__labels" aria-hidden="true">
+          <li class="map__label map__label--street" style="--x:46.73%;--y:34.81%;--r:-75.6deg" data-i18n="m_figueroa">Figueroa St</li>
+          <li class="map__label map__label--street" style="--x:37.7%;--y:85.4%;--r:-63.0deg" data-i18n="m_railway">Union Pacific Railway</li>
+          <li class="map__label map__label--water" style="--x:81.94%;--y:30.12%;--r:-47.1deg" data-i18n="m_arroyo">Arroyo Seco</li>
+          <li class="map__label" style="--x:12.6%;--y:40.86%" data-i18n-html="m_swmuseum">Southwest<br>Museum</li>
+          <li class="map__label" style="--x:24.45%;--y:66.87%" data-i18n="m_adobe">Casa de Adobe</li>
+            </ul>
           </div>
-          <ol class="map__key">
-            <li data-i18n="p_ramona">Ramona Hall</li>
-            <li data-i18n="p_restrooms">Restrooms</li>
-            <li data-i18n="p_concession">Concession stand</li>
-            <li data-i18n="p_bandshell">Philip Sousa Bandshell</li>
-            <li data-i18n="p_maintenance">Maintenance building</li>
-            <li data-i18n="p_bridge">Pedestrian bridge</li>
+          <ol class="map__pins" aria-hidden="true">
+          <li data-pin="1" style="--x:21.27%;--y:78.3%">1</li>
+          <li data-pin="2" style="--x:57.58%;--y:56.08%">2</li>
+          <li data-pin="3" style="--x:61.11%;--y:51.71%">3</li>
+          <li data-pin="4" style="--x:58.51%;--y:37.21%">4</li>
+          <li data-pin="5" style="--x:67.85%;--y:42.45%">5</li>
+          <li data-pin="6" data-view-panel="past" hidden style="--x:57.20%;--y:21.35%">6</li>
           </ol>
         </div>
-      </figure>
+
+        <div class="map__side">
+          <p class="label" id="map-title" data-i18n="map_title">Map of the park</p>
+          <div class="seg" role="group" aria-label="Map view" data-i18n-aria="map_view">
+            <button type="button" aria-pressed="true" data-view="current" data-i18n="map_now">Current</button>
+            <button type="button" aria-pressed="false" data-view="past" data-i18n="map_1931">Past (1931)</button>
+          </div>
+          <ol class="map__key" data-view-panel="current">
+            <li data-pin="1" data-i18n="k_now_1">Ramona Hall &amp; Community Center</li>
+            <li data-pin="2" data-i18n="p_restrooms">Restrooms</li>
+            <li data-pin="3" data-i18n="p_concession">Concession Stand</li>
+            <li data-pin="4" data-i18n="p_bandshell">Sousa-Hiner Bandshell</li>
+            <li data-pin="5" data-i18n="p_maintenance">Maintenance Building</li>
+          </ol>
+          <ol class="map__key" data-view-panel="past" hidden>
+            <li data-pin="1" data-i18n="k_past_1">Ramona Parlour (b.1972)</li>
+            <li data-pin="2" data-i18n="k_past_2">Comfort Station (b.1925)</li>
+            <li data-pin="3" data-i18n="k_past_3">Concession Stand (b.1940)</li>
+            <li data-pin="4" data-i18n="k_past_4">Bandstand for Sycamore Grove (b.1921)</li>
+            <li data-pin="5" data-i18n="k_past_5">Maintenance Building (b.1927)</li>
+            <li data-pin="6" data-i18n="k_past_6">North Branch of the Arroyo Seco (channelized 19XX)</li>
+          </ol>
+
+          <!-- Opens the photo window on this page; without JavaScript it goes to the album page -->
+          <a class="album-card" href="album-park.html" data-album="park">
+            <img src="Images/cover-park-600.jpg" width="600" height="400" alt="" loading="lazy">
+            <span class="album-card__text">
+              <span class="album-card__title" data-i18n="album_park">The park today</span>
+              <span class="album-card__meta" data-i18n="album_park_count">20 photos</span>
+            </span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -241,9 +255,12 @@
       <div class="plan__head">
         <h2 class="sec-title" id="plan-title"><span data-i18n="sec_plan">The Plan</span><span class="sec-num" aria-hidden="true">02</span></h2>
         <p class="statement statement--dark" data-i18n="plan_1">A guidebook for the park&rsquo;s future, developed with the community over about two years.</p>
+        <p class="prelim"><span class="prelim__mark" aria-hidden="true">*</span><span data-i18n="tl_prelim">Preliminary timeline, subject to change</span></p>
       </div>
 
       <!-- TIMELINE: each item carries its own date. To move a deadline, change data-at (or data-from / data-to). The chart, the date labels and the "Today" line redraw themselves. -->
+      <p class="tl-hint" data-i18n="tl_swipe">Swipe sideways to see the whole timeline.</p>
+      <div class="tl-scroll">
       <div class="tl" id="timeline" data-from="2026-10-01" data-to="2028-11-01">
         <div class="tl__plot-head" aria-hidden="true">
           <div class="tl__phases">
@@ -316,39 +333,75 @@
           </li>
         </ol>
 
-        <div class="tl__foot">
-          <ul class="tl__key" aria-hidden="true">
-            <li><span class="key key--meeting"></span> <span data-i18n="key_meeting">Meeting</span></li>
-            <li><span class="key key--doc"></span> <span data-i18n="key_doc">Document</span></li>
-            <li><span class="key key--gather"></span> <span data-i18n="key_gather">Public gathering</span></li>
-            <li><span class="key key--final"></span> <span data-i18n="key_final">Final plan</span></li>
-          </ul>
-          <p class="tl__note" data-i18n="tl_note">Dates are approximate and may shift.</p>
-        </div>
+      </div>
+      </div>
+      <div class="tl__foot">
+        <ul class="tl__key" aria-hidden="true">
+          <li><span class="key key--meeting"></span> <span data-i18n="key_meeting">Meeting</span></li>
+          <li><span class="key key--doc"></span> <span data-i18n="key_doc">Document</span></li>
+          <li><span class="key key--gather"></span> <span data-i18n="key_gather">Public gathering</span></li>
+          <li><span class="key key--final"></span> <span data-i18n="key_final">Final plan</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="screen screen--cream steps-screen" aria-labelledby="steps-title">
-    <div class="wrap steps__grid">
-      <div>
-        <h2 class="sub-title" id="steps-title" data-i18n="steps_title">How it comes together</h2>
-        <ol class="steps">
-          <li><span class="steps__num">01</span><h3 data-i18n="step_1">Research &amp; Analysis</h3><p data-i18n="step_1_t">Studying the park&rsquo;s land, history, infrastructure, and ecology, and gathering first stories and concerns.</p></li>
-          <li><span class="steps__num">02</span><h3 data-i18n="step_2">Steering Committee &amp; Community Advisory Board</h3><p data-i18n="step_2_t">Two groups formed to guide the work, meeting throughout.</p></li>
-          <li><span class="steps__num">03</span><h3 data-i18n="step_3">Public Engagement</h3><p data-i18n="step_3_t">Three public gatherings, a community survey, and online feedback.</p></li>
-          <li><span class="steps__num">04</span><h3 data-i18n="step_4">Final Master Plan</h3><p data-i18n="step_4_t">Presented to the Board of Recreation and Park Commissioners for adoption.</p></li>
-          <li><span class="steps__num">05</span><h3 data-i18n="step_5">Environmental Impact Report</h3><p data-i18n="step_5_t">Prepared alongside the plan, under state environmental law (CEQA) and tribal consultation (AB&nbsp;52).</p></li>
+  <!-- PROCESS -> OUTCOME: the three phases on the timeline, explained, and what they produce -->
+  <section class="screen screen--cream process-screen" aria-labelledby="phases-title">
+    <div class="wrap process">
+      <div class="process__phases">
+        <h2 class="sub-title" id="phases-title" data-i18n="phases_title">The 3 phases of the master plan will include:</h2>
+        <ol class="phases">
+          <li>
+            <h3 data-i18n="phase_1_name">Discovery</h3>
+            <p data-i18n="phase_1_t">The team will study the park&rsquo;s land, history, infrastructure, and ecology through mapping, informal interviews, and archival research.</p>
+          </li>
+          <li>
+            <h3 data-i18n="phase_2_name">Engagement</h3>
+            <p data-i18n="phase_2_t">There will be a focused period of engagement, in which the design team will work collaboratively with the public to develop a shared vision for the park. The team will have 3 large public workshops at critical milestones:</p>
+            <ol class="workshops">
+              <li><span class="gather-mark" aria-hidden="true">1</span><p><strong data-i18n="tr_research">Research &amp; Analysis</strong></p></li>
+              <li><span class="gather-mark" aria-hidden="true">2</span><p><strong data-i18n="ws_2">Design Options</strong> <span data-i18n="ws_2_t">Based on initial feedback, the design team will present options to the public for feedback and review, to shape the overall direction of the park&rsquo;s future.</span></p></li>
+              <li><span class="gather-mark" aria-hidden="true">3</span><p><strong data-i18n="ti_draft_mp">Draft Master Plan</strong> <span data-i18n="ws_3_t">After reviewing design options, and getting input through focused conversations, the team will propose a phased plan for the park&rsquo;s future for public feedback.</span></p></li>
+            </ol>
+            <p data-i18n="phase_2_more">Other than the primary milestones, the team will also solicit public feedback through:</p>
+            <ul class="also">
+              <li data-i18n="also_sessions">Focused Engagement Sessions</li>
+              <li data-i18n="tr_survey">Survey</li>
+            </ul>
+          </li>
+          <li>
+            <h3 data-i18n="phase_3_name">Development</h3>
+            <p data-i18n="phase_3_t">After reviewing and assessing public feedback, the team will develop a phased plan for the park&rsquo;s future.</p>
+          </li>
         </ol>
       </div>
-      <div class="outputs-col">
-        <h2 class="sub-title" data-i18n="output_title">Final output</h2>
+
+      <div class="process__arrow" aria-hidden="true">
+        <svg viewBox="0 0 100 60" focusable="false"><path d="M1 21H58V3L98 30L58 57V39H1Z" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="miter"/></svg>
+      </div>
+
+      <div class="process__output">
+        <h2 class="sub-title" data-i18n="output_title">The final output is 2 documents:</h2>
         <ul class="outputs">
-          <li><span class="doc-icon" aria-hidden="true"></span><div><h3 data-i18n="out_mp">Master Plan</h3><p data-i18n="out_mp_t">Recommendations, from small fixes like a working water fountain to larger changes to the landscape.</p></div></li>
-          <li><span class="doc-icon" aria-hidden="true"></span><div><h3 data-i18n="out_eir">Environmental Impact Report</h3><p data-i18n="out_eir_t">The required assessment of how the plan affects the environment.</p></div></li>
+          <li><div><h3 data-i18n="out_mp">Master Plan</h3><p data-i18n="out_mp_t">Recommendations, from small fixes like a working water fountain to larger changes to the landscape.</p></div><span class="doc-icon" aria-hidden="true">01</span></li>
+          <li><div><h3 data-i18n="out_eir">Environmental Impact Report</h3><p data-i18n="out_eir_t">The required assessment of how the plan affects the environment.</p></div><span class="doc-icon" aria-hidden="true">02</span></li>
         </ul>
-        <h2 class="sub-title sub-title--team" data-i18n="team_title">Team</h2>
+      </div>
+
+      <div class="process__team">
+        <h2 class="sub-title" data-i18n="team_title">Team</h2>
         <p class="team" data-i18n="team_t">Los Angeles Recreation and Parks has engaged community organizers, designers, and ecologists whose primary goal is to listen to the people who use, live around, and benefit from the park.</p>
+        <p class="firms__intro" data-i18n="team_lead">The lead consultant team includes:</p>
+        <ul class="firms">
+          <li><span class="firm">Stayner Architects</span> <span class="role" data-i18n="role_stayner">prime consultant</span></li>
+          <li><span class="firm">Agency Landscape &amp; Planning</span> <span class="role" data-i18n="role_agency">planning</span></li>
+          <li><span class="firm">Collective UNBound</span> <span class="role" data-i18n="role_cub">equity-driven planning methodologies</span></li>
+          <li><span class="firm">McMillen Engineering</span> <span class="role" data-i18n="role_mcmillen">ecology, watershed planning, programmatic EIR</span></li>
+          <li><span class="firm">Terremoto Landscape</span> <span class="role" data-i18n="role_terremoto">landscape architect</span></li>
+          <li><span class="firm">Test Plot</span> <span class="role" data-i18n="role_testplot">community landcare</span></li>
+        </ul>
+        <p class="team__contact"><span data-i18n="team_contact">The best way to contact us is by email at</span> <a href="mailto:sycamore@staynerarchitects.com">sycamore@staynerarchitects.com</a></p>
       </div>
     </div>
   </section>
@@ -465,7 +518,7 @@
   </div>
   <div class="wrap footer__legal">
     <p data-i18n="footer_rights">&copy; 2026 City of Los Angeles Department of Recreation and Parks. All rights reserved.</p>
-    <p data-i18n="footer_photos">Photos: Rio Asch Phoenix</p>
+    <p class="footer__credits"><span data-i18n="footer_photos">Photos: Rio Asch Phoenix</span> <span aria-hidden="true">&middot;</span> <span data-i18n="footer_design">Website design: Esteban Arellano</span></p>
   </div>
 </footer>
 
@@ -492,7 +545,7 @@
       <select id="fb-place" name="place">
         <option value="" data-i18n="f_place_none">No particular place</option>
         <option value="Ramona Hall" data-i18n="p_ramona">Ramona Hall</option>
-        <option value="Bandshell" data-i18n="p_bandshell">Philip Sousa Bandshell</option>
+        <option value="Bandshell" data-i18n="p_bandshell">Sousa-Hiner Bandshell</option>
         <option value="Playground" data-i18n="pl_playground">The playground</option>
         <option value="Tennis courts" data-i18n="pl_tennis">The tennis courts</option>
         <option value="Picnic areas" data-i18n="pl_picnic">Picnic areas</option>
@@ -529,6 +582,19 @@
   </form>
 </dialog>
 
+<!-- Photo window: opens over the page, can be dragged by its top bar, and stays open while you scroll.
+     The photos and captions come from Images/album and the a_park_ entries in translations.js. -->
+<div class="photo-win" id="photo-win" role="dialog" aria-modal="false" aria-labelledby="photo-win-title" hidden>
+  <div class="photo-win__bar">
+    <button type="button" class="photo-win__btn" data-photo="prev" aria-label="Previous photo" data-i18n-aria="win_prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button type="button" class="photo-win__btn" data-photo="next" aria-label="Next photo" data-i18n-aria="win_next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <h2 class="photo-win__title" id="photo-win-title"><span class="sr-only" data-i18n="album_park">The park today</span> <span class="photo-win__count"></span></h2>
+    <button type="button" class="photo-win__btn photo-win__close" data-photo="close" aria-label="Close photos" data-i18n-aria="win_close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <div class="photo-win__stage"><img alt="" width="1200" height="900"></div>
+  <p class="photo-win__cap" aria-live="polite"></p>
+</div>
+
 <!-- DRAFT ONLY: review notes. Delete this block, the button below, and the link in the menu before launch. -->
 <dialog class="sheet sheet--notes" id="notes" aria-labelledby="notes-title">
   <div class="sheet__inner">
@@ -536,15 +602,16 @@
       <h2 id="notes-title">Review notes</h2>
       <button class="close-btn" type="button" data-close>Close <span aria-hidden="true">&times;</span></button>
     </div>
-    <p>Draft 3, November 2026. To check or send over:</p>
+    <p>Draft 4, November 30, 2026. To check or send over:</p>
     <ol class="notes">
-      <li><strong>Map places.</strong> Ramona Hall, the bandshell, the maintenance building and the pedestrian bridge are placed from the aerial. Restrooms (2) and the concession stand (3) are our best guess between the two small buildings mid-park; please confirm. The comments listed the parkway as &ldquo;101&rdquo;; the Arroyo Seco Parkway is State Route 110, so the map says SR 110.</li>
-      <li><strong>Historic aerial.</strong> The Today / Historic switch is ready. It needs a historic aerial photo of the same area.</li>
-      <li><strong>Opening.</strong> The short lines behind each highlighted value are draft copy for the team to edit.</li>
-      <li><strong>Timeline.</strong> Read from Ru&rsquo;s chart. Each item is stored with its date; moving a deadline means changing that one date, and the chart and its labels redraw. The &ldquo;Today&rdquo; line places itself from the current date.</li>
+      <li><strong>Map.</strong> Built from the Current and 1931 images, cropped to a circle. The red outline, buildings and numbers sit exactly where they are in the Project Map PDF. Labels are live text so they translate. The PDF spells &ldquo;Audobon&rdquo;; the map says Audubon.</li>
+      <li><strong>Map dates.</strong> Past item 6 still reads &ldquo;channelized 19XX&rdquo;; please send the year. Item 1, Ramona Parlour, reads b.1972 on a 1931 map (drawn dashed, as in the PDF); please confirm the year.</li>
+      <li><strong>Photos.</strong> &ldquo;The park today&rdquo; opens in a window on the page. Drag it by its top bar; arrows (or the arrow keys) move between photos. The picnic photos are removed.</li>
+      <li><strong>Opening.</strong> Simplified to the one sentence, the photo and the Save the Date stamp. The hover lines are gone.</li>
+      <li><strong>Phases.</strong> From the team&rsquo;s mock, with two small fixes: &ldquo;the park&rsquo;s land&rdquo;, and &ldquo;the team will&rdquo; was repeated. This text says &ldquo;public workshops&rdquo;; the timeline and Get Involved say &ldquo;Public Gathering&rdquo;. Worth picking one name.</li>
+      <li><strong>Phones.</strong> The timeline is now the full chart on phones too, and scrolls sideways.</li>
       <li><strong>Public Gathering #1.</strong> Add the location once it&rsquo;s set.</li>
-      <li><strong>Photos.</strong> All by Rio Asch Phoenix. The picnic album shows people&rsquo;s faces; please confirm everyone is OK appearing on a City website.</li>
-      <li><strong>Translations.</strong> Everything is translated into Spanish, Cantonese (Traditional Chinese) and Mandarin (Simplified Chinese), including photo descriptions. A City translator should review before launch.</li>
+      <li><strong>Translations.</strong> All new text is translated into Spanish, Cantonese (Traditional Chinese) and Mandarin (Simplified Chinese). A City translator should review before launch.</li>
       <li><strong>Typeface.</strong> Figtree stands in for CircularXX until we have the RAP font files.</li>
       <li><strong>Forms.</strong> Not connected yet, so nothing is sent.</li>
     </ol>
