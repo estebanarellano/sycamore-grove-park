@@ -16,10 +16,8 @@ var MAILCHIMP_URL = '';
   var LANG = 'EN';
   var T = window.TRANSLATIONS || { EN: {} };
   function t(key) { return (T[LANG] && T[LANG][key]) || (T.EN && T.EN[key]) || ''; }
-  /* the second language on the opening and the Save the Date stamp:
-     Spanish, unless Cantonese or Mandarin is chosen */
+  /* the second language on the Save the Date stamp: Spanish, unless Cantonese or Mandarin is chosen */
   function altLang() { return LANG === 'YUE' || LANG === 'ZH' ? LANG : 'ES'; }
-  function tIn(code, key) { return (T[code] && T[code][key]) || (T.EN && T.EN[key]) || ''; }
   function htmlLang(code) { return (window.LANGS && LANGS[code] && LANGS[code].html) || 'en'; }
 
   /* ---------- Review-notes button shows once the opening has scrolled past (draft only) ---------- */
@@ -90,7 +88,7 @@ var MAILCHIMP_URL = '';
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var en = original(el, 'Ph'); el.setAttribute('placeholder', dictFor(el)[el.getAttribute('data-i18n-placeholder')] || en); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var en = original(el, 'Aria'); el.setAttribute('aria-label', dictFor(el)[el.getAttribute('data-i18n-aria')] || en); });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { var en = original(el, 'Alt'); el.setAttribute('alt', dictFor(el)[el.getAttribute('data-i18n-alt')] || en); });
-    document.querySelectorAll('.vision--alt, .stamp__face[data-face="alt"]').forEach(function (el) { el.lang = htmlLang(altLang()); });
+    document.querySelectorAll('.stamp__face[data-face="alt"]').forEach(function (el) { el.lang = htmlLang(altLang()); });
 
     document.documentElement.lang = meta.html;
     var albumTitle = document.querySelector('.album__title');
@@ -129,25 +127,19 @@ var MAILCHIMP_URL = '';
     return { reset: function () { pinned = null; mark(); render(null); } };
   }
 
-  /* opening: the note appears beside the sentence it belongs to, in that sentence's language */
+  /* opening: the note appears beside the sentence */
   var copy = document.querySelector('.landing__copy');
-  var visionNotes = copy && noteGroup(copy, '.term', function (btn) {
-    copy.querySelectorAll('.vision__tip').forEach(function (tip) {
-      [].slice.call(tip.classList).forEach(function (c) { if (c === 'is-on' || /^tip--/.test(c)) tip.classList.remove(c); });
-      tip.textContent = '';
-    });
+  var visionTip = document.getElementById('vision-tip');
+  var visionNotes = copy && visionTip && noteGroup(copy, '.term', function (btn) {
+    [].slice.call(visionTip.classList).forEach(function (c) { if (c === 'is-on' || /^tip--/.test(c)) visionTip.classList.remove(c); });
+    visionTip.textContent = '';
     if (!btn) return;
-    var alt = !!btn.closest('.vision--alt');
-    var tip = copy.querySelector(alt ? '.vision__tip--alt' : '.vision__tip--en');
-    var code = alt ? altLang() : 'EN';
-    tip.lang = htmlLang(code);
-    tip.textContent = tIn(code, 'tip_' + btn.getAttribute('data-tip'));
-    tip.classList.add('is-on', 'tip--' + btn.getAttribute('data-tip'));
+    visionTip.textContent = t('tip_' + btn.getAttribute('data-tip'));
+    visionTip.classList.add('is-on', 'tip--' + btn.getAttribute('data-tip'));
   });
-  if (copy) {
-    copy.querySelectorAll('.vision__tip').forEach(function (tip, i) { tip.id = 'vision-tip-' + i; });
+  if (copy && visionTip) {
     new MutationObserver(function () {
-      copy.querySelectorAll('.term').forEach(function (b) { b.setAttribute('aria-controls', b.closest('.vision--alt') ? 'vision-tip-0' : 'vision-tip-1'); });
+      copy.querySelectorAll('.term:not([aria-controls])').forEach(function (b) { b.setAttribute('aria-controls', 'vision-tip'); });
     }).observe(copy, { childList: true, subtree: true });
   }
 

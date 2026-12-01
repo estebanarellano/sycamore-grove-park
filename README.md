@@ -19,8 +19,8 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 
 - Only cream (RAP Sand) and black backgrounds, alternating section by section.
 - One screen per section on laptops and desktops. The page snaps from section to section. On phones it scrolls normally.
-- The opening is bilingual: Spanish first, then English. If someone picks Cantonese or Mandarin, their language takes Spanish's place. The highlighted values show a short note on hover, tap or keyboard focus.
-- Save the Date is red, like the public gatherings everywhere else, and switches language every 5 seconds (it pauses while pointed at or focused).
+- The opening sentence shows in the chosen language. The highlighted values show a short note on hover, tap or keyboard focus.
+- Save the Date is red, like the public gatherings everywhere else, and switches between English and Spanish (or Chinese, when chosen) every 5 seconds; it pauses while pointed at or focused.
 - Each map view has its own list and photo album. Photos open in a window on the page (drag it by its top bar; arrows or arrow keys move between photos).
 - The Plan is four phases. The phase happening today opens first.
 - RAP colors; the timeline tints (green, peach, coral, plum, blue) mark the values and the kinds of events. The map uses the red from the team's map drawings.
@@ -34,7 +34,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - **Photos:** add `park-21.jpg` (1200 px wide) and `park-21-600.jpg` to `Images/album` (or `past-09.jpg` for the historic album), add a caption (`a_park_21` / `a_past_09`) to each language in `translations.js`, and raise `count` in `ALBUMS` in `main.js`. Add the same photo to the album page.
 - **New document:** add a row to the table in `#materials`, newest first (there's a commented example), and put the file in `/Documents`. Delete the "Documents will be posted here" row once the first document is added.
 - **Text changes:** change the English in `index.html` and the matching key in `translations.js` for each language.
-- **Publishing a change:** the CSS and JS links end in `?v=5`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
+- **Publishing a change:** the CSS and JS links end in `?v=6`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
 
 ## Email list (Mailchimp)
 

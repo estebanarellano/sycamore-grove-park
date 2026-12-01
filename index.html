@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -133,17 +133,14 @@
 <main id="main">
 
   <!-- ============ OPENING ============
-       Two versions of the same sentence: Spanish on top (Chinese when Chinese is chosen), English below.
-       The highlighted words show a short note on hover, tap or keyboard focus. -->
+       The sentence shows in the chosen language. The highlighted words show a short note on hover,
+       tap or keyboard focus. Save the Date switches between English and Spanish (or Chinese). -->
   <section class="screen screen--cream landing" id="intro" aria-labelledby="intro-title">
     <div class="wrap landing__grid">
       <h1 class="sr-only" id="intro-title" data-i18n="site_name">Sycamore Grove Park &amp; Ramona Hall Master Plan</h1>
       <div class="landing__copy">
-        <p class="vision vision--alt" lang="es" data-i18n-html="vision" data-i18n-lang="alt">Estamos dando forma a una visión compartida para <span class="park-name">Sycamore Grove Park y Ramona Hall</span> en Highland Park, donde <span class="tw"><button type="button" class="term term--stability" data-tip="stability" aria-expanded="false">la estabilidad del vecindario</button>,</span> <span class="tw"><button type="button" class="term term--climate" data-tip="climate" aria-expanded="false">la resiliencia climática</button>,</span> <span class="tw"><button type="button" class="term term--access" data-tip="access" aria-expanded="false">la accesibilidad</button>,</span> <span class="tw"><button type="button" class="term term--celebration" data-tip="celebration" aria-expanded="false">la celebración</button></span> y <span class="tw"><button type="button" class="term term--play" data-tip="play" aria-expanded="false">el juego</button></span> definan el futuro de <span class="tw"><button type="button" class="term term--place" data-tip="place" aria-expanded="false">este lugar</button>.</span></p>
-        <div class="vision__tip vision__tip--alt" aria-live="polite"></div>
-        <div class="wave" aria-hidden="true"></div>
-        <p class="vision vision--en" lang="en" data-i18n-html="vision" data-i18n-lang="en">We are shaping a shared vision for <span class="park-name">Sycamore Grove Park &amp; Ramona Hall</span> in Highland Park where <span class="tw"><button type="button" class="term term--stability" data-tip="stability" aria-expanded="false">neighborhood stability</button>,</span> <span class="tw"><button type="button" class="term term--climate" data-tip="climate" aria-expanded="false">climate resilience</button>,</span> <span class="tw"><button type="button" class="term term--access" data-tip="access" aria-expanded="false">accessibility</button>,</span> <span class="tw"><button type="button" class="term term--celebration" data-tip="celebration" aria-expanded="false">celebration</button></span> and <span class="tw"><button type="button" class="term term--play" data-tip="play" aria-expanded="false">play</button></span> shape the future of <span class="tw"><button type="button" class="term term--place" data-tip="place" aria-expanded="false">this place</button>.</span></p>
-        <div class="vision__tip vision__tip--en" aria-live="polite"></div>
+        <p class="vision" data-i18n-html="vision">We are shaping a shared vision for <span class="park-name">Sycamore Grove Park &amp; Ramona Hall</span> in Highland Park where <span class="tw"><button type="button" class="term term--stability" data-tip="stability" aria-expanded="false">neighborhood stability</button>,</span> <span class="tw"><button type="button" class="term term--climate" data-tip="climate" aria-expanded="false">climate resilience</button>,</span> <span class="tw"><button type="button" class="term term--access" data-tip="access" aria-expanded="false">accessibility</button>,</span> <span class="tw"><button type="button" class="term term--celebration" data-tip="celebration" aria-expanded="false">celebration</button></span> and <span class="tw"><button type="button" class="term term--play" data-tip="play" aria-expanded="false">play</button></span> shape the future of <span class="tw"><button type="button" class="term term--place" data-tip="place" aria-expanded="false">this place</button>.</span></p>
+        <div class="vision__tip" id="vision-tip" aria-live="polite"></div>
       </div>
       <figure class="landing__photo">
         <img src="Images/landing-grove-1200.jpg"
@@ -551,7 +548,7 @@
     </div>
     <p>Draft 5, December 1, 2026. To check or send over:</p>
     <ol class="notes">
-      <li><strong>Opening.</strong> Spanish first, then English, as in the mock. If someone picks Cantonese or Mandarin, their language replaces the Spanish and English stays. Save the Date switches language every 5 seconds and pauses when pointed at.</li>
+      <li><strong>Opening.</strong> The sentence shows in the chosen language only. Save the Date still switches between English and Spanish (or Chinese) every 5 seconds and pauses when pointed at.</li>
       <li><strong>Hover notes.</strong> The climate resilience note is the team&rsquo;s text. The other five (neighborhood stability, accessibility, celebration, play, this place) are my draft copy; please edit.</li>
       <li><strong>Map.</strong> I placed number 7 on Current and Recent Past; please check. All dates now use &ldquo;~&rdquo;. Recent Past item 6 now reads &ldquo;channelized ~1930s&rdquo;, from the team&rsquo;s Timeline document; please confirm. Ru is making the Recent Past image stand out more.</li>
       <li><strong>Historic photos.</strong> Captions are mine. Please confirm permission and credits: two come from the Los Angeles Public Library and one from the California Historical Society (USC Digital Library); the rest have no source noted. The Time Immemorial tab uses the sycamore photo from the Drive link.</li>
@@ -566,7 +563,7 @@
 </dialog>
 <button class="review-pill" type="button" data-open="notes">Draft · Review notes</button>
 
-<script src="translations.js?v=5"></script>
-<script src="main.js?v=5"></script>
+<script src="translations.js?v=6"></script>
+<script src="main.js?v=6"></script>
 </body>
 </html>

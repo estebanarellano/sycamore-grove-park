@@ -183,21 +183,13 @@ button { cursor: pointer; }
 /* ---------- Opening ---------- */
 .landing__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 4vw, 72px); align-items: center; }
 .landing__copy {
-  --v: clamp(18px, min(1.65vw, 3vh), 25px);
-  display: grid; grid-template-columns: minmax(0, 22em) minmax(180px, 290px); column-gap: 1.5em; align-items: center;
+  --v: clamp(20px, min(2.1vw, 3.9vh), 32px);
+  display: grid; grid-template-columns: minmax(0, 20em) minmax(180px, 290px); column-gap: 1.2em; align-items: center;
   font-size: var(--v);
 }
-.vision { grid-column: 1; margin: 0; line-height: 1.62; letter-spacing: -.005em; }
-.vision--alt { grid-row: 1; }
-.vision--en { grid-row: 3; }
-.vision__tip { grid-column: 2; align-self: center; font-size: max(14px, calc(var(--v) * .6)); line-height: 1.4; }
-.vision__tip--alt { grid-row: 1; }
-.vision__tip--en { grid-row: 3; }
+.vision { grid-column: 1; grid-row: 1; margin: 0; line-height: 1.62; letter-spacing: -.008em; }
+.vision__tip { grid-column: 2; grid-row: 1; align-self: center; font-size: clamp(14px, calc(var(--v) * .52), 16px); line-height: 1.4; }
 .vision__tip.is-on { padding: 1.9em 1.8em; border-radius: 46% 54% 50% 50% / 50% 50% 50% 50%; background: var(--tint, var(--t-green)); }
-.wave {
-  grid-row: 2; grid-column: 1; height: 12px; margin: .9em 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 6 Q6 0 12 6 T24 6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center / 24px 12px;
-}
 /* the park's name in outlined capitals */
 .park-name { font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--black); }
 @supports (-webkit-text-stroke: 1px black) {
@@ -513,7 +505,7 @@ details[open] .plus { transform: rotate(45deg); }
 
 /* ---------- Responsive ---------- */
 @media (min-width: 900px) and (max-width: 1199px) {
-  .landing__copy { grid-template-columns: minmax(0, 19em) minmax(150px, 190px); column-gap: 1.2em; }
+  .landing__copy { grid-template-columns: minmax(0, 18em) minmax(150px, 190px); column-gap: 1em; }
   .landing__photo img { height: min(calc(100svh - var(--header-h) - 2 * var(--screen-pad) - 80px), 520px); }
   .stamp { min-width: 200px; padding: 20px 26px 22px; }
   .stamp__top { font-size: 16px; } .stamp__what { font-size: 15px; } .stamp__when { font-size: 12.5px; }
@@ -536,12 +528,8 @@ details[open] .plus { transform: rotate(45deg); }
 
   .landing__grid, .park__grid, .faq__grid, .team__grid { grid-template-columns: 1fr; }
   .landing__grid { gap: 56px; }
-  .landing__copy { --v: 19px; grid-template-columns: 1fr; }
-  .vision__tip { grid-column: 1; }
-  .vision__tip--alt { grid-row: 2; }
-  .wave { grid-row: 3; }
-  .vision--en { grid-row: 4; }
-  .vision__tip--en { grid-row: 5; }
+  .landing__copy { --v: 21px; grid-template-columns: 1fr; }
+  .vision__tip { grid-column: 1; grid-row: 2; }
   .vision__tip.is-on { margin-top: 14px; border-radius: 40px; padding: 20px 26px; }
   .landing__photo { justify-self: start; margin: 30px 48px 0 0; }
   .landing__photo img { width: min(100%, 380px); height: auto; max-height: 64svh; }
