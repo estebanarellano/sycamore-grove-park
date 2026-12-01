@@ -127,15 +127,30 @@ var MAILCHIMP_URL = '';
     return { reset: function () { pinned = null; mark(); render(null); } };
   }
 
+  /* Ovals: when the stylesheet marks a note as an oval (--oval: 1), set its top and bottom padding
+     from the height of its text so the oval encloses every line. */
+  function fitOval(el) {
+    if (!el) return;
+    el.style.paddingTop = el.style.paddingBottom = '';
+    if (!el.classList.contains('is-on') || getComputedStyle(el).getPropertyValue('--oval').trim() !== '1') return;
+    el.style.paddingTop = el.style.paddingBottom = '0px';
+    var h = el.clientHeight;
+    var pad = Math.ceil(h * 0.22) + 8;
+    el.style.paddingTop = el.style.paddingBottom = pad + 'px';
+  }
+  window.addEventListener('resize', function () { document.querySelectorAll('.vision__tip.is-on, .note.is-on').forEach(fitOval); });
+
   /* opening: the note appears beside the sentence */
   var copy = document.querySelector('.landing__copy');
   var visionTip = document.getElementById('vision-tip');
   var visionNotes = copy && visionTip && noteGroup(copy, '.term', function (btn) {
     [].slice.call(visionTip.classList).forEach(function (c) { if (c === 'is-on' || /^tip--/.test(c)) visionTip.classList.remove(c); });
     visionTip.textContent = '';
+    fitOval(visionTip);
     if (!btn) return;
     visionTip.textContent = t('tip_' + btn.getAttribute('data-tip'));
     visionTip.classList.add('is-on', 'tip--' + btn.getAttribute('data-tip'));
+    fitOval(visionTip);
   });
   if (copy && visionTip) {
     new MutationObserver(function () {
@@ -300,12 +315,13 @@ var MAILCHIMP_URL = '';
   });
   var cycle = document.querySelector('.cycle');
   var planNotes = cycle && noteGroup(cycle, '.it__btn', function (btn) {
-    cycle.querySelectorAll('.note').forEach(function (n) { n.className = 'note'; n.textContent = ''; });
+    cycle.querySelectorAll('.note').forEach(function (n) { n.className = 'note'; n.textContent = ''; fitOval(n); });
     if (!btn) return;
     var note = btn.closest('.phase-panel').querySelector('.note');
     var kind = (btn.closest('.it').className.match(/it--(\w+)/) || [])[1] || '';
     note.textContent = t(btn.getAttribute('data-note'));
     note.className = 'note is-on note--' + kind;
+    fitOval(note);
   });
   if (tabs.length) {
     var now = new Date(), pick = tabs[0];
