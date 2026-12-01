@@ -1,13 +1,14 @@
 /* Sycamore Grove Park & Ramona Hall Master Plan: page behavior.
    No libraries. The page reads fine without this file; it adds the menu, language switching,
-   the timeline layout, the map switch, the photo window and the forms. */
+   the hover notes, the Save the Date switch, the map views, the photo window, the phase diagram
+   and the email list. */
 
 /* ---------- Settings ----------
-   FORM_ENDPOINT: the Google Apps Script web app URL RAP uses for the sister sites' forms.
-   Leave empty until the team confirms where Sycamore Grove submissions should go;
-   while empty, forms show a message and send nothing. */
-var FORM_ENDPOINT = '';
-var SITE_ID = 'sgv';
+   MAILCHIMP_URL: the address of the team's Mailchimp signup form. In Mailchimp, open
+   Audience > Signup forms > Embedded form, copy the address in the form's action="..." (it looks like
+   https://xxxx.us21.list-manage.com/subscribe/post?u=...&id=...) and paste it between the quotes.
+   While empty, the form shows a message and sends nothing. */
+var MAILCHIMP_URL = '';
 
 (function () {
   'use strict';
@@ -15,6 +16,11 @@ var SITE_ID = 'sgv';
   var LANG = 'EN';
   var T = window.TRANSLATIONS || { EN: {} };
   function t(key) { return (T[LANG] && T[LANG][key]) || (T.EN && T.EN[key]) || ''; }
+  /* the second language on the opening and the Save the Date stamp:
+     Spanish, unless Cantonese or Mandarin is chosen */
+  function altLang() { return LANG === 'YUE' || LANG === 'ZH' ? LANG : 'ES'; }
+  function tIn(code, key) { return (T[code] && T[code][key]) || (T.EN && T.EN[key]) || ''; }
+  function htmlLang(code) { return (window.LANGS && LANGS[code] && LANGS[code].html) || 'en'; }
 
   /* ---------- Review-notes button shows once the opening has scrolled past (draft only) ---------- */
   var intro = document.getElementById('intro');
@@ -26,7 +32,7 @@ var SITE_ID = 'sgv';
     document.body.classList.add('no-io');
   }
 
-  /* ---------- Dialogs: menu, feedback, review notes ---------- */
+  /* ---------- Dialogs: menu, review notes ---------- */
   function openDialog(d) { if (!d) return; if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }
   function closeDialog(d) { if (!d) return; if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); }
   document.querySelectorAll('dialog').forEach(function (d) {
@@ -68,55 +74,125 @@ var SITE_ID = 'sgv';
     }
     return el.dataset[k];
   }
+  /* data-i18n-lang="en" keeps the English; data-i18n-lang="alt" shows the second language */
+  function dictFor(el) {
+    var fixed = el.getAttribute('data-i18n-lang');
+    if (fixed === 'en') return {};
+    if (fixed === 'alt') return T[altLang()] || {};
+    return T[LANG] || {};
+  }
 
   function applyLang(code) {
     LANG = T[code] ? code : 'EN';
-    var dict = T[LANG] || {};
     var meta = (window.LANGS && LANGS[LANG]) || { html: 'en', code: 'EN' };
-    document.querySelectorAll('[data-i18n]').forEach(function (el) { var en = original(el, 'Text'); el.textContent = dict[el.getAttribute('data-i18n')] || en; });
-    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var en = original(el, 'Html'); el.innerHTML = dict[el.getAttribute('data-i18n-html')] || en; });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var en = original(el, 'Ph'); el.setAttribute('placeholder', dict[el.getAttribute('data-i18n-placeholder')] || en); });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var en = original(el, 'Aria'); el.setAttribute('aria-label', dict[el.getAttribute('data-i18n-aria')] || en); });
-    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { var en = original(el, 'Alt'); el.setAttribute('alt', dict[el.getAttribute('data-i18n-alt')] || en); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var en = original(el, 'Text'); el.textContent = dictFor(el)[el.getAttribute('data-i18n')] || en; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var en = original(el, 'Html'); el.innerHTML = dictFor(el)[el.getAttribute('data-i18n-html')] || en; });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var en = original(el, 'Ph'); el.setAttribute('placeholder', dictFor(el)[el.getAttribute('data-i18n-placeholder')] || en); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var en = original(el, 'Aria'); el.setAttribute('aria-label', dictFor(el)[el.getAttribute('data-i18n-aria')] || en); });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { var en = original(el, 'Alt'); el.setAttribute('alt', dictFor(el)[el.getAttribute('data-i18n-alt')] || en); });
+    document.querySelectorAll('.vision--alt, .stamp__face[data-face="alt"]').forEach(function (el) { el.lang = htmlLang(altLang()); });
 
     document.documentElement.lang = meta.html;
-    var siteName = document.querySelector('[data-i18n="site_name"]');
     var albumTitle = document.querySelector('.album__title');
-    if (siteName) document.title = (albumTitle ? albumTitle.textContent + ' · ' : '') + siteName.textContent;
+    document.title = (albumTitle ? albumTitle.textContent + ' · ' : '') + ((T[LANG] && T[LANG].site_name) || 'Sycamore Grove Park & Ramona Hall Master Plan');
     var codeEl = document.querySelector('.lang__code');
     if (codeEl) codeEl.textContent = meta.code;
     if (langList) langList.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-lang') === LANG ? 'true' : 'false'); });
     try { localStorage.setItem('sgv-lang', LANG); } catch (e) { /* storage unavailable */ }
 
-    drawTimeline();
+    drawSeasons();
+    if (visionNotes) visionNotes.reset();
+    if (planNotes) planNotes.reset();
     renderPhoto();
   }
   if (langList) langList.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); setLangMenu(false); langBtn.focus(); });
   });
 
-  /* ---------- Map: Current / Past ---------- */
-  document.querySelectorAll('.seg [data-view]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var view = btn.getAttribute('data-view');
-      btn.parentNode.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      document.querySelectorAll('[data-view-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-view-panel') !== view; });
+  /* ---------- Hover notes ----------
+     A word or item with a note shows it on hover or keyboard focus; a click or tap keeps it open
+     (click again or press Escape to close). render(btn) draws the note, render(null) clears it. */
+  function noteGroup(root, selector, render) {
+    if (!root) return null;
+    var pinned = null;
+    function settle() { render(pinned); }
+    function mark() { root.querySelectorAll(selector).forEach(function (b) { b.setAttribute('aria-expanded', b === pinned ? 'true' : 'false'); }); }
+    root.addEventListener('mouseover', function (e) { var b = e.target.closest(selector); if (b) render(b); });
+    root.addEventListener('mouseout', function (e) { var b = e.target.closest(selector); if (b && !b.contains(e.relatedTarget)) settle(); });
+    root.addEventListener('focusin', function (e) { var b = e.target.closest(selector); if (b) render(b); });
+    root.addEventListener('focusout', function (e) { var b = e.target.closest(selector); if (b) settle(); });
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest(selector); if (!b) return;
+      pinned = pinned === b ? null : b; mark(); settle();
     });
+    root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pinned) { pinned = null; mark(); settle(); } });
+    return { reset: function () { pinned = null; mark(); render(null); } };
+  }
+
+  /* opening: the note appears beside the sentence it belongs to, in that sentence's language */
+  var copy = document.querySelector('.landing__copy');
+  var visionNotes = copy && noteGroup(copy, '.term', function (btn) {
+    copy.querySelectorAll('.vision__tip').forEach(function (tip) {
+      [].slice.call(tip.classList).forEach(function (c) { if (c === 'is-on' || /^tip--/.test(c)) tip.classList.remove(c); });
+      tip.textContent = '';
+    });
+    if (!btn) return;
+    var alt = !!btn.closest('.vision--alt');
+    var tip = copy.querySelector(alt ? '.vision__tip--alt' : '.vision__tip--en');
+    var code = alt ? altLang() : 'EN';
+    tip.lang = htmlLang(code);
+    tip.textContent = tIn(code, 'tip_' + btn.getAttribute('data-tip'));
+    tip.classList.add('is-on', 'tip--' + btn.getAttribute('data-tip'));
   });
-  /* pointing at a name in the list lights up its number on the map */
-  document.querySelectorAll('.map__key li[data-pin]').forEach(function (li) {
-    function hot(on) {
-      var pin = document.querySelector('.map__pins [data-pin="' + li.getAttribute('data-pin') + '"]');
-      if (pin) pin.classList.toggle('is-hot', on);
-    }
-    li.addEventListener('mouseenter', function () { hot(true); });
-    li.addEventListener('mouseleave', function () { hot(false); });
-  });
+  if (copy) {
+    copy.querySelectorAll('.vision__tip').forEach(function (tip, i) { tip.id = 'vision-tip-' + i; });
+    new MutationObserver(function () {
+      copy.querySelectorAll('.term').forEach(function (b) { b.setAttribute('aria-controls', b.closest('.vision--alt') ? 'vision-tip-0' : 'vision-tip-1'); });
+    }).observe(copy, { childList: true, subtree: true });
+  }
+
+  /* ---------- Save the date: switches language every 5 seconds; pauses while pointed at or focused ---------- */
+  var stamp = document.querySelector('.stamp');
+  if (stamp) {
+    var faces = stamp.querySelectorAll('.stamp__face'), face = 0, hold = false;
+    setInterval(function () {
+      if (hold || document.hidden) return;
+      face = (face + 1) % faces.length;
+      faces.forEach(function (f, i) { f.classList.toggle('is-on', i === face); });
+    }, 5000);
+    ['mouseenter', 'focusin'].forEach(function (ev) { stamp.addEventListener(ev, function () { hold = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (ev) { stamp.addEventListener(ev, function () { hold = false; }); });
+  }
+
+  /* ---------- Map: Current / Recent Past / Time Immemorial ---------- */
+  var mapEl = document.querySelector('.map');
+  if (mapEl) {
+    mapEl.querySelectorAll('.seg [data-view]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var view = btn.getAttribute('data-view');
+        btn.parentNode.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        mapEl.querySelectorAll('[data-view-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-view-panel') !== view; });
+      });
+    });
+    /* pointing at a name in the list lights up its number on the map */
+    mapEl.querySelectorAll('.map__key li[data-pin]').forEach(function (li) {
+      function hot(on) {
+        var pin = mapEl.querySelector('.map__view:not([hidden]) .map__pins [data-pin="' + li.getAttribute('data-pin') + '"]');
+        if (pin) pin.classList.toggle('is-hot', on);
+      }
+      li.addEventListener('mouseenter', function () { hot(true); });
+      li.addEventListener('mouseleave', function () { hot(false); });
+    });
+  }
 
   /* ---------- Photo window ----------
      Opens over the page instead of a new tab. Drag it by its top bar; it stays open while you scroll.
-     To add photos, add files to Images/album (park-21.jpg and park-21-600.jpg) and a caption (a_park_21) in translations.js. */
-  var ALBUMS = { park: { count: 20, path: 'Images/album/park-', caption: 'a_park_' } };
+     To add a photo: add the file to Images/album, a caption to translations.js, and raise count here. */
+  var ALBUMS = {
+    park: { count: 20, path: 'Images/album/park-', caption: 'a_park_', title: 'album_park', sizes: true },
+    past: { count: 8, path: 'Images/album/past-', caption: 'a_past_', title: 'album_past' },
+    immemorial: { count: 1, path: 'Images/album/imm-', caption: 'a_imm_', title: 'map_immemorial' }
+  };
   var win = document.getElementById('photo-win');
   var photo = { album: null, i: 0, trigger: null, moved: false };
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -124,12 +200,19 @@ var SITE_ID = 'sgv';
     if (!win || win.hidden || !photo.album) return;
     var a = ALBUMS[photo.album], n = pad(photo.i + 1);
     var img = win.querySelector('.photo-win__stage img');
-    img.srcset = a.path + n + '-600.jpg 600w, ' + a.path + n + '.jpg 1200w';
-    img.sizes = '(max-width: 600px) 94vw, 560px';
-    img.src = a.path + n + '-600.jpg';
-    win.querySelector('.photo-win__count').textContent = (photo.i + 1) + ' / ' + a.count;
+    if (a.sizes) {
+      img.srcset = a.path + n + '-600.jpg 600w, ' + a.path + n + '.jpg 1200w';
+      img.sizes = '(max-width: 600px) 94vw, 560px';
+      img.src = a.path + n + '-600.jpg';
+    } else {
+      img.removeAttribute('srcset'); img.removeAttribute('sizes');
+      img.src = a.path + n + '.jpg';
+    }
+    win.classList.toggle('is-single', a.count < 2);
+    win.querySelector('.photo-win__name').textContent = t(a.title);
+    win.querySelector('.photo-win__count').textContent = a.count > 1 ? (photo.i + 1) + ' / ' + a.count : '';
     win.querySelector('.photo-win__cap').textContent = t(a.caption + n);
-    var next = new Image(); next.src = a.path + pad((photo.i + 1) % a.count + 1) + '-600.jpg';
+    if (a.count > 1) { var next = new Image(); next.src = a.path + pad((photo.i + 1) % a.count + 1) + (a.sizes ? '-600.jpg' : '.jpg'); }
   }
   function stepPhoto(d) { var c = ALBUMS[photo.album].count; photo.i = (photo.i + d + c) % c; renderPhoto(); }
   function placeWin(x, y) {
@@ -146,7 +229,7 @@ var SITE_ID = 'sgv';
     win.hidden = false;
     renderPhoto();
     if (!photo.moved) placeWin((window.innerWidth - win.offsetWidth) / 2, Math.max(80, (window.innerHeight - win.offsetHeight) / 2));
-    win.querySelector('[data-photo="next"]').focus({ preventScroll: true });
+    win.querySelector(ALBUMS[album].count > 1 ? '[data-photo="next"]' : '[data-photo="close"]').focus({ preventScroll: true });
     return true;
   }
   function closePhotos() {
@@ -183,101 +266,91 @@ var SITE_ID = 'sgv';
     /* swipe on touch screens */
     var stage = win.querySelector('.photo-win__stage'), sx = null;
     stage.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') sx = e.clientX; });
-    stage.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 40) stepPhoto(e.clientX < sx ? 1 : -1); sx = null; });
+    stage.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 40 && ALBUMS[photo.album].count > 1) stepPhoto(e.clientX < sx ? 1 : -1); sx = null; });
     window.addEventListener('resize', function () { if (!win.hidden) placeWin(win.offsetLeft, win.offsetTop); });
   }
 
-  /* ---------- Timeline ----------
-     Every item carries its own date (data-at, or data-from and data-to).
-     This places each one, writes its date in the current language, and puts "Today" where today is. */
+  /* ---------- Dates ----------
+     Any element with class "season" and data-at="YYYY-MM-DD" shows that date as a season ("Fall 2026")
+     in the current language. */
   function parseDate(s) { var p = (s || '').split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
-  function locale() { return document.documentElement.lang || 'en'; }
-  function fmt(d, precision) {
-    if (precision === 'season') {
-      var m = d.getMonth(), y = d.getFullYear();
-      var s = m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 10 ? 'fall' : 'winter';
-      return (t('season_fmt') || '{season} {year}').replace('{season}', t('season_' + s)).replace('{year}', y);
-    }
-    var o = precision === 'day' ? { year: 'numeric', month: 'long', day: 'numeric' } : { year: 'numeric', month: 'short' };
-    try { return new Intl.DateTimeFormat(locale(), o).format(d); } catch (e) { return d.toDateString(); }
+  function seasonOf(d) {
+    var m = d.getMonth(), y = d.getFullYear();
+    var s = m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 10 ? 'fall' : 'winter';
+    return (t('season_fmt') || '{season} {year}').replace('{season}', t('season_' + s)).replace('{year}', y);
   }
-  function drawTimeline() {
-    var tl = document.getElementById('timeline'); if (!tl) return;
-    var start = parseDate(tl.getAttribute('data-from')), end = parseDate(tl.getAttribute('data-to'));
-    var span = end - start;
-    function pos(d) { return Math.max(0, Math.min(1, (d - start) / span)); }
+  function drawSeasons() {
+    document.querySelectorAll('.season[data-at]').forEach(function (el) { el.textContent = seasonOf(parseDate(el.getAttribute('data-at'))); });
+  }
 
-    tl.querySelectorAll('[data-from][data-to]').forEach(function (el) {
-      if (el === tl) return;
-      var a = parseDate(el.getAttribute('data-from')), b = parseDate(el.getAttribute('data-to'));
-      el.style.setProperty('--p', pos(a).toFixed(4));
-      el.style.setProperty('--w', (pos(b) - pos(a)).toFixed(4));
-      var dateEl = el.querySelector('.ti__date');
-      if (dateEl) dateEl.textContent = fmt(a, 'month') + ' – ' + fmt(b, 'month');
+  /* ---------- The Plan: four phases ----------
+     Tabs: click, or use the arrow keys. The phase happening today opens first. */
+  var tabs = [].slice.call(document.querySelectorAll('.cycle [role="tab"]'));
+  function selectPhase(tab, focus) {
+    tabs.forEach(function (x) {
+      var on = x === tab;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(x.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
     });
-    tl.querySelectorAll('[data-at]').forEach(function (el) {
-      var d = parseDate(el.getAttribute('data-at'));
-      el.style.setProperty('--p', pos(d).toFixed(4));
-      var dateEl = el.querySelector('.ti__date');
-      if (dateEl) dateEl.textContent = fmt(d, el.getAttribute('data-precision') || 'month');
+    if (planNotes) planNotes.reset();
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectPhase(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault();
+      selectPhase(tabs[(j + tabs.length) % tabs.length], true);
     });
-
-    /* year labels and dashed lines at each phase change */
-    var years = tl.querySelector('.tl__years');
-    tl.querySelectorAll('.tl__gridline').forEach(function (g) { g.remove(); });
-    if (years) {
-      years.innerHTML = '';
-      var marks = [{ p: 0, label: String(start.getFullYear()) }];
-      for (var y = start.getFullYear() + 1; new Date(y, 0, 1) < end; y++) marks.push({ p: pos(new Date(y, 0, 1)), label: String(y) });
-      marks.forEach(function (m) {
-        var s = document.createElement('span'); s.className = 'tl__year'; s.textContent = m.label; s.style.setProperty('--p', m.p.toFixed(4)); years.appendChild(s);
-      });
-      tl.querySelectorAll('.tl__phase').forEach(function (ph, i) {
-        if (i === 0) return;
-        var g = document.createElement('div'); g.className = 'tl__gridline'; g.setAttribute('aria-hidden', 'true');
-        g.style.setProperty('--p', pos(parseDate(ph.getAttribute('data-from'))).toFixed(4)); tl.appendChild(g);
-      });
+  });
+  var cycle = document.querySelector('.cycle');
+  var planNotes = cycle && noteGroup(cycle, '.it__btn', function (btn) {
+    cycle.querySelectorAll('.note').forEach(function (n) { n.className = 'note'; n.textContent = ''; });
+    if (!btn) return;
+    var note = btn.closest('.phase-panel').querySelector('.note');
+    var kind = (btn.closest('.it').className.match(/it--(\w+)/) || [])[1] || '';
+    note.textContent = t(btn.getAttribute('data-note'));
+    note.className = 'note is-on note--' + kind;
+  });
+  if (tabs.length) {
+    var now = new Date(), pick = tabs[0];
+    for (var k = 0; k < tabs.length; k++) {
+      if (now >= parseDate(tabs[k].getAttribute('data-from')) && now <= parseDate(tabs[k].getAttribute('data-to'))) { pick = tabs[k]; break; }
     }
-
-    var today = tl.querySelector('.tl__today');
-    if (today) {
-      var now = new Date();
-      today.hidden = now < start || now > end;
-      today.style.setProperty('--p', pos(now).toFixed(4));
-    }
+    selectPhase(pick);
   }
 
-  /* ---------- Forms ---------- */
-  function send(payload) {
-    return fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-  }
+  /* ---------- Email list (Mailchimp) ---------- */
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-
+  function mailchimp(email) {
+    return new Promise(function (resolve, reject) {
+      var cb = 'sgvMailchimp' + Date.now();
+      var s = document.createElement('script');
+      var timer = setTimeout(function () { cleanup(); reject(new Error('timeout')); }, 10000);
+      function cleanup() { clearTimeout(timer); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+      window[cb] = function (r) { cleanup(); resolve(r || {}); };
+      s.onerror = function () { cleanup(); reject(new Error('network')); };
+      s.src = MAILCHIMP_URL.replace(/&amp;/g, '&').replace('/post?', '/post-json?') + '&EMAIL=' + encodeURIComponent(email) + '&c=' + cb;
+      document.body.appendChild(s);
+    });
+  }
   var signup = document.getElementById('signup-form');
   if (signup) signup.addEventListener('submit', function (e) {
     e.preventDefault();
     var status = signup.querySelector('.form-status');
     var input = signup.querySelector('input[type="email"]');
-    if (!validEmail(input.value.trim())) { status.textContent = t('msg_email_invalid'); input.focus(); return; }
-    if (!FORM_ENDPOINT) { status.textContent = t('msg_not_connected'); return; }
-    send({ site: SITE_ID, form: 'updates', email: input.value.trim(), lang: document.documentElement.lang })
-      .then(function () { status.textContent = t('msg_thanks_signup'); signup.reset(); })
-      .catch(function () { status.textContent = t('msg_error'); });
-  });
-
-  var feedback = document.getElementById('feedback-form');
-  if (feedback) feedback.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var status = feedback.querySelector('.form-status');
-    var msg = feedback.querySelector('#fb-message');
-    var email = feedback.querySelector('#fb-email');
-    if (!msg.value.trim()) { status.textContent = t('msg_need_message'); msg.focus(); return; }
-    if (email.value.trim() && !validEmail(email.value.trim())) { status.textContent = t('msg_check_email'); email.focus(); return; }
-    if (!FORM_ENDPOINT) { status.textContent = t('msg_not_connected'); return; }
-    var data = new FormData(feedback);
-    send({ site: SITE_ID, form: 'feedback', kind: data.get('kind'), place: data.get('place'), message: data.get('message'), name: data.get('name'), email: data.get('email'), lang: document.documentElement.lang })
-      .then(function () { status.textContent = t('msg_thanks_feedback'); feedback.reset(); })
-      .catch(function () { status.textContent = t('msg_error'); });
+    var email = input.value.trim();
+    if (!validEmail(email)) { status.textContent = t('msg_email_invalid'); input.focus(); return; }
+    if (!MAILCHIMP_URL) { status.textContent = t('msg_not_connected'); return; }
+    status.textContent = '…';
+    mailchimp(email).then(function (r) {
+      if (r.result === 'success') { status.textContent = t('msg_thanks_signup'); signup.reset(); }
+      else if (/already subscribed/i.test(r.msg || '')) { status.textContent = t('msg_already'); }
+      else { status.textContent = t('msg_error'); }
+    }).catch(function () { status.textContent = t('msg_error'); });
   });
 
   /* ---------- Start ---------- */
