@@ -13,6 +13,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 | `translations.js` | Spanish, Cantonese (Traditional Chinese) and Mandarin (Simplified Chinese) for every piece of text, including map labels, notes and photo captions |
 | `Images/` | Photos by Rio Asch Phoenix (the opening photo is `hero-grove-*`; the small value photos are grayscale crops in `Images/values`), historic photos (`Images/album/past-*`, `imm-*`), the team's park maps (`map-current-*`, `map-1931-*`) and the Time Immemorial photo |
 | `Logo/rap-logo.svg` | LA Rec & Parks logo. The pages use an inline copy so it can turn white on black |
+| `Images/rposd-logo-240.png` | The funder's logo (LA County Regional Park and Open Space District), in the footer |
 | `Fonts/`, `Documents/` | Empty for now |
 
 ## Design rules (from the team's comments)
@@ -37,7 +38,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - **Photos:** add `park-21.jpg` (1200 px wide) and `park-21-600.jpg` to `Images/album` (or `past-09.jpg` for the historic album), add a caption (`a_park_21` / `a_past_09`) to each language in `translations.js`, and raise `count` in `ALBUMS` in `main.js`. Add the same photo to the album page.
 - **New document:** add a row to the table in `#materials`, newest first (there's a commented example), and put the file in `/Documents`. Delete the "Documents will be posted here" row once the first document is added.
 - **Text changes:** change the English in `index.html` and the matching key in `translations.js` for each language.
-- **Publishing a change:** the CSS and JS links end in `?v=10`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
+- **Publishing a change:** the CSS and JS links end in `?v=11`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
 
 ## Email list (Mailchimp)
 
