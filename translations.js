@@ -36,11 +36,11 @@ var TRANSLATIONS = {
     a_park_19: 'A squirrel on a tree trunk',
     a_park_20: 'The pedestrian bridge over the Arroyo Seco',
     tip_stability: 'Planning with the people who live here now, so the park keeps serving them.',
-    tip_climate: 'Designing a park for climate resilience means looking at past, present and future conditions. We will look at tree canopy, cooling strategies, and how to best support local populations (human and non-human) through plants, infrastructure and water.',
+    tip_climate: 'More shade, cooler places and smarter use of water, so the park stays healthy for people, plants and animals as the climate changes.',
     tip_access: 'Paths, restrooms, and buildings that everyone can reach and use.',
     tip_celebration: 'Room for the gatherings, music, and events the park has hosted for generations.',
     tip_play: 'Places to play for every age, from the playground to the lawns and courts.',
-    tip_place: 'Sycamore Grove Park and Ramona Hall, along the Arroyo Seco in Highland Park: one of the oldest parks in Los Angeles.',
+    tip_place: 'One of the oldest parks in Los Angeles, beside the Arroyo Seco in Highland Park.',
     a_past_01: 'The North Fork of the Arroyo Seco, 1887. Los Angeles Public Library',
     a_past_02: 'Highland Park, 1887',
     a_past_03: 'Tennis courts and a pergola in the park',
@@ -57,7 +57,9 @@ var TRANSLATIONS = {
     note_pg1: 'The design team will present research based on existing data, interviews, archival research. This first meeting will be to share information and get initial feedback and fill in the gaps with public knowledge.',
     ws_2_t: 'Based on initial feedback, the design team will present options to the public for feedback and review, to shape the overall direction of the park’s future.',
     ws_3_t: 'After reviewing design options, and getting input through focused conversations, the team will propose a phased plan for the park’s future for public feedback.',
-    note_survey: 'A statistically valid community survey with ETC Institute, open Spring/Summer 2027.'
+    note_survey: 'A statistically valid community survey with ETC Institute, open Spring/Summer 2027.',
+    hero_kicker: 'Master Plan',
+    hero_line: 'Together, we’re shaping a shared vision for the park’s future.'
   },
 
   /* ===================== ESPAÑOL ===================== */
@@ -197,13 +199,12 @@ var TRANSLATIONS = {
     win_close: 'Cerrar fotos',
     brand_html: '<span class="nw">Plan Maestro del Parque</span> <span class="nw">Sycamore Grove y Ramona Hall</span>',
     sec_team: 'El equipo',
-    vision: '<span class="vision__lead">Estamos dando forma a una visión compartida para <span class="park-name">Sycamore Grove Park y Ramona Hall</span> en Highland Park,</span> donde <span class="tw"><button type="button" class="term term--stability" data-tip="stability" aria-expanded="false">la estabilidad del vecindario</button>,</span> <span class="tw"><button type="button" class="term term--climate" data-tip="climate" aria-expanded="false">la resiliencia climática</button>,</span> <span class="tw"><button type="button" class="term term--access" data-tip="access" aria-expanded="false">la accesibilidad</button>,</span> <span class="tw"><button type="button" class="term term--celebration" data-tip="celebration" aria-expanded="false">la celebración</button></span> y <span class="tw"><button type="button" class="term term--play" data-tip="play" aria-expanded="false">el juego</button></span> definan el futuro de <span class="tw"><button type="button" class="term term--place" data-tip="place" aria-expanded="false">este lugar</button>.</span>',
     tip_stability: 'Planificar con quienes viven aquí hoy, para que el parque siga sirviéndoles.',
-    tip_climate: 'Diseñar un parque para la resiliencia climática significa mirar las condiciones pasadas, presentes y futuras. Estudiaremos la cubierta arbórea, las estrategias de enfriamiento y la mejor manera de apoyar a las poblaciones locales (humanas y no humanas) mediante plantas, infraestructura y agua.',
+    tip_climate: 'Más sombra, lugares más frescos y un mejor uso del agua, para que el parque siga sano para las personas, las plantas y los animales mientras cambia el clima.',
     tip_access: 'Senderos, baños y edificios a los que todos puedan llegar y usar.',
     tip_celebration: 'Espacio para los encuentros, la música y los eventos que el parque ha acogido por generaciones.',
     tip_play: 'Lugares para jugar a cualquier edad, desde el área de juegos hasta el césped y las canchas.',
-    tip_place: 'El parque Sycamore Grove y Ramona Hall, junto al Arroyo Seco en Highland Park: uno de los parques más antiguos de Los Ángeles.',
+    tip_place: 'Uno de los parques más antiguos de Los Ángeles, junto al Arroyo Seco en Highland Park.',
     map_recent: 'Pasado reciente',
     map_immemorial: 'Tiempos inmemoriales',
     alt_map_imm: 'Foto antigua de sicomoros altos y vegetación en Sycamore Grove, fecha desconocida.',
@@ -252,7 +253,14 @@ var TRANSLATIONS = {
     firm_mcmillen: 'aportará experiencia en ecología y planificación de cuencas, y se encargará de elaborar el EIR programático.',
     firm_terremoto: 'aportará su experiencia en el paisaje a escala muy local.',
     firm_testplot: 'cuidado comunitario de la tierra',
-    team_others: 'Otros consultores: Miasto (operaciones y mantenimiento), Rebecca Latta Consulting (arbolista), Elizabeth Brennan Strategies (mensajes para la comunidad) con Guadalupe Palma (facilitadora de reuniones), Gabrielle Rocha Crowe y Marcos Aguilar (ciencias ambientales, educación y divulgación, Conocimiento Ecológico Tradicional), Esteban Arellano (diseño web), Rio Asch Phoenix (fotografía), ETC Institute (encuestas comunitarias estadísticamente válidas), TLC Interpreting (traducción), Latitude 33 (topografía), Westside Acoustics (sonido), OCMI (estimación de costos).'
+    team_others: 'Otros consultores: Miasto (operaciones y mantenimiento), Rebecca Latta Consulting (arbolista), Elizabeth Brennan Strategies (mensajes para la comunidad) con Guadalupe Palma (facilitadora de reuniones), Gabrielle Rocha Crowe y Marcos Aguilar (ciencias ambientales, educación y divulgación, Conocimiento Ecológico Tradicional), Esteban Arellano (diseño web), Rio Asch Phoenix (fotografía), ETC Institute (encuestas comunitarias estadísticamente válidas), TLC Interpreting (traducción), Latitude 33 (topografía), Westside Acoustics (sonido), OCMI (estimación de costos).',
+    hero_kicker: 'Plan Maestro',
+    hero_title: '<span class="hero__l1">Parque Sycamore Grove</span> <span class="hero__l2">y Ramona Hall</span>',
+    hero_line: 'En comunidad, creamos una visión compartida para el futuro del parque.',
+    deck_label: 'Lo que guía el plan',
+    deck: 'Imagina un parque donde <span class="tw"><button type="button" class="val val--stability" data-tip="stability" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>la</span> estabilidad del vecindario</button>,</span> <span class="tw"><button type="button" class="val val--climate" data-tip="climate" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>la</span> resiliencia clim&aacute;tica</button>,</span> <span class="tw"><button type="button" class="val val--access" data-tip="access" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>la</span> accesibilidad</button>,</span> <span class="tw"><button type="button" class="val val--celebration" data-tip="celebration" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>la</span> celebraci&oacute;n</button></span> y <span class="tw"><button type="button" class="val val--play" data-tip="play" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>el</span> juego</button></span> definan el futuro de <span class="tw"><button type="button" class="val val--place" data-tip="place" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>este</span> lugar</button>.</span>',
+    deck_hint: 'Toca o señala una palabra para saber más.',
+    motion_reduce: 'Reducir movimiento'
   },
 
   /* ===================== 粵語 (繁體中文) ===================== */
@@ -392,13 +400,12 @@ var TRANSLATIONS = {
     win_close: '關閉相片',
     brand_html: '<span class="nw">Sycamore Grove公園及</span><span class="nw">Ramona Hall總體規劃</span>',
     sec_team: '團隊',
-    vision: '<span class="vision__lead">我們正為Highland Park的<span class="park-name">Sycamore Grove</span>公園及<span class="park-name">Ramona Hall</span>塑造共同願景，</span>讓<span class="tw"><button type="button" class="term term--stability" data-tip="stability" aria-expanded="false">社區穩定</button>、</span><span class="tw"><button type="button" class="term term--climate" data-tip="climate" aria-expanded="false">氣候韌性</button>、</span><span class="tw"><button type="button" class="term term--access" data-tip="access" aria-expanded="false">無障礙</button>、</span><span class="tw"><button type="button" class="term term--celebration" data-tip="celebration" aria-expanded="false">慶祝</button></span>和<span class="tw"><button type="button" class="term term--play" data-tip="play" aria-expanded="false">遊樂</button></span>塑造<span class="tw"><button type="button" class="term term--place" data-tip="place" aria-expanded="false">這個地方</button></span>的未來。',
     tip_stability: '與現時住在這裡的人一起規劃，讓公園繼續為他們服務。',
-    tip_climate: '為氣候韌性設計公園，意味著要考慮過去、現在和未來的情況。我們會研究樹冠覆蓋、降溫策略，以及如何透過植物、基礎設施和水，好好支援本地的人和其他生物。',
+    tip_climate: '更多樹蔭、更涼快的地方，更善用水資源，讓公園在氣候轉變下，繼續照顧人、植物和動物。',
     tip_access: '人人都能到達和使用的步道、洗手間和建築物。',
     tip_celebration: '為公園世代舉辦的聚會、音樂和活動保留空間。',
     tip_play: '適合各個年齡的遊樂地方，由遊樂場到草地和球場。',
-    tip_place: '位於Highland Park、Arroyo Seco旁的Sycamore Grove公園及Ramona Hall，是洛杉磯歷史最悠久的公園之一。',
+    tip_place: '洛杉磯歷史最悠久的公園之一，位於Highland Park的Arroyo Seco旁。',
     map_recent: '近代',
     map_immemorial: '遠古時期',
     alt_map_imm: 'Sycamore Grove高大梧桐樹和灌木的舊相片，日期不詳。',
@@ -447,7 +454,14 @@ var TRANSLATIONS = {
     firm_mcmillen: '會提供生態和流域規劃方面的專業知識，並負責編製計劃性環境影響報告。',
     firm_terremoto: '會帶來非常在地的園境專業知識。',
     firm_testplot: '社區土地護理',
-    team_others: '其他顧問包括：Miasto（營運及保養）、Rebecca Latta Consulting（樹藝師）、Elizabeth Brennan Strategies（社區訊息）及Guadalupe Palma（會議主持）、Gabrielle Rocha Crowe及Marcos Aguilar（環境科學、教育及外展、傳統生態知識）、Esteban Arellano（網站設計）、Rio Asch Phoenix（攝影）、ETC Institute（具統計代表性的社區調查）、TLC Interpreting（翻譯）、Latitude 33（土地測量）、Westside Acoustics（聲學）、OCMI（成本估算）。'
+    team_others: '其他顧問包括：Miasto（營運及保養）、Rebecca Latta Consulting（樹藝師）、Elizabeth Brennan Strategies（社區訊息）及Guadalupe Palma（會議主持）、Gabrielle Rocha Crowe及Marcos Aguilar（環境科學、教育及外展、傳統生態知識）、Esteban Arellano（網站設計）、Rio Asch Phoenix（攝影）、ETC Institute（具統計代表性的社區調查）、TLC Interpreting（翻譯）、Latitude 33（土地測量）、Westside Acoustics（聲學）、OCMI（成本估算）。',
+    hero_kicker: '總體規劃',
+    hero_title: '<span class="hero__l1">Sycamore Grove公園</span> <span class="hero__l2">及Ramona Hall</span>',
+    hero_line: '我們正一起為公園的未來塑造共同願景。',
+    deck_label: '引導規劃的價值',
+    deck: '想像一個公園，讓<span class="tw"><button type="button" class="val val--stability" data-tip="stability" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>社區穩定</span></button>、</span><span class="tw"><button type="button" class="val val--climate" data-tip="climate" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>氣候韌性</span></button>、</span><span class="tw"><button type="button" class="val val--access" data-tip="access" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>無障礙</span></button>、</span><span class="tw"><button type="button" class="val val--celebration" data-tip="celebration" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>慶祝</span></button></span>和<span class="tw"><button type="button" class="val val--play" data-tip="play" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>遊樂</span></button></span>塑造<span class="tw"><button type="button" class="val val--place" data-tip="place" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>這個地方</span></button></span>的未來。',
+    deck_hint: '輕觸或指向字詞，了解更多。',
+    motion_reduce: '減少動態效果'
   },
 
   /* ===================== 普通话 (简体中文) ===================== */
@@ -587,13 +601,12 @@ var TRANSLATIONS = {
     win_close: '关闭照片',
     brand_html: '<span class="nw">Sycamore Grove公园及</span><span class="nw">Ramona Hall总体规划</span>',
     sec_team: '团队',
-    vision: '<span class="vision__lead">我们正在为Highland Park的<span class="park-name">Sycamore Grove</span>公园及<span class="park-name">Ramona Hall</span>塑造共同愿景，</span>让<span class="tw"><button type="button" class="term term--stability" data-tip="stability" aria-expanded="false">社区稳定</button>、</span><span class="tw"><button type="button" class="term term--climate" data-tip="climate" aria-expanded="false">气候韧性</button>、</span><span class="tw"><button type="button" class="term term--access" data-tip="access" aria-expanded="false">无障碍</button>、</span><span class="tw"><button type="button" class="term term--celebration" data-tip="celebration" aria-expanded="false">庆祝</button></span>和<span class="tw"><button type="button" class="term term--play" data-tip="play" aria-expanded="false">游乐</button></span>塑造<span class="tw"><button type="button" class="term term--place" data-tip="place" aria-expanded="false">这个地方</button></span>的未来。',
     tip_stability: '与现在住在这里的人一起规划，让公园继续为他们服务。',
-    tip_climate: '为气候韧性设计公园，意味着要考虑过去、现在和未来的状况。我们将研究树冠覆盖、降温策略，以及如何通过植物、基础设施和水，更好地支持本地的人类和非人类群体。',
+    tip_climate: '更多树荫、更凉爽的地方，更善用水资源，让公园在气候变化中，继续照顾人、植物和动物。',
     tip_access: '人人都能到达和使用的步道、卫生间和建筑。',
     tip_celebration: '为公园世代举办的聚会、音乐和活动保留空间。',
     tip_play: '适合各个年龄段的游乐场所，从游乐场到草坪和球场。',
-    tip_place: '位于Highland Park、Arroyo Seco旁的Sycamore Grove公园及Ramona Hall，是洛杉矶历史最悠久的公园之一。',
+    tip_place: '洛杉矶历史最悠久的公园之一，位于Highland Park的Arroyo Seco旁。',
     map_recent: '近代',
     map_immemorial: '远古时期',
     alt_map_imm: 'Sycamore Grove高大梧桐树和灌木的老照片，日期不详。',
@@ -642,7 +655,14 @@ var TRANSLATIONS = {
     firm_mcmillen: '将提供生态和流域规划方面的专业知识，并负责编制规划性环境影响报告。',
     firm_terremoto: '将带来高度在地的景观专业知识。',
     firm_testplot: '社区土地养护',
-    team_others: '其他顾问包括：Miasto（运营及维护）、Rebecca Latta Consulting（树艺师）、Elizabeth Brennan Strategies（社区信息传播）及Guadalupe Palma（会议主持）、Gabrielle Rocha Crowe及Marcos Aguilar（环境科学、教育与外展、传统生态知识）、Esteban Arellano（网站设计）、Rio Asch Phoenix（摄影）、ETC Institute（具有统计代表性的社区调查）、TLC Interpreting（翻译）、Latitude 33（土地测量）、Westside Acoustics（声学）、OCMI（成本估算）。'
+    team_others: '其他顾问包括：Miasto（运营及维护）、Rebecca Latta Consulting（树艺师）、Elizabeth Brennan Strategies（社区信息传播）及Guadalupe Palma（会议主持）、Gabrielle Rocha Crowe及Marcos Aguilar（环境科学、教育与外展、传统生态知识）、Esteban Arellano（网站设计）、Rio Asch Phoenix（摄影）、ETC Institute（具有统计代表性的社区调查）、TLC Interpreting（翻译）、Latitude 33（土地测量）、Westside Acoustics（声学）、OCMI（成本估算）。',
+    hero_kicker: '总体规划',
+    hero_title: '<span class="hero__l1">Sycamore Grove公园</span> <span class="hero__l2">及Ramona Hall</span>',
+    hero_line: '我们正一起为公园的未来塑造共同愿景。',
+    deck_label: '引导规划的价值',
+    deck: '想象一个公园，让<span class="tw"><button type="button" class="val val--stability" data-tip="stability" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>社区稳定</span></button>、</span><span class="tw"><button type="button" class="val val--climate" data-tip="climate" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>气候韧性</span></button>、</span><span class="tw"><button type="button" class="val val--access" data-tip="access" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>无障碍</span></button>、</span><span class="tw"><button type="button" class="val val--celebration" data-tip="celebration" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>庆祝</span></button></span>和<span class="tw"><button type="button" class="val val--play" data-tip="play" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>游乐</span></button></span>塑造<span class="tw"><button type="button" class="val val--place" data-tip="place" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>这个地方</span></button></span>的未来。',
+    deck_hint: '轻触或指向词语，了解更多。',
+    motion_reduce: '减少动态效果'
   }
 };
 

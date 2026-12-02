@@ -8,14 +8,26 @@
   <meta name="theme-color" content="#F2E9DD">
   <meta property="og:title" content="Sycamore Grove Park &amp; Ramona Hall Master Plan">
   <meta property="og:description" content="We are working in community to develop a shared vision for Sycamore Grove Park and Ramona Hall Community Center.">
-  <meta property="og:image" content="Images/landing-grove-1200.jpg">
+  <meta property="og:image" content="Images/hero-grove-1200.jpg">
   <!-- Google Analytics: add the shared RAP tag here if RAP confirms (the sister sites use G-YDJCKE2F5T). -->
   <!-- Figtree stands in for CircularXX until the RAP font files are added to /Fonts. Remove these three lines then. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
-  <script>document.documentElement.className += ' js';</script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script>
+    /* "motion" turns on the entrance animations (see Motion in style.css) unless the device or the
+       visitor's own switch asks for reduced motion. If main.js never runs, the page shows after 4 seconds. */
+    (function (r) {
+      r.className += ' js';
+      var pref = null; try { pref = localStorage.getItem('sgv-motion'); } catch (e) {}
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (pref !== 'reduce' && (pref === 'full' || !reduce) && 'IntersectionObserver' in window) {
+        r.className += ' motion';
+        setTimeout(function () { if (!window.SGV_READY) r.classList.remove('motion'); }, 4000);
+      }
+    })(document.documentElement);
+  </script>
 </head>
 <body>
 
@@ -126,6 +138,7 @@
       <li><a href="#materials" data-i18n="sec_materials">Project Materials</a></li>
     </ol>
     <p class="menu__contact"><span data-i18n="contact_label">Questions or comments?</span> <a href="mailto:sycamore@staynerarchitects.com">sycamore@staynerarchitects.com</a></p>
+    <p class="menu__motion"><button type="button" class="motion-switch" role="switch" aria-checked="false"><span class="motion-switch__track" aria-hidden="true"></span><span data-i18n="motion_reduce">Reduce motion</span></button></p>
     <!-- DRAFT ONLY --><p><button class="menu__review" type="button" data-open="notes" data-close>Draft review notes</button></p>
   </div>
 </dialog>
@@ -133,23 +146,29 @@
 <main id="main">
 
   <!-- ============ OPENING ============
-       The sentence shows in the chosen language. The highlighted words show a short note on hover,
-       tap or keyboard focus. Save the Date switches between English and Spanish (or Chinese). -->
-  <section class="screen screen--cream landing" id="intro" aria-labelledby="intro-title">
-    <div class="wrap landing__grid">
-      <h1 class="sr-only" id="intro-title" data-i18n="site_name">Sycamore Grove Park &amp; Ramona Hall Master Plan</h1>
-      <div class="landing__copy">
-        <p class="vision" data-i18n-html="vision"><span class="vision__lead">We are shaping a shared vision for <span class="park-name">Sycamore Grove Park &amp; Ramona Hall</span> in Highland Park</span> where <span class="tw"><button type="button" class="term term--stability" data-tip="stability" aria-expanded="false">neighborhood stability</button>,</span> <span class="tw"><button type="button" class="term term--climate" data-tip="climate" aria-expanded="false">climate resilience</button>,</span> <span class="tw"><button type="button" class="term term--access" data-tip="access" aria-expanded="false">accessibility</button>,</span> <span class="tw"><button type="button" class="term term--celebration" data-tip="celebration" aria-expanded="false">celebration</button></span> and <span class="tw"><button type="button" class="term term--play" data-tip="play" aria-expanded="false">play</button></span> shape the future of <span class="tw"><button type="button" class="term term--place" data-tip="place" aria-expanded="false">this place</button>.</span></p>
-        <div class="vision__tip" id="vision-tip" aria-live="polite"></div>
+       The park's name, then one line in two languages: the chosen language first, then Spanish
+       (or English, when Spanish or Chinese is chosen), so Spanish is on the first screen for everyone.
+       The photo sits below the text, never under it. Save the Date switches languages every 5 seconds. -->
+  <section class="screen screen--cream hero" id="intro" aria-labelledby="intro-title">
+    <div class="wrap hero__wrap">
+      <div class="hero__head">
+        <p class="hero__kicker"><span data-i18n="hero_kicker">Master Plan</span> <span class="hero__dot" aria-hidden="true">&middot;</span> <span class="hero__second" data-i18n="hero_kicker" data-i18n-lang="second" lang="es">Plan Maestro</span></p>
+        <h1 class="hero__title" id="intro-title" data-i18n-html="hero_title"><span class="hero__l1">Sycamore Grove Park</span> <span class="hero__l2">&amp; Ramona Hall</span></h1>
+        <div class="hero__lines">
+          <p class="hero__line" data-i18n="hero_line">Together, we&rsquo;re shaping a shared vision for the park&rsquo;s future.</p>
+          <p class="hero__line hero__second" data-i18n="hero_line" data-i18n-lang="second" lang="es">En comunidad, creamos una visi&oacute;n compartida para el futuro del parque.</p>
+        </div>
       </div>
-      <figure class="landing__photo">
-        <img src="Images/landing-grove-1200.jpg"
-             srcset="Images/landing-grove-700.jpg 700w, Images/landing-grove-1200.jpg 1200w"
-             sizes="(min-width: 900px) 30vw, 80vw"
-             width="1200" height="1500"
-             alt="Sycamores leaning over the lawn at Sycamore Grove Park."
-             data-i18n-alt="alt_landing"
-             fetchpriority="high">
+      <div class="hero__media">
+        <figure class="hero__photo">
+          <img src="Images/hero-grove-1200.jpg"
+               srcset="Images/hero-grove-700.jpg 700w, Images/hero-grove-1200.jpg 1200w, Images/hero-grove-2000.jpg 2000w"
+               sizes="(min-width: 1440px) 1328px, 94vw"
+               width="2000" height="1000"
+               alt="Sycamores leaning over the lawn at Sycamore Grove Park."
+               data-i18n-alt="alt_landing"
+               fetchpriority="high">
+        </figure>
         <!-- Save the date: switches between English and Spanish (or Chinese) every 5 seconds; links to Get Involved -->
         <a class="stamp" href="#involved">
           <span class="stamp__face is-on" data-face="en" lang="en">
@@ -158,12 +177,26 @@
             <time class="stamp__when" datetime="2027-02-20" data-i18n="gathering_1_short" data-i18n-lang="en">Sat, Feb 20, 2027</time>
           </span>
           <span class="stamp__face" data-face="alt" lang="es">
-            <span class="stamp__top" data-i18n="stamp" data-i18n-lang="alt">¡Reserva la fecha!</span>
-            <span class="stamp__what" data-i18n="gathering_1" data-i18n-lang="alt">Encuentro público #1</span>
-            <time class="stamp__when" datetime="2027-02-20" data-i18n="gathering_1_short" data-i18n-lang="alt">Sáb. 20 de febrero de 2027</time>
+            <span class="stamp__top" data-i18n="stamp" data-i18n-lang="alt">&iexcl;Reserva la fecha!</span>
+            <span class="stamp__what" data-i18n="gathering_1" data-i18n-lang="alt">Encuentro p&uacute;blico #1</span>
+            <time class="stamp__when" datetime="2027-02-20" data-i18n="gathering_1_short" data-i18n-lang="alt">S&aacute;b. 20 de febrero de 2027</time>
           </span>
         </a>
-      </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VALUES (the "deck") ============
+       One centered sentence. Each value has a small park photo beside it, in grayscale until you point at
+       or tap the value; then its color comes in and a short note opens in its own shape. Keyboard: Tab to
+       a value; Enter keeps the note open; Escape closes it. The sentence and notes live in translations.js. -->
+  <section class="screen screen--cream deck" id="values" aria-labelledby="values-title">
+    <div class="wrap deck__wrap">
+      <h2 class="deck__label" id="values-title" data-i18n="deck_label">What guides the plan</h2>
+      <p class="deck__text" data-i18n-html="deck">Imagine a park where <span class="tw"><button type="button" class="val val--stability" data-tip="stability" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>neighborhood</span> stability</button>,</span> <span class="tw"><button type="button" class="val val--climate" data-tip="climate" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>climate</span> resilience</button>,</span> <span class="tw"><button type="button" class="val val--access" data-tip="access" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>accessibility</span></button>,</span> <span class="tw"><button type="button" class="val val--celebration" data-tip="celebration" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>celebration</span></button></span> and <span class="tw"><button type="button" class="val val--play" data-tip="play" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>play</span></button></span> shape the future of <span class="tw"><button type="button" class="val val--place" data-tip="place" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>this</span> place</button>.</span></p>
+      <p class="deck__hint" data-i18n="deck_hint">Tap or point to a word to learn more.</p>
+      <p class="sr-only" id="deck-tip" aria-live="polite"></p>
+      <div class="deck__pop" aria-hidden="true"><div class="deck__shape"><p class="deck__note"></p></div></div>
     </div>
   </section>
 
@@ -293,6 +326,8 @@
           </a>
         </div>
       </div>
+
+      <p class="park__note"><span data-i18n="timeline_note">This is a working timeline. We anticipate errors and gaps. We appreciate your engagement and encourage you to email us with any corrections or comments.</span> <a href="mailto:sycamore@staynerarchitects.com">sycamore@staynerarchitects.com</a></p>
     </div>
   </section>
 
@@ -325,6 +360,8 @@
           </div>
         </div>
 
+        <!-- all four panels share one spot, so the section keeps the height of the tallest -->
+        <div class="phase-panels">
         <div class="phase-panel" role="tabpanel" id="phase-1" aria-labelledby="phase-tab-1" tabindex="0">
           <div class="phase-panel__lead">
             <p class="phase-panel__dates"><span class="season" data-at="2026-10-01"></span><span class="phase-panel__to" aria-hidden="true"></span><span class="season" data-at="2027-04-01"></span></p>
@@ -377,10 +414,10 @@
           </ul>
           <div class="note" aria-live="polite"></div>
         </div>
+        </div>
       </div>
 
       <div class="plan__foot">
-        <p class="plan__note"><span data-i18n="timeline_note">This is a working timeline. We anticipate errors and gaps. We appreciate your engagement and encourage you to email us with any corrections or comments.</span> <a href="mailto:sycamore@staynerarchitects.com">sycamore@staynerarchitects.com</a></p>
       <ul class="legend" aria-hidden="true">
         <li><span class="ic ic--meeting"></span> <span data-i18n="key_meeting">Meeting</span></li>
         <li><span class="ic ic--doc"></span> <span data-i18n="key_doc">Document</span></li>
@@ -523,6 +560,7 @@
   </div>
   <div class="wrap footer__legal">
     <p data-i18n="footer_rights">&copy; 2026 City of Los Angeles Department of Recreation and Parks. All rights reserved.</p>
+    <p class="footer__motion"><button type="button" class="motion-switch" role="switch" aria-checked="false"><span class="motion-switch__track" aria-hidden="true"></span><span data-i18n="motion_reduce">Reduce motion</span></button></p>
     <p class="footer__credits"><span data-i18n="footer_photos">Photos: Rio Asch Phoenix</span> <span aria-hidden="true">&middot;</span> <span data-i18n="footer_design">Website design: Esteban Arellano</span></p>
   </div>
 </footer>
@@ -547,24 +585,21 @@
       <h2 id="notes-title">Review notes</h2>
       <button class="close-btn" type="button" data-close>Close <span aria-hidden="true">&times;</span></button>
     </div>
-    <p>Draft 5, December 1, 2026. To check or send over:</p>
+    <p>Draft 6, December 2, 2026. From the December 1 check-in and the mood board:</p>
     <ol class="notes">
-      <li><strong>Opening.</strong> The sentence shows in the chosen language only. Save the Date still switches between English and Spanish (or Chinese) every 5 seconds and pauses when pointed at.</li>
-      <li><strong>Hover notes.</strong> The climate resilience note is the team&rsquo;s text. The other five (neighborhood stability, accessibility, celebration, play, this place) are my draft copy; please edit.</li>
-      <li><strong>Map.</strong> I placed number 7 on Current and Recent Past; please check. All dates now use &ldquo;~&rdquo;. Recent Past item 6 now reads &ldquo;channelized ~1930s&rdquo;, from the team&rsquo;s Timeline document; please confirm. Ru is making the Recent Past image stand out more.</li>
-      <li><strong>Historic photos.</strong> Captions are mine. Please confirm permission and credits: two come from the Los Angeles Public Library and one from the California Historical Society (USC Digital Library); the rest have no source noted. The Time Immemorial tab uses the sycamore photo from the Drive link.</li>
-      <li><strong>The Plan.</strong> Only the first two phases were in the mock. Dates and items for Document Production and Environmental Review come from the earlier timeline. The mock repeated the first phase&rsquo;s text under Designing Together, so it uses the earlier engagement text. Public Gatherings #2 and #3 use the earlier workshop text; the survey note is from Get Involved.</li>
-      <li><strong>Team.</strong> Text from the team&rsquo;s document. The Terremoto sentence ended mid-phrase (&ldquo;creating critical&rdquo;), so it stops at &ldquo;expertise&rdquo; for now. Collective UNBound and Test Plot are short phrases, not sentences. &ldquo;Managing and effective processes&rdquo; now reads &ldquo;managing an effective process&rdquo;.</li>
-      <li><strong>Email list.</strong> Ready for Mailchimp: paste the form address into MAILCHIMP_URL in main.js. Until then it sends nothing. The feedback form is gone; people email instead.</li>
-      <li><strong>Public Gathering #1.</strong> Add the location once it&rsquo;s set.</li>
-      <li><strong>Translations.</strong> All new text is translated. A City translator should review before launch.</li>
-      <li><strong>Typeface.</strong> Figtree stands in for CircularXX until we have the RAP font files.</li>
+      <li><strong>Opening.</strong> Simpler: the park&rsquo;s name large, one line in English and Spanish, and the photo below (no text on the photo). Spanish shows on the English page; on the Spanish and Chinese pages, English is the second line. The wording is a placeholder until the team sends its sentence.</li>
+      <li><strong>Values (new section below the opening).</strong> One centered sentence with small park photos beside each value. Photos and words stay gray until pointed at or tapped; then their color comes in and a short note opens in its own shape (house, cloud, circle, star, flower, arch). Notes are shorter and plainer; the climate note is condensed from the team&rsquo;s text. Wording is a placeholder.</li>
+      <li><strong>Motion.</strong> Titles rise in word by word, then text and pictures ease in as each section arrives. The page follows the device&rsquo;s &ldquo;reduce motion&rdquo; setting, and a &ldquo;Reduce motion&rdquo; switch in the menu and footer turns it off (it also stops Save the Date from switching languages).</li>
+      <li><strong>Scrolling.</strong> For very sensitive mice and trackpads that couldn&rsquo;t get past a section, a small scroll now moves to the next section. Worth asking Jackie to try.</li>
+      <li><strong>The Plan</strong> no longer jumps when you switch phases.</li>
+      <li><strong>The working-timeline note</strong> is back at the bottom of The Park. Its wording is still to be revised (&ldquo;timeline&rdquo; reads as The Plan).</li>
+      <li><strong>Still open from draft 5:</strong> map marker 7 and &ldquo;channelized ~1930s&rdquo;; credits and permission for the historic photos; text for Document Production and Environmental Review; the cut-off Terremoto sentence; the Mailchimp form address; the location of Public Gathering #1; a City translator&rsquo;s review; the CircularXX font files.</li>
     </ol>
   </div>
 </dialog>
 <button class="review-pill" type="button" data-open="notes">Draft · Review notes</button>
 
-<script src="translations.js?v=9"></script>
-<script src="main.js?v=9"></script>
+<script src="translations.js?v=10"></script>
+<script src="main.js?v=10"></script>
 </body>
 </html>

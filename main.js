@@ -1,7 +1,7 @@
 /* Sycamore Grove Park & Ramona Hall Master Plan: page behavior.
    No libraries. The page reads fine without this file; it adds the menu, language switching,
-   the hover notes, the Save the Date switch, the map views, the photo window, the phase diagram
-   and the email list. */
+   the value notes, the Save the Date switch, the map views, the photo window, the phase diagram,
+   the email list, the entrance motion (and its switch) and help for very sensitive scroll wheels. */
 
 /* ---------- Settings ----------
    MAILCHIMP_URL: the address of the team's Mailchimp signup form. In Mailchimp, open
@@ -18,6 +18,8 @@ var MAILCHIMP_URL = '';
   function t(key) { return (T[LANG] && T[LANG][key]) || (T.EN && T.EN[key]) || ''; }
   /* the second language on the Save the Date stamp: Spanish, unless Cantonese or Mandarin is chosen */
   function altLang() { return LANG === 'YUE' || LANG === 'ZH' ? LANG : 'ES'; }
+  /* the second line of the opening: Spanish on the English page, English on every other page */
+  function secondLang() { return LANG === 'EN' ? 'ES' : 'EN'; }
   function htmlLang(code) { return (window.LANGS && LANGS[code] && LANGS[code].html) || 'en'; }
 
   /* ---------- Review-notes button shows once the opening has scrolled past (draft only) ---------- */
@@ -72,11 +74,12 @@ var MAILCHIMP_URL = '';
     }
     return el.dataset[k];
   }
-  /* data-i18n-lang="en" keeps the English; data-i18n-lang="alt" shows the second language */
+  /* data-i18n-lang="en" keeps the English; "alt" shows the stamp's second language; "second" the opening's */
   function dictFor(el) {
     var fixed = el.getAttribute('data-i18n-lang');
     if (fixed === 'en') return {};
     if (fixed === 'alt') return T[altLang()] || {};
+    if (fixed === 'second') return T[secondLang()] || {};
     return T[LANG] || {};
   }
 
@@ -89,6 +92,7 @@ var MAILCHIMP_URL = '';
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var en = original(el, 'Aria'); el.setAttribute('aria-label', dictFor(el)[el.getAttribute('data-i18n-aria')] || en); });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { var en = original(el, 'Alt'); el.setAttribute('alt', dictFor(el)[el.getAttribute('data-i18n-alt')] || en); });
     document.querySelectorAll('.stamp__face[data-face="alt"]').forEach(function (el) { el.lang = htmlLang(altLang()); });
+    document.querySelectorAll('[data-i18n-lang="second"]').forEach(function (el) { el.lang = htmlLang(secondLang()); });
 
     document.documentElement.lang = meta.html;
     var albumTitle = document.querySelector('.album__title');
@@ -99,9 +103,10 @@ var MAILCHIMP_URL = '';
     try { localStorage.setItem('sgv-lang', LANG); } catch (e) { /* storage unavailable */ }
 
     drawSeasons();
-    if (visionNotes) visionNotes.reset();
+    if (deckNotes) deckNotes.reset();
     if (planNotes) planNotes.reset();
     renderPhoto();
+    prepareMotion();
   }
   if (langList) langList.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); setLangMenu(false); langBtn.focus(); });
@@ -138,24 +143,65 @@ var MAILCHIMP_URL = '';
     var pad = Math.ceil(h * 0.22) + 8;
     el.style.paddingTop = el.style.paddingBottom = pad + 'px';
   }
-  window.addEventListener('resize', function () { document.querySelectorAll('.vision__tip.is-on, .note.is-on').forEach(fitOval); });
+  window.addEventListener('resize', function () { document.querySelectorAll('.note.is-on').forEach(fitOval); });
 
-  /* opening: the note appears beside the sentence */
-  var copy = document.querySelector('.landing__copy');
-  var visionTip = document.getElementById('vision-tip');
-  var visionNotes = copy && visionTip && noteGroup(copy, '.term', function (btn) {
-    [].slice.call(visionTip.classList).forEach(function (c) { if (c === 'is-on' || /^tip--/.test(c)) visionTip.classList.remove(c); });
-    visionTip.textContent = '';
-    fitOval(visionTip);
+  /* values: the note opens in the value's own shape, beside the word (below the sentence on phones).
+     The shape widens until the text fits inside it. A screen reader hears the note through #deck-tip. */
+  var deck = document.querySelector('.deck__wrap');
+  var deckLive = document.getElementById('deck-tip');
+  var deckPop = document.querySelector('.deck__pop');
+  var deckNow = null;
+  function fitShape() {
+    var shape = deckPop.querySelector('.deck__shape'), note = shape.firstElementChild;
+    deckPop.style.width = '';
+    var w = deckPop.offsetWidth, max = Math.min(480, deck.clientWidth);
+    function room() { var cs = getComputedStyle(shape); return shape.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); }
+    for (var k = 0; k < 24 && note.offsetHeight > room() && w < max; k++) { w += 16; deckPop.style.width = w + 'px'; }
+  }
+  /* The note sits just above the sentence (for words in its top half) or just below it (bottom half),
+     lined up with its word, so it never covers the other values. */
+  function placePop(btn) {
+    if (getComputedStyle(deckPop).position !== 'absolute') { deckPop.style.left = deckPop.style.top = ''; return; }
+    var wr = deck.getBoundingClientRect(), tr = deck.querySelector('.deck__text').getBoundingClientRect();
+    var r = btn.getClientRects()[0] || btn.getBoundingClientRect();
+    var w = deckPop.offsetWidth, h = deckPop.offsetHeight, gap = 10;
+    var header = document.getElementById('site-header');
+    var minY = (header ? header.getBoundingClientRect().bottom : 0) + 8, maxY = window.innerHeight - 8;
+    var cx = r.left + r.width / 2 - wr.left;
+    var x = Math.max(0, Math.min(cx - w / 2, wr.width - w));
+    var upper = r.top + r.height / 2 < tr.top + tr.height / 2;
+    var roomAbove = tr.top - gap - minY, roomBelow = maxY - tr.bottom - gap;
+    if (upper && roomAbove < h && roomBelow >= h) upper = false;
+    else if (!upper && roomBelow < h && roomAbove >= h) upper = true;
+    else if (roomAbove < h && roomBelow < h) {
+      /* no clean spot on screen: take the side where the note won't cover the word itself */
+      var coversAbove = minY + h > r.top, coversBelow = maxY - h < r.bottom;
+      if (coversAbove !== coversBelow) upper = !coversAbove;
+    }
+    var y = upper ? Math.max(minY, tr.top - gap - h) : Math.min(maxY - h, tr.bottom + gap);
+    deckPop.style.left = Math.round(x) + 'px';
+    deckPop.style.top = Math.round(y - wr.top) + 'px';
+    deckPop.style.setProperty('--ox', Math.round(cx - x) + 'px');
+    deckPop.style.setProperty('--oy', upper ? '100%' : '0%');
+  }
+  var deckNotes = deck && deckPop && noteGroup(deck, '.val', function (btn) {
+    if (btn && btn === deckNow && deckPop.classList.contains('is-on')) return;   /* already showing */
+    deckNow = btn;
+    deck.classList.toggle('has-pop', !!btn);
+    deck.querySelectorAll('.val').forEach(function (v) { v.classList.toggle('is-lit', v === btn); });
+    deckPop.className = 'deck__pop';
+    if (deckLive) deckLive.textContent = btn ? t('tip_' + btn.getAttribute('data-tip')) : '';
     if (!btn) return;
-    visionTip.textContent = t('tip_' + btn.getAttribute('data-tip'));
-    visionTip.classList.add('is-on', 'tip--' + btn.getAttribute('data-tip'));
-    fitOval(visionTip);
+    deckPop.querySelector('.deck__note').textContent = t('tip_' + btn.getAttribute('data-tip'));
+    void deckPop.offsetWidth;   /* restart the pop each time */
+    deckPop.className = 'deck__pop is-on pop--' + btn.getAttribute('data-tip');
+    fitShape();
+    placePop(btn);
   });
-  if (copy && visionTip) {
-    new MutationObserver(function () {
-      copy.querySelectorAll('.term:not([aria-controls])').forEach(function (b) { b.setAttribute('aria-controls', 'vision-tip'); });
-    }).observe(copy, { childList: true, subtree: true });
+  if (deckNotes) {
+    /* a tap anywhere else closes a note that was kept open */
+    document.addEventListener('click', function (e) { if (deckNow && !e.target.closest('.val')) deckNotes.reset(); });
+    window.addEventListener('resize', function () { if (deckNow) { fitShape(); placePop(deckNow); } });
   }
 
   /* ---------- Save the date: switches language every 5 seconds; pauses while pointed at or focused ---------- */
@@ -163,7 +209,7 @@ var MAILCHIMP_URL = '';
   if (stamp) {
     var faces = stamp.querySelectorAll('.stamp__face'), face = 0, hold = false;
     setInterval(function () {
-      if (hold || document.hidden) return;
+      if (hold || document.hidden || !motionOn()) return;
       face = (face + 1) % faces.length;
       faces.forEach(function (f, i) { f.classList.toggle('is-on', i === face); });
     }, 5000);
@@ -320,6 +366,7 @@ var MAILCHIMP_URL = '';
     var note = btn.closest('.phase-panel').querySelector('.note');
     var kind = (btn.closest('.it').className.match(/it--(\w+)/) || [])[1] || '';
     note.textContent = t(btn.getAttribute('data-note'));
+    void note.offsetWidth;
     note.className = 'note is-on note--' + kind;
     fitOval(note);
   });
@@ -361,8 +408,138 @@ var MAILCHIMP_URL = '';
     }).catch(function () { status.textContent = t('msg_error'); });
   });
 
+  /* ---------- Motion ----------
+     Sections ease in as they arrive: titles word by word, then their text and pictures, each a little after
+     the one before. This follows the device's "reduce motion" setting; the "Reduce motion" switch in the menu
+     and footer overrides it (and is remembered), and also stops Save the Date from switching languages.
+     To change what moves, edit REVEAL: [what, how, first delay in ms, extra delay for each next one].
+     How: '' rises in, 'zoom' grows in, 'wipe' opens upward (the photo), 'pop' pops (Save the Date). */
+  var root = document.documentElement;
+  var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function motionOn() { return root.classList.contains('motion'); }
+  var REVEAL = [
+    ['.hero__kicker', '', 0, 0], ['.hero__line', '', 560, 120], ['.hero__photo', 'wipe', 240, 0], ['.stamp', 'pop', 1150, 0],
+    ['.deck__label', '', 0, 0], ['.deck__text', '', 100, 0], ['.deck__hint', '', 1000, 0],
+    ['.park__text > p', '', 260, 90], ['.seg--tabs', '', 200, 0], ['.map__circle', 'zoom', 260, 0], ['.map__side', '', 420, 0],
+    ['.plan__head .statement', '', 220, 0], ['.prelim', '', 320, 0], ['.cycle__span', '', 380, 0],
+    ['.cycle__row > *', 'zoom', 420, 70], ['.phase-panels', '', 700, 0], ['.plan__foot', '', 820, 0],
+    ['.ways > li', '', 240, 90], ['.signup', '', 560, 0],
+    ['.team__lead', '', 220, 0], ['.team__contact', '', 320, 0], ['.firms > li', '', 260, 45], ['.others', '', 600, 0],
+    ['.faq__list > details', '', 220, 60], ['.table-wrap', '', 240, 0]
+  ];
+  var TITLES = [['.hero__title', 120], ['.sec-title', 0]];
+  REVEAL.forEach(function (r) {
+    document.querySelectorAll(r[0]).forEach(function (el, i) {
+      el.setAttribute('data-rv', r[1]);
+      el.style.setProperty('--d', (r[2] + i * r[3]) + 'ms');
+    });
+  });
+  /* Titles are split into words for the animation. Screen readers get one hidden copy of the whole title
+     and skip the word pieces, so the title is read normally. Done again after each language change. */
+  function splitWords(el, d0) {
+    if (el.querySelector('.w')) return;
+    var plain = el.textContent.replace(/\s+/g, ' ').trim(), i = 0, nodes = [];
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment();
+      node.nodeValue.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement('span'), inner = document.createElement('span');
+        w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+        inner.textContent = part; inner.style.setProperty('--i', i++);
+        w.appendChild(inner); frag.appendChild(w);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+    var sr = document.createElement('span');
+    sr.className = 'sr-only'; sr.textContent = plain;
+    el.insertBefore(sr, el.firstChild);
+    el.style.setProperty('--d0', d0 + 'ms');
+  }
+  function prepareMotion() {
+    TITLES.forEach(function (x) { document.querySelectorAll(x[0]).forEach(function (el) { splitWords(el, x[1]); }); });
+    document.querySelectorAll('.val__img').forEach(function (c, i) { c.style.setProperty('--i', i); });
+  }
+  var screens = [].slice.call(document.querySelectorAll('main > .screen'));
+  function arrive(sec) { sec.classList.add('is-in'); }
+  function watchSections() {
+    if (!('IntersectionObserver' in window)) { screens.forEach(arrive); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { arrive(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.18 });
+    screens.forEach(function (sec) { io.observe(sec); });
+  }
+  var switches = [].slice.call(document.querySelectorAll('.motion-switch'));
+  function setMotion(on, remember) {
+    /* turning motion on mid-visit: whatever is already on screen or above stays put */
+    if (on) screens.forEach(function (sec) { if (sec.getBoundingClientRect().top < window.innerHeight) arrive(sec); });
+    root.classList.toggle('motion', on);
+    switches.forEach(function (b) { b.setAttribute('aria-checked', on ? 'false' : 'true'); });
+    if (remember) { try { localStorage.setItem('sgv-motion', on ? 'full' : 'reduce'); } catch (e) { /* storage unavailable */ } }
+  }
+  switches.forEach(function (b) { b.addEventListener('click', function () { setMotion(!motionOn(), true); }); });
+  if (reduceQuery && reduceQuery.addEventListener) {
+    reduceQuery.addEventListener('change', function () {
+      var pref = null; try { pref = localStorage.getItem('sgv-motion'); } catch (e) { /* storage unavailable */ }
+      if (!pref) setMotion(!reduceQuery.matches, false);
+    });
+  }
+
+  /* ---------- Scrolling between sections ----------
+     On large screens the page snaps from one section to the next. Some very sensitive mice and trackpads send
+     scrolls so small that the browser snaps right back to where it was, so the page seems stuck. When a scroll
+     gesture ends where it started, move one section in that direction. Normal wheels are left alone. */
+  (function () {
+    var big = window.matchMedia && window.matchMedia('(min-width: 900px) and (min-height: 600px)');
+    if (!big) return;
+    var stops = screens.concat([].slice.call(document.querySelectorAll('.site-footer')));
+    var g = null, rest = window.scrollY, restTimer = null;
+    /* where the page last came to rest (the wheel event can arrive after the browser has already started moving) */
+    window.addEventListener('scroll', function () {
+      clearTimeout(restTimer);
+      restTimer = setTimeout(function () { if (!g) rest = window.scrollY; }, 120);
+    }, { passive: true });
+    function scrollsItself(el) {
+      for (; el && el !== document.body && el !== root; el = el.parentElement) {
+        var oy = getComputedStyle(el).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true;
+      }
+      return false;
+    }
+    function settle() {
+      var y = window.scrollY;
+      setTimeout(function () {
+        if (!g) return;
+        if (Math.abs(window.scrollY - y) > 1) { settle(); return; }   /* still moving: wait */
+        if (Math.abs(window.scrollY - g.y) < 2 && Math.abs(g.sum) >= 40) {
+          var here = 0;
+          stops.forEach(function (st, i) { if (Math.abs(st.getBoundingClientRect().top) < Math.abs(stops[here].getBoundingClientRect().top)) here = i; });
+          var next = stops[here + (g.sum > 0 ? 1 : -1)];
+          if (next) next.scrollIntoView({ behavior: motionOn() ? 'smooth' : 'auto', block: 'start' });
+        }
+        g = null;
+        rest = window.scrollY;
+      }, 90);
+    }
+    window.addEventListener('wheel', function (e) {
+      if (!big.matches || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      if (document.querySelector('dialog[open]') || scrollsItself(e.target)) return;
+      if (!g) g = { y: rest, sum: 0 };
+      g.sum += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      clearTimeout(g.t);
+      g.t = setTimeout(settle, 140);
+    }, { passive: true });
+  })();
+
   /* ---------- Start ---------- */
   var saved = null;
   try { saved = localStorage.getItem('sgv-lang'); } catch (e) { /* storage unavailable */ }
   applyLang(saved && T[saved] ? saved : 'EN');
+  setMotion(motionOn(), false);
+  window.SGV_READY = true;
+  /* start once the fonts are in (or after half a second), so titles animate in their real typeface */
+  var fontsIn = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.race([fontsIn, new Promise(function (r) { setTimeout(r, 500); })]).then(watchSections);
 })();
