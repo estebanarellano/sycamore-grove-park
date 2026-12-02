@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script>
     /* "motion" turns on the entrance animations (see Motion in style.css) unless the device or the
        visitor's own switch asks for reduced motion. If main.js never runs, the page shows after 4 seconds. */
@@ -172,14 +172,16 @@
         <!-- Save the date: switches between English and Spanish (or Chinese) every 5 seconds; links to Get Involved -->
         <a class="stamp" href="#involved">
           <span class="stamp__face is-on" data-face="en" lang="en">
-            <span class="stamp__top" data-i18n="stamp" data-i18n-lang="en">Save the date!</span>
+            <span class="stamp__top" data-i18n="stamp" data-i18n-lang="en">Save the Date!</span>
             <span class="stamp__what" data-i18n="gathering_1" data-i18n-lang="en">Public Gathering #1</span>
-            <time class="stamp__when" datetime="2027-02-20" data-i18n="gathering_1_short" data-i18n-lang="en">Sat, Feb 20, 2027</time>
+            <time class="stamp__when" datetime="2027-02-20T11:00" data-i18n="gathering_1_short" data-i18n-lang="en">Saturday, February 20, 2027</time>
+              <span class="stamp__time" data-i18n="gathering_1_time" data-i18n-lang="en">11 AM&ndash;3 PM</span>
           </span>
           <span class="stamp__face" data-face="alt" lang="es">
             <span class="stamp__top" data-i18n="stamp" data-i18n-lang="alt">&iexcl;Reserva la fecha!</span>
             <span class="stamp__what" data-i18n="gathering_1" data-i18n-lang="alt">Encuentro p&uacute;blico #1</span>
-            <time class="stamp__when" datetime="2027-02-20" data-i18n="gathering_1_short" data-i18n-lang="alt">S&aacute;b. 20 de febrero de 2027</time>
+            <time class="stamp__when" datetime="2027-02-20T11:00" data-i18n="gathering_1_short" data-i18n-lang="alt">S&aacute;bado 20 de febrero de 2027</time>
+              <span class="stamp__time" data-i18n="gathering_1_time" data-i18n-lang="alt">11 a.&nbsp;m. &ndash; 3 p.&nbsp;m.</span>
           </span>
         </a>
       </div>
@@ -288,8 +290,8 @@
             <li data-pin="3" data-i18n="p_concession">Concession Stand</li>
             <li data-pin="4" data-i18n="p_bandshell">Sousa-Hiner Bandshell</li>
             <li data-pin="5" data-i18n="p_maintenance">Maintenance Building</li>
-            <li data-pin="6" data-i18n="k_now_6">Underground channelized North Branch, diverted to sewers</li>
-            <li data-pin="7" data-i18n="k_now_7">Arroyo Seco (Channelized) + Arroyo Seco Parkway</li>
+            <li data-pin="6" data-i18n="k_now_6">Underground channelized North Branch</li>
+            <li data-pin="7" data-i18n="k_now_7">Channelized Arroyo Seco (~1930s) + Arroyo Seco Parkway (1940)</li>
           </ol>
           <ol class="map__key" data-view-panel="past" hidden>
             <li data-pin="1" data-i18n="k_past_1">Ramona Parlour (~1972)</li>
@@ -297,10 +299,10 @@
             <li data-pin="3" data-i18n="k_past_3">Concession Stand (~1940)</li>
             <li data-pin="4" data-i18n="k_past_4">Bandstand for Sycamore Grove (~1921)</li>
             <li data-pin="5" data-i18n="k_past_5">Maintenance Building (~1927)</li>
-            <li data-pin="6" data-i18n="k_past_6">North Branch of the Arroyo Seco (channelized ~1930s)</li>
+            <li data-pin="6" data-i18n="k_past_6">Underground channelized North Branch (channelized ~1930s)</li>
             <li data-pin="7" data-i18n="k_past_7">Arroyo Seco (before channelization)</li>
           </ol>
-          <p class="map__caption" data-view-panel="immemorial" hidden data-i18n="imm_caption">Sycamore Grove, date unknown.</p>
+          <p class="map__caption" data-view-panel="immemorial" hidden data-i18n="imm_caption">Sycamore Grove Park sits on the ancestral and unceded territory of the Shoshone, Gabrielino, and Kizh peoples along the Arroyo Seco, now occupied by the City of Los Angeles. We honor their elders, past and present, and the descendants who are citizens of The Gabrielino-Shoshone Nation &amp; San Gabriel Band of Mission Indians.</p>
 
           <!-- Each opens the photo window on this page; without JavaScript they go to the album pages -->
           <a class="album-card" href="album-park.html" data-album="park" data-view-panel="current">
@@ -338,8 +340,8 @@
     <div class="wrap">
       <div class="plan__head">
         <h2 class="sec-title" id="plan-title" data-i18n="sec_plan">The Plan</h2>
-        <p class="statement statement--dark" data-i18n="plan_1">A guidebook for the park&rsquo;s future, developed with the community over about two years.</p>
-        <p class="prelim"><span class="prelim__mark" aria-hidden="true">*</span><span data-i18n="tl_prelim">Preliminary timeline, subject to change</span></p>
+        <p class="statement statement--dark" data-i18n="plan_1">A guidebook for the park&rsquo;s future, developed with the community over about two years</p>
+        <p class="prelim"><span class="prelim__mark" aria-hidden="true">*</span><span data-i18n="tl_prelim">preliminary timeline, subject to change</span></p>
       </div>
 
       <div class="cycle">
@@ -351,7 +353,7 @@
             <span class="cycle__arrow" aria-hidden="true"></span>
             <div class="cycle__pair">
               <button type="button" role="tab" class="phase" id="phase-tab-2" aria-controls="phase-2" aria-selected="false" tabindex="-1" data-from="2027-04-15" data-to="2027-10-14"><span data-i18n="ph2">Designing Together</span></button>
-              <button type="button" role="tab" class="phase" id="phase-tab-3" aria-controls="phase-3" aria-selected="false" tabindex="-1" data-from="2027-10-15" data-to="2028-11-30"><span data-i18n="ph3">Document Production</span></button>
+              <button type="button" role="tab" class="phase" id="phase-tab-3" aria-controls="phase-3" aria-selected="false" tabindex="-1" data-from="2027-04-15" data-to="2028-11-30"><span data-i18n="ph3">Document Production</span></button>
               <span class="cycle__loop cycle__loop--top" aria-hidden="true"></span>
               <span class="cycle__loop cycle__loop--bottom" aria-hidden="true"></span>
             </div>
@@ -369,8 +371,8 @@
           </div>
           <ul class="items">
             <li class="it it--gather"><span class="ic ic--gather" aria-hidden="true">1</span><button type="button" class="it__btn" data-note="note_pg1" aria-expanded="false"><span data-i18n="gathering_1">Public Gathering #1</span></button></li>
-            <li class="it it--meeting"><span class="ic ic--meeting" aria-hidden="true"></span><span data-i18n="it_committees">Steering Committee &amp; Community Advisory Board</span></li>
-            <li class="it it--doc"><span class="ic ic--doc" aria-hidden="true"></span><span data-i18n="ti_ra_doc">Research &amp; Analysis Document</span></li>
+            <li class="it it--meeting"><span class="ic ic--meeting" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_committees" aria-expanded="false"><span data-i18n="it_committees">Steering Committee &amp; Community Advisory Board</span></button></li>
+            <li class="it it--doc"><span class="ic ic--doc" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_ra_doc" aria-expanded="false"><span data-i18n="ti_ra_doc">Research &amp; Analysis Document</span></button></li>
           </ul>
           <div class="note" aria-live="polite"></div>
         </div>
@@ -382,21 +384,21 @@
           <ul class="items">
             <li class="it it--gather"><span class="ic ic--gather" aria-hidden="true">2</span><button type="button" class="it__btn" data-note="ws_2_t" aria-expanded="false"><span data-i18n="it_pg2">Public Gathering #2</span></button></li>
             <li class="it it--gather"><span class="ic ic--gather" aria-hidden="true">3</span><button type="button" class="it__btn" data-note="ws_3_t" aria-expanded="false"><span data-i18n="it_pg3">Public Gathering #3</span></button></li>
-            <li class="it it--sessions"><span class="ic ic--sessions" aria-hidden="true"></span><span data-i18n="it_sessions">Summer Sessions</span></li>
+            <li class="it it--sessions"><span class="ic ic--sessions" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_sessions" aria-expanded="false"><span data-i18n="it_sessions">Summer Sessions</span></button></li>
             <li class="it it--survey"><span class="ic ic--survey" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_survey" aria-expanded="false"><span data-i18n="it_survey">Community Survey</span></button></li>
-            <li class="it it--meeting"><span class="ic ic--meeting" aria-hidden="true"></span><span data-i18n="it_committees">Steering Committee &amp; Community Advisory Board</span></li>
+            <li class="it it--meeting"><span class="ic ic--meeting" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_committees" aria-expanded="false"><span data-i18n="it_committees">Steering Committee &amp; Community Advisory Board</span></button></li>
           </ul>
           <div class="note" aria-live="polite"></div>
         </div>
         <div class="phase-panel" role="tabpanel" id="phase-3" aria-labelledby="phase-tab-3" tabindex="0" hidden>
           <div class="phase-panel__lead">
-            <p class="phase-panel__dates"><span class="season" data-at="2027-10-01"></span><span class="phase-panel__to" aria-hidden="true"></span><span class="season" data-at="2028-10-01"></span></p>
+            <p class="phase-panel__dates"><span class="season" data-at="2027-04-01"></span><span class="phase-panel__to" aria-hidden="true"></span><span class="season" data-at="2028-10-01"></span></p>
             <p class="phase-panel__text" data-i18n="phase_3_t">After reviewing and assessing public feedback, the team will develop a phased plan for the park&rsquo;s future.</p>
           </div>
           <ul class="items">
-            <li class="it it--doc"><span class="ic ic--doc" aria-hidden="true"></span><span data-i18n="ti_draft_mp">Draft Master Plan</span></li>
-            <li class="it it--gather"><span class="ic ic--gather" aria-hidden="true"></span><span data-i18n="ti_public_meeting">Public meeting</span></li>
-            <li class="it it--final"><span class="ic ic--final" aria-hidden="true"></span><span data-i18n="ti_final_mp">Final Master Plan</span></li>
+            <li class="it it--doc"><span class="ic ic--doc" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_draft_mp" aria-expanded="false"><span data-i18n="ti_draft_mp">Draft Master Plan</span></button></li>
+            <li class="it it--gather"><span class="ic ic--gather" aria-hidden="true"></span><span data-i18n="ti_public_meeting">Public Meeting</span></li>
+            <li class="it it--final"><span class="ic ic--final" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_final_mp" aria-expanded="false"><span data-i18n="ti_final_mp">Final Master Plan</span></button></li>
             <li class="it it--meeting"><span class="ic ic--meeting" aria-hidden="true"></span><span data-i18n="it_committees">Steering Committee &amp; Community Advisory Board</span></li>
           </ul>
           <div class="note" aria-live="polite"></div>
@@ -407,10 +409,10 @@
             <p class="phase-panel__text" data-i18n="ph4_t">The team will prepare the Environmental Impact Report, the required assessment of how the plan affects the environment.</p>
           </div>
           <ul class="items">
-            <li class="it it--doc ic--blue"><span class="ic ic--doc ic--blue" aria-hidden="true"></span><span data-i18n="ti_nop">Notice of Preparation</span></li>
-            <li class="it it--doc ic--blue"><span class="ic ic--doc ic--blue" aria-hidden="true"></span><span data-i18n="it_draft_eir">Draft Environmental Impact Report</span></li>
-            <li class="it it--review"><span class="ic ic--review" aria-hidden="true"></span><span data-i18n="ti_review">Public review</span></li>
-            <li class="it it--final"><span class="ic ic--final" aria-hidden="true"></span><span data-i18n="it_final_eir">Final Environmental Impact Report</span></li>
+            <li class="it it--doc ic--blue"><span class="ic ic--doc ic--blue" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_nop" aria-expanded="false"><span data-i18n="ti_nop">Notice of Preparation</span></button></li>
+            <li class="it it--doc ic--blue"><span class="ic ic--doc ic--blue" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_draft_eir" aria-expanded="false"><span data-i18n="it_draft_eir">Draft Environmental Impact Report</span></button></li>
+            <li class="it it--review"><span class="ic ic--review" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_comment" aria-expanded="false"><span data-i18n="ti_review">Public Comment</span></button></li>
+            <li class="it it--final"><span class="ic ic--final" aria-hidden="true"></span><button type="button" class="it__btn" data-note="note_final_eir" aria-expanded="false"><span data-i18n="it_final_eir">Final Environmental Impact Report</span></button></li>
           </ul>
           <div class="note" aria-live="polite"></div>
         </div>
@@ -437,7 +439,7 @@
           <span class="way__num" aria-hidden="true">1</span>
           <h3 data-i18n="way_person">In person</h3>
           <div class="way__body">
-            <p><strong data-i18n="gathering_1">Public Gathering #1</strong><br><time datetime="2027-02-20T13:00" data-i18n="gathering_1_date">Saturday, February 20, 2027 · 1 PM</time></p>
+            <p><strong data-i18n="gathering_1">Public Gathering #1</strong><br><time datetime="2027-02-20T11:00" data-i18n="gathering_1_date">Saturday, February 20, 2027 · 11 AM&ndash;3 PM</time></p>
             <p class="muted" data-i18n="gatherings_next">Public Gatherings #2 and #3: dates to come</p>
           </div>
         </li>
@@ -481,12 +483,12 @@
       </div>
       <div class="team__body">
         <ul class="firms">
-          <li><strong>Stayner Architects</strong> <span data-i18n="firm_stayner">is the prime consultant, responsible for coordinating the team and managing an effective process.</span></li>
+          <li><strong>Stayner Architects</strong> <span data-i18n="firm_stayner">is the prime consultant, responsible for coordinating the team and managing the process.</span></li>
           <li><strong>Agency Landscape &amp; Planning</strong> <span data-i18n="firm_agency">is creating the Master Plan document, focusing on integrating community feedback into a shared vision for the park&rsquo;s future.</span></li>
-          <li><strong>Collective UNBound</strong> <span data-i18n="firm_cub">equity-driven planning methodologies</span></li>
+          <li><strong>Collective UNBound</strong> <span data-i18n="firm_cub">will shape the engagement process and community events, ensuring that the team is responding effectively to community voice.</span></li>
           <li><strong>McMillen Engineering</strong> <span data-i18n="firm_mcmillen">will provide expertise in ecology and watershed planning, and will be responsible for creating the programmatic EIR.</span></li>
           <li><strong>Terremoto Landscape</strong> <span data-i18n="firm_terremoto">will bring hyper-local landscape expertise.</span></li>
-          <li><strong>Test Plot</strong> <span data-i18n="firm_testplot">community landcare</span></li>
+          <li><strong>Test Plot</strong> <span data-i18n="firm_testplot">will bring expertise around community landcare and stewardship.</span></li>
         </ul>
         <p class="others" data-i18n="team_others">Other consultants include: Miasto (operations &amp; maintenance), Rebecca Latta Consulting (arborist), Elizabeth Brennan Strategies (community messaging) with Guadalupe Palma (meeting facilitator), Gabrielle Rocha Crowe &amp; Marcos Aguilar (environmental science, education &amp; outreach, Traditional Ecological Knowledge), Esteban Arellano (web design), Rio Asch Phoenix (photographer), ETC Institute (statistically valid community surveying), TLC Interpreting (translation), Latitude 33 (land surveying), Westside Acoustics (sound), OCMI (cost estimator).</p>
       </div>
@@ -512,7 +514,7 @@
         </details>
         <details>
           <summary><span data-i18n="faq_4_q">How can local schools, youth, and community groups get involved?</span><span class="plus" aria-hidden="true"></span></summary>
-          <p data-i18n="faq_4_a">The project team is partnering with local schools, neighborhood councils, disability advocates, and cultural organizations throughout Highland Park and the Arroyo Seco corridor. To request a pop-up or focus group for your organization, contact the Planning Division.</p>
+          <p data-i18n-html="faq_4_a">The project team is partnering with local schools, neighborhood councils, disability advocates, and cultural organizations throughout Highland Park and the Arroyo Seco corridor. To request a pop-up or focus group for your organization, contact <a href="mailto:sycamore@staynerarchitects.com">sycamore@staynerarchitects.com</a>.</p>
         </details>
       </div>
     </div>
@@ -557,6 +559,12 @@
       <p data-i18n="site_name">Sycamore Grove Park &amp; Ramona Hall Master Plan</p>
     </div>
     <p class="footer__contact"><a href="mailto:sycamore@staynerarchitects.com">sycamore@staynerarchitects.com</a></p>
+    <!-- the project's funder, as on the other RAP project sites -->
+    <div class="footer__funder">
+      <p class="footer__funder-label" data-i18n="footer_funded">Project funded by</p>
+      <img class="footer__funder-logo" src="Images/rposd-logo-240.png" width="240" height="240" loading="lazy"
+           alt="Los Angeles County Regional Park and Open Space District" data-i18n-alt="alt_rposd">
+    </div>
   </div>
   <div class="wrap footer__legal">
     <p data-i18n="footer_rights">&copy; 2026 City of Los Angeles Department of Recreation and Parks. All rights reserved.</p>
@@ -585,21 +593,24 @@
       <h2 id="notes-title">Review notes</h2>
       <button class="close-btn" type="button" data-close>Close <span aria-hidden="true">&times;</span></button>
     </div>
-    <p>Draft 6, December 2, 2026. From the December 1 check-in and the mood board:</p>
+    <p>Draft 7, December 2, 2026. The text now follows the team&rsquo;s Website Text document, and the RPOSD logo is in the footer. Draft 6 changes (from the December 1 check-in and the mood board) are below.</p>
     <ol class="notes">
-      <li><strong>Opening.</strong> Simpler: the park&rsquo;s name large, one line in English and Spanish, and the photo below (no text on the photo). Spanish shows on the English page; on the Spanish and Chinese pages, English is the second line. The wording is a placeholder until the team sends its sentence.</li>
-      <li><strong>Values (new section below the opening).</strong> One centered sentence with small park photos beside each value. Photos and words stay gray until pointed at or tapped; then their color comes in and a short note opens in its own shape (house, cloud, circle, star, flower, arch). Notes are shorter and plainer; the climate note is condensed from the team&rsquo;s text. Wording is a placeholder.</li>
+      <li><strong>Public Gathering #1 time.</strong> The document gives &ldquo;11&ndash;3 PM&rdquo; on Save the Date but &ldquo;1 PM&rdquo; under Get Involved. Both now say 11 AM&ndash;3 PM; please confirm.</li>
+      <li><strong>Celebration note</strong> reads &ldquo;Room for the gathering, music and events&hellip;&rdquo; as in the document; should it be &ldquo;gatherings&rdquo;?</li>
+      <li><strong>The Plan:</strong> Document Production now runs Spring 2027 &rarr; Fall 2028, overlapping Designing Together, as in the document. Most items now have notes; &ldquo;Public review&rdquo; is now &ldquo;Public Comment.&rdquo;</li>
+      <li><strong>Opening.</strong> Simpler: the park&rsquo;s name large, one line in English and Spanish, and the photo below (no text on the photo). Spanish shows on the English page; on the Spanish and Chinese pages, English is the second line.</li>
+      <li><strong>Values (new section below the opening).</strong> One centered sentence with small park photos beside each value. Photos and words stay gray until pointed at or tapped; then their color comes in and a short note opens in its own shape (house, cloud, circle, star, flower, arch).</li>
       <li><strong>Motion.</strong> Titles rise in word by word, then text and pictures ease in as each section arrives. The page follows the device&rsquo;s &ldquo;reduce motion&rdquo; setting, and a &ldquo;Reduce motion&rdquo; switch in the menu and footer turns it off (it also stops Save the Date from switching languages).</li>
       <li><strong>Scrolling.</strong> For very sensitive mice and trackpads that couldn&rsquo;t get past a section, a small scroll now moves to the next section. Worth asking Jackie to try.</li>
       <li><strong>The Plan</strong> no longer jumps when you switch phases.</li>
       <li><strong>The working-timeline note</strong> is back at the bottom of The Park. Its wording is still to be revised (&ldquo;timeline&rdquo; reads as The Plan).</li>
-      <li><strong>Still open from draft 5:</strong> map marker 7 and &ldquo;channelized ~1930s&rdquo;; credits and permission for the historic photos; text for Document Production and Environmental Review; the cut-off Terremoto sentence; the Mailchimp form address; the location of Public Gathering #1; a City translator&rsquo;s review; the CircularXX font files.</li>
+      <li><strong>Still open:</strong> map marker 7&rsquo;s placement; credits and permission for the historic photos; the Mailchimp form address; the location of Public Gathering #1; a City translator&rsquo;s review (including the new land acknowledgment); the CircularXX font files.</li>
     </ol>
   </div>
 </dialog>
 <button class="review-pill" type="button" data-open="notes">Draft · Review notes</button>
 
-<script src="translations.js?v=10"></script>
-<script src="main.js?v=10"></script>
+<script src="translations.js?v=11"></script>
+<script src="main.js?v=11"></script>
 </body>
 </html>
