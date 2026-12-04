@@ -16,9 +16,7 @@ var MAILCHIMP_URL = '';
   var LANG = 'EN';
   var T = window.TRANSLATIONS || { EN: {} };
   function t(key) { return (T[LANG] && T[LANG][key]) || (T.EN && T.EN[key]) || ''; }
-  /* the second language on the Save the Date stamp: Spanish, unless Cantonese or Mandarin is chosen */
-  function altLang() { return LANG === 'YUE' || LANG === 'ZH' ? LANG : 'ES'; }
-  /* the second line of the opening: Spanish on the English page, English on every other page */
+  /* the opening's second language: Spanish on the English page, English on every other page */
   function secondLang() { return LANG === 'EN' ? 'ES' : 'EN'; }
   function htmlLang(code) { return (window.LANGS && LANGS[code] && LANGS[code].html) || 'en'; }
 
@@ -74,11 +72,10 @@ var MAILCHIMP_URL = '';
     }
     return el.dataset[k];
   }
-  /* data-i18n-lang="en" keeps the English; "alt" shows the stamp's second language; "second" the opening's */
+  /* data-i18n-lang="en" keeps the English; "second" shows the opening's second language */
   function dictFor(el) {
     var fixed = el.getAttribute('data-i18n-lang');
     if (fixed === 'en') return {};
-    if (fixed === 'alt') return T[altLang()] || {};
     if (fixed === 'second') return T[secondLang()] || {};
     return T[LANG] || {};
   }
@@ -91,7 +88,6 @@ var MAILCHIMP_URL = '';
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var en = original(el, 'Ph'); el.setAttribute('placeholder', dictFor(el)[el.getAttribute('data-i18n-placeholder')] || en); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var en = original(el, 'Aria'); el.setAttribute('aria-label', dictFor(el)[el.getAttribute('data-i18n-aria')] || en); });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { var en = original(el, 'Alt'); el.setAttribute('alt', dictFor(el)[el.getAttribute('data-i18n-alt')] || en); });
-    document.querySelectorAll('.stamp__face[data-face="alt"]').forEach(function (el) { el.lang = htmlLang(altLang()); });
     document.querySelectorAll('[data-i18n-lang="second"]').forEach(function (el) { el.lang = htmlLang(secondLang()); });
 
     document.documentElement.lang = meta.html;
@@ -103,10 +99,13 @@ var MAILCHIMP_URL = '';
     try { localStorage.setItem('sgv-lang', LANG); } catch (e) { /* storage unavailable */ }
 
     drawSeasons();
+    var selTab = document.querySelector('.cycle [role="tab"][aria-selected="true"]');
+    if (selTab) placeSlider(selTab);
     if (deckNotes) deckNotes.reset();
     if (planNotes) planNotes.reset();
     renderPhoto();
     prepareMotion();
+    if (typeof sayReset === 'function') sayReset();
   }
   if (langList) langList.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); setLangMenu(false); langBtn.focus(); });
@@ -143,7 +142,7 @@ var MAILCHIMP_URL = '';
     var pad = Math.ceil(h * 0.22) + 8;
     el.style.paddingTop = el.style.paddingBottom = pad + 'px';
   }
-  window.addEventListener('resize', function () { document.querySelectorAll('.note.is-on').forEach(fitOval); });
+  window.addEventListener('resize', function () { document.querySelectorAll('.note.is-on').forEach(function (n) { if (typeof fitWide === 'function') fitWide(n); else fitOval(n); }); });
 
   /* values: the note opens in the value's own shape, beside the word (below the sentence on phones).
      The shape widens until the text fits inside it. A screen reader hears the note through #deck-tip. */
@@ -204,17 +203,19 @@ var MAILCHIMP_URL = '';
     window.addEventListener('resize', function () { if (deckNow) { fitShape(); placePop(deckNow); } });
   }
 
-  /* ---------- Save the date: switches language every 5 seconds; pauses while pointed at or focused ---------- */
-  var stamp = document.querySelector('.stamp');
-  if (stamp) {
-    var faces = stamp.querySelectorAll('.stamp__face'), face = 0, hold = false;
+  /* ---------- Opening: the large line takes turns between the two languages every 5 seconds ----------
+     Pauses while pointed at, and stops when motion is off (then both lines show, one under the other). */
+  var says = [].slice.call(document.querySelectorAll('.hero__say')), sayAt = 0, sayHold = false;
+  function sayShow(i) { sayAt = i; says.forEach(function (el, k) { el.classList.toggle('is-on', k === i); }); }
+  function sayReset() { sayShow(0); }
+  if (says.length > 1) {
     setInterval(function () {
-      if (hold || document.hidden || !motionOn()) return;
-      face = (face + 1) % faces.length;
-      faces.forEach(function (f, i) { f.classList.toggle('is-on', i === face); });
+      if (sayHold || document.hidden || !motionOn()) return;
+      sayShow((sayAt + 1) % says.length);
     }, 5000);
-    ['mouseenter', 'focusin'].forEach(function (ev) { stamp.addEventListener(ev, function () { hold = true; }); });
-    ['mouseleave', 'focusout'].forEach(function (ev) { stamp.addEventListener(ev, function () { hold = false; }); });
+    var swap = document.querySelector('.hero__swap');
+    swap.addEventListener('mouseenter', function () { sayHold = true; });
+    swap.addEventListener('mouseleave', function () { sayHold = false; });
   }
 
   /* ---------- Map: Current / Recent Past / Time Immemorial ---------- */
@@ -339,6 +340,24 @@ var MAILCHIMP_URL = '';
   /* ---------- The Plan: four phases ----------
      Tabs: click, or use the arrow keys. The phase happening today opens first. */
   var tabs = [].slice.call(document.querySelectorAll('.cycle [role="tab"]'));
+  /* the slider on the timeline bar marks the selected phase; its dates show under it */
+  var bar = document.querySelector('.cycle__line');
+  function placeSlider(tab) {
+    if (!bar) return;
+    var ends = document.querySelectorAll('.cycle__span > .season');
+    var t0 = parseDate(ends[0].getAttribute('data-at')).getTime(), t1 = parseDate(ends[ends.length - 1].getAttribute('data-at')).getTime();
+    var a = parseDate(tab.getAttribute('data-start')).getTime(), b = parseDate(tab.getAttribute('data-end')).getTime();
+    var from = (a - t0) / (t1 - t0) * 100, len = (b - a) / (t1 - t0) * 100;
+    bar.style.setProperty('--from', from + '%');
+    bar.style.setProperty('--len', len + '%');
+    var range = bar.querySelector('.cycle__range');
+    range.querySelectorAll('.season')[0].setAttribute('data-at', tab.getAttribute('data-start'));
+    range.querySelectorAll('.season')[1].setAttribute('data-at', tab.getAttribute('data-end'));
+    drawSeasons();
+    /* keep the dates under the slider but inside the bar */
+    var half = range.offsetWidth / 2 / bar.offsetWidth * 100 || 0;
+    bar.style.setProperty('--mid', Math.max(half, Math.min(100 - half, from + len / 2)) + '%');
+  }
   function selectPhase(tab, focus) {
     tabs.forEach(function (x) {
       var on = x === tab;
@@ -347,6 +366,7 @@ var MAILCHIMP_URL = '';
       var panel = document.getElementById(x.getAttribute('aria-controls'));
       if (panel) panel.hidden = !on;
     });
+    placeSlider(tab);
     if (planNotes) planNotes.reset();
     if (focus) tab.focus();
   }
@@ -366,10 +386,33 @@ var MAILCHIMP_URL = '';
     var note = btn.closest('.phase-panel').querySelector('.note');
     var kind = (btn.closest('.it').className.match(/it--(\w+)/) || [])[1] || '';
     note.textContent = t(btn.getAttribute('data-note'));
+    note.style.setProperty('--note-bg', getComputedStyle(btn.closest('.it')).color);
     void note.offsetWidth;
     note.className = 'note is-on note--' + kind;
-    fitOval(note);
+    fitWide(note);
   });
+  /* A long note widens to the left, into the empty space beside its items, until it fits between the
+     phase circles above and the legend below (large screens, where notes float). */
+  function fitWide(note) {
+    note.style.left = ''; note.style.width = ''; note.style.fontSize = '';
+    fitOval(note);
+    if (getComputedStyle(note).position !== 'absolute') return;
+    var panel = note.closest('.phase-panel'), pr = panel.getBoundingClientRect();
+    var above = Math.max(document.querySelector('.cycle__loop--bottom').getBoundingClientRect().bottom, document.querySelector('.cycle__row').getBoundingClientRect().bottom);
+    var below = document.querySelector('.plan__foot').getBoundingClientRect().top;
+    var mid = pr.top + pr.height / 2;
+    var maxH = 2 * Math.min(mid - above - 10, below - 6 - mid);
+    var itemsRight = 0;
+    panel.querySelectorAll('.items .it > :last-child').forEach(function (el) { itemsRight = Math.max(itemsRight, el.getBoundingClientRect().right); });
+    var maxW = pr.right - itemsRight - 28, w = note.offsetWidth;
+    for (var k = 0; k < 30 && note.offsetHeight > maxH && w < maxW; k++) {
+      w = Math.min(maxW, w + 24);
+      note.style.left = 'auto'; note.style.width = w + 'px';
+      fitOval(note);
+    }
+    /* still too tall: a slightly smaller type size */
+    if (note.offsetHeight > maxH) { note.style.fontSize = '13px'; fitOval(note); }
+  }
   if (tabs.length) {
     var now = new Date(), pick = tabs[0];
     for (var k = 0; k < tabs.length; k++) {
@@ -418,16 +461,16 @@ var MAILCHIMP_URL = '';
   var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function motionOn() { return root.classList.contains('motion'); }
   var REVEAL = [
-    ['.hero__kicker', '', 0, 0], ['.hero__line', '', 560, 120], ['.hero__photo', 'wipe', 240, 0], ['.stamp', 'pop', 1150, 0],
+    ['.hero__photo', 'wipe', 0, 0], ['.hero__title', '', 700, 0], ['.stamp', 'pop', 1150, 0], ['.hero__down', '', 1400, 0],
     ['.deck__label', '', 0, 0], ['.deck__text', '', 100, 0], ['.deck__hint', '', 1000, 0],
     ['.park__text > p', '', 260, 90], ['.seg--tabs', '', 200, 0], ['.map__circle', 'zoom', 260, 0], ['.map__side', '', 420, 0],
-    ['.plan__head .statement', '', 220, 0], ['.prelim', '', 320, 0], ['.cycle__span', '', 380, 0],
+    ['.plan__head .statement', '', 220, 0], ['.cycle__span', '', 380, 0],
     ['.cycle__row > *', 'zoom', 420, 70], ['.phase-panels', '', 700, 0], ['.plan__foot', '', 820, 0],
     ['.ways > li', '', 240, 90], ['.signup', '', 560, 0],
     ['.team__lead', '', 220, 0], ['.team__contact', '', 320, 0], ['.firms > li', '', 260, 45], ['.others', '', 600, 0],
     ['.faq__list > details', '', 220, 60], ['.table-wrap', '', 240, 0]
   ];
-  var TITLES = [['.hero__title', 120], ['.sec-title', 0]];
+  var TITLES = [['.hero__say', 450], ['.sec-title', 0]];
   REVEAL.forEach(function (r) {
     document.querySelectorAll(r[0]).forEach(function (el, i) {
       el.setAttribute('data-rv', r[1]);
