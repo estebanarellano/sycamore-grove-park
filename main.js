@@ -158,8 +158,8 @@ var MAILCHIMP_URL = '';
     for (var k = 0; k < 24 && note.offsetHeight > room() && w < max; k++) { w += 16; deckPop.style.width = w + 'px'; }
   }
   /* Where the note opens, in order of preference: just below the sentence; beside it, on its word's side
-     (short screens have room there); above it. It never covers its own word or the other values when any
-     of those fit, and is always lined up with its word. */
+     (short screens have room there); above it. It never covers its own word, and covers the other values
+     only when none of those fit. It is always lined up with its word. */
   function placePop(btn) {
     if (getComputedStyle(deckPop).position !== 'absolute') { deckPop.style.left = deckPop.style.top = ''; return; }
     var wr = deck.getBoundingClientRect(), tr = deck.querySelector('.deck__text').getBoundingClientRect();
@@ -215,9 +215,9 @@ var MAILCHIMP_URL = '';
     window.addEventListener('resize', function () { if (deckNow) { fitShape(); placePop(deckNow); } });
   }
 
-  /* ---------- Values: the large line takes turns between the two languages every 5 seconds ----------
+  /* ---------- Opening: the large line takes turns between the two languages every 5 seconds ----------
      Pauses while pointed at, and stops when motion is off (then both lines show, one under the other). */
-  var says = [].slice.call(document.querySelectorAll('.deck__say')), sayAt = 0, sayHold = false;
+  var says = [].slice.call(document.querySelectorAll('.hero__say')), sayAt = 0, sayHold = false;
   function sayShow(i) { sayAt = i; says.forEach(function (el, k) { el.classList.toggle('is-on', k === i); }); }
   function sayReset() { sayShow(0); }
   if (says.length > 1) {
@@ -225,7 +225,7 @@ var MAILCHIMP_URL = '';
       if (sayHold || document.hidden || !motionOn()) return;
       sayShow((sayAt + 1) % says.length);
     }, 5000);
-    var swap = document.querySelector('.deck__swap');
+    var swap = document.querySelector('.hero__swap');
     swap.addEventListener('mouseenter', function () { sayHold = true; });
     swap.addEventListener('mouseleave', function () { sayHold = false; });
   }
@@ -473,8 +473,8 @@ var MAILCHIMP_URL = '';
   var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function motionOn() { return root.classList.contains('motion'); }
   var REVEAL = [
-    ['.hero__kicker', '', 0, 0], ['.hero__photo', 'wipe', 240, 0], ['.stamp', 'pop', 1150, 0],
-    ['.deck__label', '', 650, 0], ['.deck__text', '', 850, 0], ['.deck__hint', '', 1700, 0],
+    ['.hero__photo', 'wipe', 0, 0], ['.hero__title', '', 700, 0], ['.stamp', 'pop', 1150, 0], ['.hero__down', '', 1500, 0],
+    ['.deck__label', '', 0, 0], ['.deck__text', '', 100, 0], ['.deck__hint', '', 1000, 0],
     ['.park__text > p', '', 260, 90], ['.seg--tabs', '', 200, 0], ['.map__circle', 'zoom', 260, 0], ['.map__side', '', 420, 0],
     ['.plan__head .statement', '', 220, 0], ['.cycle__span', '', 380, 0],
     ['.cycle__row > *', 'zoom', 420, 70], ['.phase-panels', '', 700, 0], ['.plan__foot', '', 820, 0],
@@ -482,7 +482,7 @@ var MAILCHIMP_URL = '';
     ['.team__lead', '', 220, 0], ['.team__contact', '', 320, 0], ['.firms > li', '', 260, 45], ['.others', '', 600, 0],
     ['.faq__list > details', '', 220, 60], ['.table-wrap', '', 240, 0]
   ];
-  var TITLES = [['.hero__title', 120], ['.deck__say', 0], ['.sec-title', 0]];
+  var TITLES = [['.hero__say', 600], ['.sec-title', 0]];
   REVEAL.forEach(function (r) {
     document.querySelectorAll(r[0]).forEach(function (el, i) {
       el.setAttribute('data-rv', r[1]);
