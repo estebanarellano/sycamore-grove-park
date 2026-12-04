@@ -157,31 +157,43 @@ var MAILCHIMP_URL = '';
     function room() { var cs = getComputedStyle(shape); return shape.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); }
     for (var k = 0; k < 24 && note.offsetHeight > room() && w < max; k++) { w += 16; deckPop.style.width = w + 'px'; }
   }
-  /* The note sits just above the sentence (for words in its top half) or just below it (bottom half),
-     lined up with its word, so it never covers the other values. */
+  /* Where the note opens, in order of preference: just below the sentence; beside it, on its word's side
+     (short screens have room there); above it. It never covers its own word or the other values when any
+     of those fit, and is always lined up with its word. */
   function placePop(btn) {
     if (getComputedStyle(deckPop).position !== 'absolute') { deckPop.style.left = deckPop.style.top = ''; return; }
     var wr = deck.getBoundingClientRect(), tr = deck.querySelector('.deck__text').getBoundingClientRect();
     var r = btn.getClientRects()[0] || btn.getBoundingClientRect();
-    var w = deckPop.offsetWidth, h = deckPop.offsetHeight, gap = 10;
+    var w = deckPop.offsetWidth, h = deckPop.offsetHeight, gap = 12;
     var header = document.getElementById('site-header');
     var minY = (header ? header.getBoundingClientRect().bottom : 0) + 8, maxY = window.innerHeight - 8;
-    var cx = r.left + r.width / 2 - wr.left;
-    var x = Math.max(0, Math.min(cx - w / 2, wr.width - w));
-    var upper = r.top + r.height / 2 < tr.top + tr.height / 2;
-    var roomAbove = tr.top - gap - minY, roomBelow = maxY - tr.bottom - gap;
-    if (upper && roomAbove < h && roomBelow >= h) upper = false;
-    else if (!upper && roomBelow < h && roomAbove >= h) upper = true;
-    else if (roomAbove < h && roomBelow < h) {
-      /* no clean spot on screen: take the side where the note won't cover the word itself */
-      var coversAbove = minY + h > r.top, coversBelow = maxY - h < r.bottom;
-      if (coversAbove !== coversBelow) upper = !coversAbove;
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var x, y, ox, oy;
+    function centeredX() { return Math.max(wr.left, Math.min(cx - w / 2, wr.right - w)); }
+    if (maxY - tr.bottom - gap >= h) {                       /* below */
+      x = centeredX(); y = tr.bottom + gap; ox = (cx - x) + 'px'; oy = '0%';
+    } else {
+      var leftX = tr.left - gap - w, rightX = tr.right + gap;
+      var sideY = Math.max(minY, Math.min(cy - h / 2, maxY - h));
+      var sides = cx < tr.left + tr.width / 2 ? ['left', 'right'] : ['right', 'left'];
+      for (var k = 0; k < 2 && x === undefined; k++) {
+        if (sides[k] === 'left' && leftX >= 8) { x = leftX; ox = '100%'; }
+        if (sides[k] === 'right' && rightX + w <= document.documentElement.clientWidth - 8) { x = rightX; ox = '0%'; }
+      }
+      if (x !== undefined) { y = sideY; oy = (cy - sideY) + 'px'; }   /* beside */
+      else if (tr.top - gap - minY >= h) {                     /* above */
+        x = centeredX(); y = tr.top - gap - h; ox = (cx - x) + 'px'; oy = '100%';
+      } else {                                                 /* no clean spot: keep the word itself clear */
+        x = centeredX();
+        var upper = minY + h <= r.top;
+        y = upper ? Math.max(minY, tr.top - gap - h) : Math.min(maxY - h, tr.bottom + gap);
+        ox = (cx - x) + 'px'; oy = upper ? '100%' : '0%';
+      }
     }
-    var y = upper ? Math.max(minY, tr.top - gap - h) : Math.min(maxY - h, tr.bottom + gap);
-    deckPop.style.left = Math.round(x) + 'px';
+    deckPop.style.left = Math.round(x - wr.left) + 'px';
     deckPop.style.top = Math.round(y - wr.top) + 'px';
-    deckPop.style.setProperty('--ox', Math.round(cx - x) + 'px');
-    deckPop.style.setProperty('--oy', upper ? '100%' : '0%');
+    deckPop.style.setProperty('--ox', ox);
+    deckPop.style.setProperty('--oy', oy);
   }
   var deckNotes = deck && deckPop && noteGroup(deck, '.val', function (btn) {
     if (btn && btn === deckNow && deckPop.classList.contains('is-on')) return;   /* already showing */
@@ -203,9 +215,9 @@ var MAILCHIMP_URL = '';
     window.addEventListener('resize', function () { if (deckNow) { fitShape(); placePop(deckNow); } });
   }
 
-  /* ---------- Opening: the large line takes turns between the two languages every 5 seconds ----------
+  /* ---------- Values: the large line takes turns between the two languages every 5 seconds ----------
      Pauses while pointed at, and stops when motion is off (then both lines show, one under the other). */
-  var says = [].slice.call(document.querySelectorAll('.hero__say')), sayAt = 0, sayHold = false;
+  var says = [].slice.call(document.querySelectorAll('.deck__say')), sayAt = 0, sayHold = false;
   function sayShow(i) { sayAt = i; says.forEach(function (el, k) { el.classList.toggle('is-on', k === i); }); }
   function sayReset() { sayShow(0); }
   if (says.length > 1) {
@@ -213,7 +225,7 @@ var MAILCHIMP_URL = '';
       if (sayHold || document.hidden || !motionOn()) return;
       sayShow((sayAt + 1) % says.length);
     }, 5000);
-    var swap = document.querySelector('.hero__swap');
+    var swap = document.querySelector('.deck__swap');
     swap.addEventListener('mouseenter', function () { sayHold = true; });
     swap.addEventListener('mouseleave', function () { sayHold = false; });
   }
@@ -461,8 +473,8 @@ var MAILCHIMP_URL = '';
   var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function motionOn() { return root.classList.contains('motion'); }
   var REVEAL = [
-    ['.hero__photo', 'wipe', 0, 0], ['.hero__title', '', 700, 0], ['.stamp', 'pop', 1150, 0], ['.hero__down', '', 1400, 0],
-    ['.deck__label', '', 0, 0], ['.deck__text', '', 100, 0], ['.deck__hint', '', 1000, 0],
+    ['.hero__photo', 'wipe', 0, 0], ['.hero__title', '', 700, 0], ['.stamp', 'pop', 1000, 0], ['.hero__down', '', 1300, 0],
+    ['.deck__label', '', 650, 0], ['.deck__text', '', 850, 0], ['.deck__hint', '', 1700, 0],
     ['.park__text > p', '', 260, 90], ['.seg--tabs', '', 200, 0], ['.map__circle', 'zoom', 260, 0], ['.map__side', '', 420, 0],
     ['.plan__head .statement', '', 220, 0], ['.cycle__span', '', 380, 0],
     ['.cycle__row > *', 'zoom', 420, 70], ['.phase-panels', '', 700, 0], ['.plan__foot', '', 820, 0],
@@ -470,7 +482,7 @@ var MAILCHIMP_URL = '';
     ['.team__lead', '', 220, 0], ['.team__contact', '', 320, 0], ['.firms > li', '', 260, 45], ['.others', '', 600, 0],
     ['.faq__list > details', '', 220, 60], ['.table-wrap', '', 240, 0]
   ];
-  var TITLES = [['.hero__say', 450], ['.sec-title', 0]];
+  var TITLES = [['.deck__say', 0], ['.sec-title', 0]];
   REVEAL.forEach(function (r) {
     document.querySelectorAll(r[0]).forEach(function (el, i) {
       el.setAttribute('data-rv', r[1]);
