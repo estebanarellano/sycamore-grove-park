@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <script>
     /* "motion" turns on the entrance animations (see Motion in style.css) unless the device or the
        visitor's own switch asks for reduced motion. If main.js never runs, the page shows after 4 seconds. */
@@ -146,15 +146,12 @@
 <main id="main">
 
   <!-- ============ OPENING ============
-       "Master Plan" in the chosen language and Spanish (English when Spanish or Chinese is chosen), the park's
-       name large, then the photo below (text never sits on the photo). Save the Date, over the photo's corner,
-       shows only the chosen language. The values section below opens with the large alternating line. -->
+       From the team's sketch, in the site's own type: the photo on top with the site's name on it and Save the
+       Date over its corner (chosen language only), then one large line that alternates between the chosen
+       language and Spanish (English when Spanish or Chinese is chosen) every 5 seconds, and an arrow down.
+       With motion turned off, both lines show, one under the other. -->
   <section class="screen screen--cream hero" id="intro" aria-labelledby="intro-title">
     <div class="wrap hero__wrap">
-      <div class="hero__head">
-        <p class="hero__kicker"><span data-i18n="hero_kicker">Master Plan</span> <span class="hero__dot" aria-hidden="true">&middot;</span> <span class="hero__second" data-i18n="hero_kicker" data-i18n-lang="second" lang="es">Plan Maestro</span></p>
-        <h1 class="hero__title" id="intro-title" data-i18n-html="hero_title"><span class="hero__l1">Sycamore Grove Park</span> <span class="hero__l2">&amp; Ramona Hall</span></h1>
-      </div>
       <div class="hero__media">
         <figure class="hero__photo">
           <img src="Images/hero-grove-1200.jpg"
@@ -165,6 +162,7 @@
                data-i18n-alt="alt_landing"
                fetchpriority="high">
         </figure>
+        <h1 class="hero__title" id="intro-title" data-i18n="site_name">Sycamore Grove Park &amp; Ramona Hall Master Plan</h1>
         <!-- Save the date: links to Get Involved -->
         <a class="stamp" href="#involved">
           <span class="stamp__top" data-i18n="stamp">Save the Date!</span>
@@ -173,22 +171,22 @@
           <span class="stamp__time" data-i18n="gathering_1_time">11 a.m.&ndash;3 p.m.</span>
         </a>
       </div>
+      <div class="hero__swap">
+        <p class="hero__say is-on" data-i18n="hero_line">Together, we&rsquo;re creating a shared vision for the park&rsquo;s future.</p>
+        <p class="hero__say" data-i18n="hero_line" data-i18n-lang="second" lang="es">Juntos creamos una visi&oacute;n compartida para el futuro del parque.</p>
+      </div>
+      <a class="hero__down" href="#values" aria-label="Next section" data-i18n-aria="next_section">
+        <svg viewBox="0 0 32 18" width="32" height="18" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
   </section>
 
   <!-- ============ VALUES (the "deck") ============
-       Opens with the large line, which alternates between the chosen language and Spanish (English when Spanish
-       or Chinese is chosen) every 5 seconds; with motion turned off, both lines show. A short rule leads down
-       to "What guides the plan" and the values sentence.
        One centered sentence. Each value has a small park photo beside it, in grayscale until you point at
        or tap the value; then its color comes in and a short note opens in its own shape. Keyboard: Tab to
        a value; Enter keeps the note open; Escape closes it. The sentence and notes live in translations.js. -->
   <section class="screen screen--cream deck" id="values" aria-labelledby="values-title">
     <div class="wrap deck__wrap">
-      <div class="deck__swap">
-        <p class="deck__say is-on" data-i18n="hero_line">Together, we&rsquo;re creating a shared vision for the park&rsquo;s future.</p>
-        <p class="deck__say" data-i18n="hero_line" data-i18n-lang="second" lang="es">Juntos creamos una visi&oacute;n compartida para el futuro del parque.</p>
-      </div>
       <h2 class="deck__label" id="values-title" data-i18n="deck_label">What guides the plan</h2>
       <p class="deck__text" data-i18n-html="deck">Imagine a park shaped by <span class="tw"><button type="button" class="val val--stability" data-tip="stability" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>neighborhood</span> voices</button>,</span> <span class="tw"><button type="button" class="val val--climate" data-tip="climate" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>climate</span> resilience</button>,</span> <span class="tw"><button type="button" class="val val--access" data-tip="access" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>accessibility</span></button>,</span> <span class="tw"><button type="button" class="val val--celebration" data-tip="celebration" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>celebration</span></button></span> and <span class="tw"><button type="button" class="val val--play" data-tip="play" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>play</span></button>.</span></p>
       <p class="deck__hint" data-i18n="deck_hint">Tap or point to a word to learn more.</p>
@@ -583,9 +581,9 @@
       <h2 id="notes-title">Review notes</h2>
       <button class="close-btn" type="button" data-close>Close <span aria-hidden="true">&times;</span></button>
     </div>
-    <p>Draft 10, December 4, 2026. From the team&rsquo;s revised Website Text doc and its comments:</p>
+    <p>Draft 11, December 4, 2026. From the team&rsquo;s revised Website Text doc and its comments:</p>
     <ol class="notes">
-      <li><strong>Opening:</strong> back to the draft 7 layout, &ldquo;Master Plan &middot; Plan Maestro&rdquo; over the park&rsquo;s name, with the photo below. Save the Date shows only the chosen language. The large line, alternating between English and Spanish, opens the values section and leads down to the values sentence; with motion turned off, both lines show.</li>
+      <li><strong>Opening</strong> follows the team&rsquo;s sketch, set in the site&rsquo;s own type: the photo with the site name and Save the Date over its corner (in the chosen language only), then the large line alternating between English and Spanish, and an arrow down. With motion turned off, both lines show.</li>
       <li><strong>Times</strong> read &ldquo;a.m./p.m.&rdquo; in English and Spanish (Jackie). Get Involved still said 1 PM in the doc; it now matches Save the Date (11 a.m.&ndash;3 p.m.). Please confirm.</li>
       <li><strong>&ldquo;Community Gathering&rdquo;</strong> (Convivio Comunitario) replaces &ldquo;Public Gathering&rdquo; everywhere, including Save the Date, which still said &ldquo;Public Gathering #1&rdquo; in the doc.</li>
       <li><strong>Values:</strong> &ldquo;neighborhood voices&rdquo; and new notes; &ldquo;this place&rdquo; is gone. Elizabeth&rsquo;s open comment suggests &ldquo;climate readiness&rdquo; or &ldquo;climate preparedness&rdquo;; the doc still says &ldquo;climate resilience,&rdquo; so it stays until decided.</li>
@@ -599,7 +597,7 @@
 </dialog>
 <button class="review-pill" type="button" data-open="notes">Draft · Review notes</button>
 
-<script src="translations.js?v=14"></script>
-<script src="main.js?v=14"></script>
+<script src="translations.js?v=15"></script>
+<script src="main.js?v=15"></script>
 </body>
 </html>
