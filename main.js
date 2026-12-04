@@ -473,7 +473,7 @@ var MAILCHIMP_URL = '';
   var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function motionOn() { return root.classList.contains('motion'); }
   var REVEAL = [
-    ['.hero__photo', 'wipe', 0, 0], ['.hero__title', '', 700, 0], ['.stamp', 'pop', 1000, 0], ['.hero__down', '', 1300, 0],
+    ['.hero__kicker', '', 0, 0], ['.hero__photo', 'wipe', 240, 0], ['.stamp', 'pop', 1150, 0],
     ['.deck__label', '', 650, 0], ['.deck__text', '', 850, 0], ['.deck__hint', '', 1700, 0],
     ['.park__text > p', '', 260, 90], ['.seg--tabs', '', 200, 0], ['.map__circle', 'zoom', 260, 0], ['.map__side', '', 420, 0],
     ['.plan__head .statement', '', 220, 0], ['.cycle__span', '', 380, 0],
@@ -482,7 +482,7 @@ var MAILCHIMP_URL = '';
     ['.team__lead', '', 220, 0], ['.team__contact', '', 320, 0], ['.firms > li', '', 260, 45], ['.others', '', 600, 0],
     ['.faq__list > details', '', 220, 60], ['.table-wrap', '', 240, 0]
   ];
-  var TITLES = [['.deck__say', 0], ['.sec-title', 0]];
+  var TITLES = [['.hero__title', 120], ['.deck__say', 0], ['.sec-title', 0]];
   REVEAL.forEach(function (r) {
     document.querySelectorAll(r[0]).forEach(function (el, i) {
       el.setAttribute('data-rv', r[1]);

@@ -66,7 +66,8 @@ var TRANSLATIONS = {
     note_nop: 'The formal initial announcement notifying agencies and the public that a Programmatic EIR is being prepared for the park master plan and inviting early input on the scope of the environmental analysis.',
     note_draft_eir: 'The comprehensive document that evaluates the broad, long-term environmental impacts of implementing the park master plan, proposes feasible mitigation measures, and analyzes project alternatives.',
     note_comment: 'A 60-day review period during which public agencies, stakeholders, and community members review the Draft EIR and submit formal feedback on its environmental findings.',
-    note_final_eir: 'The completed document that compiles the Draft EIR, all public comments received, formal written responses to those comments, and any necessary revisions for the lead agency to certify before approving the park master plan.'
+    note_final_eir: 'The completed document that compiles the Draft EIR, all public comments received, formal written responses to those comments, and any necessary revisions for the lead agency to certify before approving the park master plan.',
+    hero_kicker: 'Master Plan'
   },
 
   /* ===================== ESPAÑOL ===================== */
@@ -276,7 +277,9 @@ var TRANSLATIONS = {
     footer_funded: 'Proyecto financiado por',
     alt_rposd: 'Distrito Regional de Parques y Espacios Abiertos del Condado de Los Ángeles',
     next_section: 'Siguiente sección',
-    draft_mark: 'BORRADOR'
+    draft_mark: 'BORRADOR',
+    hero_kicker: 'Plan Maestro',
+    hero_title: '<span class="hero__l1">Parque Sycamore Grove</span> <span class="hero__l2">y Ramona Hall</span>'
   },
 
   /* ===================== 粵語 (繁體中文) ===================== */
@@ -486,7 +489,9 @@ var TRANSLATIONS = {
     footer_funded: '本項目資助機構',
     alt_rposd: '洛杉磯縣區域公園及開放空間區',
     next_section: '下一部分',
-    draft_mark: '草稿'
+    draft_mark: '草稿',
+    hero_kicker: '總體規劃',
+    hero_title: '<span class="hero__l1">Sycamore Grove公園</span> <span class="hero__l2">及Ramona Hall</span>'
   },
 
   /* ===================== 普通话 (简体中文) ===================== */
@@ -696,7 +701,9 @@ var TRANSLATIONS = {
     footer_funded: '本项目资助方',
     alt_rposd: '洛杉矶县区域公园及开放空间区',
     next_section: '下一部分',
-    draft_mark: '草稿'
+    draft_mark: '草稿',
+    hero_kicker: '总体规划',
+    hero_title: '<span class="hero__l1">Sycamore Grove公园</span> <span class="hero__l2">及Ramona Hall</span>'
   }
 };
 

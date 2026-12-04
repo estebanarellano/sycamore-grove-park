@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <script>
     /* "motion" turns on the entrance animations (see Motion in style.css) unless the device or the
        visitor's own switch asks for reduced motion. If main.js never runs, the page shows after 4 seconds. */
@@ -146,10 +146,15 @@
 <main id="main">
 
   <!-- ============ OPENING ============
-       The photo with the site's name on it, Save the Date over its corner (chosen language only), and an arrow
-       down to the values section, which opens with the large line. -->
+       "Master Plan" in the chosen language and Spanish (English when Spanish or Chinese is chosen), the park's
+       name large, then the photo below (text never sits on the photo). Save the Date, over the photo's corner,
+       shows only the chosen language. The values section below opens with the large alternating line. -->
   <section class="screen screen--cream hero" id="intro" aria-labelledby="intro-title">
     <div class="wrap hero__wrap">
+      <div class="hero__head">
+        <p class="hero__kicker"><span data-i18n="hero_kicker">Master Plan</span> <span class="hero__dot" aria-hidden="true">&middot;</span> <span class="hero__second" data-i18n="hero_kicker" data-i18n-lang="second" lang="es">Plan Maestro</span></p>
+        <h1 class="hero__title" id="intro-title" data-i18n-html="hero_title"><span class="hero__l1">Sycamore Grove Park</span> <span class="hero__l2">&amp; Ramona Hall</span></h1>
+      </div>
       <div class="hero__media">
         <figure class="hero__photo">
           <img src="Images/hero-grove-1200.jpg"
@@ -160,7 +165,6 @@
                data-i18n-alt="alt_landing"
                fetchpriority="high">
         </figure>
-        <h1 class="hero__title" id="intro-title" data-i18n="site_name">Sycamore Grove Park &amp; Ramona Hall Master Plan</h1>
         <!-- Save the date: links to Get Involved -->
         <a class="stamp" href="#involved">
           <span class="stamp__top" data-i18n="stamp">Save the Date!</span>
@@ -169,9 +173,6 @@
           <span class="stamp__time" data-i18n="gathering_1_time">11 a.m.&ndash;3 p.m.</span>
         </a>
       </div>
-      <a class="hero__down" href="#values" aria-label="Next section" data-i18n-aria="next_section">
-        <svg viewBox="0 0 32 18" width="32" height="18" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
     </div>
   </section>
 
@@ -582,9 +583,9 @@
       <h2 id="notes-title">Review notes</h2>
       <button class="close-btn" type="button" data-close>Close <span aria-hidden="true">&times;</span></button>
     </div>
-    <p>Draft 9, December 3, 2026. From the team&rsquo;s revised Website Text doc and its comments:</p>
+    <p>Draft 10, December 4, 2026. From the team&rsquo;s revised Website Text doc and its comments:</p>
     <ol class="notes">
-      <li><strong>Opening:</strong> the photo with the site name and Save the Date over its corner (in the chosen language only). The large line, alternating between English and Spanish, now opens the values section in the site&rsquo;s own type and leads down to the values sentence. With motion turned off, both lines show.</li>
+      <li><strong>Opening:</strong> back to the draft 7 layout, &ldquo;Master Plan &middot; Plan Maestro&rdquo; over the park&rsquo;s name, with the photo below. Save the Date shows only the chosen language. The large line, alternating between English and Spanish, opens the values section and leads down to the values sentence; with motion turned off, both lines show.</li>
       <li><strong>Times</strong> read &ldquo;a.m./p.m.&rdquo; in English and Spanish (Jackie). Get Involved still said 1 PM in the doc; it now matches Save the Date (11 a.m.&ndash;3 p.m.). Please confirm.</li>
       <li><strong>&ldquo;Community Gathering&rdquo;</strong> (Convivio Comunitario) replaces &ldquo;Public Gathering&rdquo; everywhere, including Save the Date, which still said &ldquo;Public Gathering #1&rdquo; in the doc.</li>
       <li><strong>Values:</strong> &ldquo;neighborhood voices&rdquo; and new notes; &ldquo;this place&rdquo; is gone. Elizabeth&rsquo;s open comment suggests &ldquo;climate readiness&rdquo; or &ldquo;climate preparedness&rdquo;; the doc still says &ldquo;climate resilience,&rdquo; so it stays until decided.</li>
@@ -598,7 +599,7 @@
 </dialog>
 <button class="review-pill" type="button" data-open="notes">Draft · Review notes</button>
 
-<script src="translations.js?v=13"></script>
-<script src="main.js?v=13"></script>
+<script src="translations.js?v=14"></script>
+<script src="main.js?v=14"></script>
 </body>
 </html>
