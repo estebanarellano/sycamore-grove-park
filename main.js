@@ -1,7 +1,9 @@
 /* Sycamore Grove Park & Ramona Hall Master Plan: page behavior.
    No libraries. The page reads fine without this file; it adds the menu, language switching,
-   the value notes, the Save the Date switch, the map views, the photo window, the phase diagram,
-   the email list, the entrance motion (and its switch) and help for very sensitive scroll wheels. */
+   the value notes, the opening's alternating line, the stickers and the Save the Date window (with
+   Add to calendar), the map views, the photo window, the phases, copying the email address, new tabs for
+   links to other sites, the email list, the entrance motion (and its switch), fitting the larger sections
+   to one screen, and help for very sensitive scroll wheels. */
 
 /* ---------- Settings ----------
    MAILCHIMP_URL: the address of the team's Mailchimp signup form. In Mailchimp, open
@@ -102,10 +104,14 @@ var MAILCHIMP_URL = '';
     var selTab = document.querySelector('.cycle [role="tab"][aria-selected="true"]');
     if (selTab) placeSlider(selTab);
     if (deckNotes) deckNotes.reset();
-    if (planNotes) planNotes.reset();
     renderPhoto();
     prepareMotion();
     if (typeof sayReset === 'function') sayReset();
+    wireEmails();
+    wireExternal();
+    fitPlan();
+    fitPark();
+    fitStickers();
   }
   if (langList) langList.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); setLangMenu(false); langBtn.focus(); });
@@ -130,19 +136,6 @@ var MAILCHIMP_URL = '';
     root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pinned) { pinned = null; mark(); settle(); } });
     return { reset: function () { pinned = null; mark(); render(null); } };
   }
-
-  /* Ovals: when the stylesheet marks a note as an oval (--oval: 1), set its top and bottom padding
-     from the height of its text so the oval encloses every line. */
-  function fitOval(el) {
-    if (!el) return;
-    el.style.paddingTop = el.style.paddingBottom = '';
-    if (!el.classList.contains('is-on') || getComputedStyle(el).getPropertyValue('--oval').trim() !== '1') return;
-    el.style.paddingTop = el.style.paddingBottom = '0px';
-    var h = el.clientHeight;
-    var pad = Math.ceil(h * 0.22) + 8;
-    el.style.paddingTop = el.style.paddingBottom = pad + 'px';
-  }
-  window.addEventListener('resize', function () { document.querySelectorAll('.note.is-on').forEach(function (n) { if (typeof fitWide === 'function') fitWide(n); else fitOval(n); }); });
 
   /* values: the note opens in the value's own shape, beside the word (below the sentence on phones).
      The shape widens until the text fits inside it. A screen reader hears the note through #deck-tip. */
@@ -230,6 +223,122 @@ var MAILCHIMP_URL = '';
     swap.addEventListener('mouseleave', function () { sayHold = false; });
   }
 
+  /* ---------- Stickers: the text always fits inside its circle ----------
+     Each line of text has to fit the circle's width at that height; if one doesn't (a long word, another
+     language), the sticker's type gets a little smaller until every line fits. */
+  function stickerFits(st) {
+    var c = st.getBoundingClientRect(), cx = c.left + c.width / 2, cy = c.top + c.height / 2, r = c.width / 2;
+    var range = document.createRange(); range.selectNodeContents(st);
+    var lines = range.getClientRects();
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i]; if (!ln.width) continue;
+      var dy = Math.max(Math.abs(ln.top - cy), Math.abs(ln.bottom - cy));
+      var half = Math.sqrt(Math.max(0, r * r - dy * dy)) - 3;
+      if (ln.left < cx - half || ln.right > cx + half) return false;
+    }
+    return true;
+  }
+  function fitStickers() {
+    document.querySelectorAll('.sticker').forEach(function (st) {
+      st.style.fontSize = '';
+      if (!st.offsetWidth) return;
+      var size = parseFloat(getComputedStyle(st).fontSize);
+      for (var k = 0; k < 12 && !stickerFits(st); k++) { size -= 0.5; st.style.fontSize = size + 'px'; }
+    });
+  }
+
+  /* ---------- Event window (Save the Date) ----------
+     Opens from any button with data-event (the sticker on the opening, the one in The Plan). The calendar links
+     are made from the window's data-start, data-end and data-where, in the chosen language. */
+  var eventWin = document.getElementById('event-win');
+  function calStamp(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  function fillCalendar() {
+    if (!eventWin) return;
+    var start = new Date(eventWin.getAttribute('data-start')), end = new Date(eventWin.getAttribute('data-end'));
+    var where = eventWin.getAttribute('data-where');
+    var title = t('gathering_1') + ' · ' + t('site_name_short');
+    var details = t('note_pg1') + '\n\nsycamore@staynerarchitects.com';
+    var g = eventWin.querySelector('[data-cal="google"]'), o = eventWin.querySelector('[data-cal="outlook"]');
+    if (g) g.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
+      '&dates=' + calStamp(start) + '/' + calStamp(end) + '&details=' + encodeURIComponent(details) +
+      '&location=' + encodeURIComponent(where) + '&ctz=America/Los_Angeles';
+    if (o) o.href = 'https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent' +
+      '&subject=' + encodeURIComponent(title) + '&startdt=' + encodeURIComponent(start.toISOString()) +
+      '&enddt=' + encodeURIComponent(end.toISOString()) + '&body=' + encodeURIComponent(details) + '&location=' + encodeURIComponent(where);
+  }
+  document.querySelectorAll('[data-event]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById(b.getAttribute('data-event'));
+      if (!d) return;
+      fillCalendar();
+      openDialog(d);
+    });
+  });
+
+  /* ---------- The team's email address: a click copies it ----------
+     Every mailto link becomes a button that copies the address and shows "Copied" (screen readers hear it too).
+     Where the browser can't copy, it opens the email app instead. */
+  var copyLive = document.createElement('p');
+  copyLive.className = 'sr-only'; copyLive.setAttribute('aria-live', 'polite');
+  document.body.appendChild(copyLive);
+  var COPY_ICON = '<svg class="email-copy__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10.5h-1v-8h8v1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+  function wireEmails() {
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+      var addr = a.getAttribute('href').slice(7);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = ('email-copy ' + a.className).trim();
+      b.setAttribute('data-copy', addr);
+      b.innerHTML = '<span class="sr-only">' + t('email_copy') + ' </span>' + a.innerHTML + COPY_ICON +
+        '<span class="email-copy__ok" aria-hidden="true">' + t('email_copied') + '</span>';
+      a.parentNode.replaceChild(b, a);
+    });
+  }
+  /* the older way of copying, for pages shown inside a frame that doesn't allow the clipboard */
+  function copyOld(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { /* not allowed */ }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    return new Promise(function (resolve, reject) {
+      function old() { if (copyOld(text)) resolve(); else reject(new Error('copy')); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(resolve, old);
+      else old();
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]');
+    if (!b) return;
+    var addr = b.getAttribute('data-copy');
+    copyText(addr).then(function () {
+      b.classList.add('is-copied');
+      copyLive.textContent = t('email_copied_sr');
+      clearTimeout(b.copyTimer);
+      b.copyTimer = setTimeout(function () { b.classList.remove('is-copied'); copyLive.textContent = ''; }, 2200);
+    }, function () { window.location.href = 'mailto:' + addr; });
+  });
+
+  /* ---------- Links to other sites open in a new tab ----------
+     They get a small arrow, and screen readers hear "opens in a new tab". */
+  function wireExternal() {
+    document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+      if (a.hostname === window.location.hostname) return;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      var note = a.querySelector('.ext-sr');
+      if (!note) {
+        a.insertAdjacentHTML('beforeend', '<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only ext-sr"></span>');
+        note = a.querySelector('.ext-sr');
+      }
+      note.textContent = ' (' + t('new_tab') + ')';
+    });
+  }
+
   /* ---------- Map: Current / Recent Past / Time Immemorial ---------- */
   var mapEl = document.querySelector('.map');
   if (mapEl) {
@@ -256,7 +365,7 @@ var MAILCHIMP_URL = '';
      To add a photo: add the file to Images/album, a caption to translations.js, and raise count here. */
   var ALBUMS = {
     park: { count: 20, path: 'Images/album/park-', caption: 'a_park_', title: 'album_park', sizes: true },
-    past: { count: 8, path: 'Images/album/past-', caption: 'a_past_', title: 'album_past' },
+    past: { count: 12, path: 'Images/album/past-', caption: 'a_past_', title: 'album_past' },
     immemorial: { count: 1, path: 'Images/album/imm-', caption: 'a_imm_', title: 'map_immemorial' }
   };
   var win = document.getElementById('photo-win');
@@ -350,7 +459,7 @@ var MAILCHIMP_URL = '';
   }
 
   /* ---------- The Plan: four phases ----------
-     Tabs: click, or use the arrow keys. The phase happening today opens first. */
+     Tabs: click a circle, or use the arrow keys. The phase happening today opens first. */
   var tabs = [].slice.call(document.querySelectorAll('.cycle [role="tab"]'));
   /* the slider on the timeline bar marks the selected phase; its dates show under it */
   var bar = document.querySelector('.cycle__line');
@@ -379,7 +488,6 @@ var MAILCHIMP_URL = '';
       if (panel) panel.hidden = !on;
     });
     placeSlider(tab);
-    if (planNotes) planNotes.reset();
     if (focus) tab.focus();
   }
   tabs.forEach(function (tab, i) {
@@ -391,40 +499,38 @@ var MAILCHIMP_URL = '';
       selectPhase(tabs[(j + tabs.length) % tabs.length], true);
     });
   });
-  var cycle = document.querySelector('.cycle');
-  var planNotes = cycle && noteGroup(cycle, '.it__btn', function (btn) {
-    cycle.querySelectorAll('.note').forEach(function (n) { n.className = 'note'; n.textContent = ''; fitOval(n); });
-    if (!btn) return;
-    var note = btn.closest('.phase-panel').querySelector('.note');
-    var kind = (btn.closest('.it').className.match(/it--(\w+)/) || [])[1] || '';
-    note.textContent = t(btn.getAttribute('data-note'));
-    note.style.setProperty('--note-bg', getComputedStyle(btn.closest('.it')).color);
-    void note.offsetWidth;
-    note.className = 'note is-on note--' + kind;
-    fitWide(note);
-  });
-  /* A long note widens to the left, into the empty space beside its items, until it fits between the
-     phase circles above and the legend below (large screens, where notes float). */
-  function fitWide(note) {
-    note.style.left = ''; note.style.width = ''; note.style.fontSize = '';
-    fitOval(note);
-    if (getComputedStyle(note).position !== 'absolute') return;
-    var panel = note.closest('.phase-panel'), pr = panel.getBoundingClientRect();
-    var above = Math.max(document.querySelector('.cycle__loop--bottom').getBoundingClientRect().bottom, document.querySelector('.cycle__row').getBoundingClientRect().bottom);
-    var below = document.querySelector('.plan__foot').getBoundingClientRect().top;
-    var mid = pr.top + pr.height / 2;
-    var maxH = 2 * Math.min(mid - above - 10, below - 6 - mid);
-    var itemsRight = 0;
-    panel.querySelectorAll('.items .it > :last-child').forEach(function (el) { itemsRight = Math.max(itemsRight, el.getBoundingClientRect().right); });
-    var maxW = pr.right - itemsRight - 28, w = note.offsetWidth;
-    for (var k = 0; k < 30 && note.offsetHeight > maxH && w < maxW; k++) {
-      w = Math.min(maxW, w + 24);
-      note.style.left = 'auto'; note.style.width = w + 'px';
-      fitOval(note);
+  /* On large screens the section is one screen tall. The box's type starts a little larger and gets smaller,
+     step by step, until the tallest phase (which sets the box's height) fits, in the chosen language. */
+  var planSec = document.getElementById('plan');
+  var snapSize = window.matchMedia ? window.matchMedia('(min-width: 900px) and (min-height: 600px)') : null;
+  function fitPlan() {
+    if (!planSec) return;
+    var pf = 1;
+    planSec.style.setProperty('--pf', pf);
+    if (!snapSize || !snapSize.matches) return;
+    pf = 1.12;   /* start a little larger; big screens have the room */
+    planSec.style.setProperty('--pf', pf);
+    while (planSec.getBoundingClientRect().height > window.innerHeight + 0.5 && pf > 0.85) {
+      pf = Math.max(0.85, Math.round((pf - 0.03) * 100) / 100);
+      planSec.style.setProperty('--pf', pf);
     }
-    /* still too tall: a slightly smaller type size */
-    if (note.offsetHeight > maxH) { note.style.fontSize = '13px'; fitOval(note); }
   }
+  /* The Park, the same way: its text gets a little smaller first, then the map. */
+  var parkSec = document.getElementById('park');
+  function fitPark() {
+    if (!parkSec) return;
+    var tf = 1, mf = 1;
+    parkSec.style.setProperty('--tf', tf);
+    parkSec.style.setProperty('--mf', mf);
+    if (!snapSize || !snapSize.matches) return;
+    var text = parkSec.querySelector('.park__text'), map = parkSec.querySelector('.map');
+    function tall() { return parkSec.getBoundingClientRect().height > window.innerHeight + 0.5; }
+    function textLonger() { return text.offsetHeight >= map.offsetHeight; }
+    while (tall() && textLonger() && tf > 0.86) { tf = Math.round((tf - 0.02) * 100) / 100; parkSec.style.setProperty('--tf', tf); }
+    while (tall() && !textLonger() && mf > 0.8) { mf = Math.round((mf - 0.02) * 100) / 100; parkSec.style.setProperty('--mf', mf); }
+  }
+  var fitTimer = null;
+  window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(function () { fitPlan(); fitPark(); fitStickers(); }, 120); });
   if (tabs.length) {
     var now = new Date(), pick = tabs[0];
     for (var k = 0; k < tabs.length; k++) {
@@ -473,7 +579,7 @@ var MAILCHIMP_URL = '';
   var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function motionOn() { return root.classList.contains('motion'); }
   var REVEAL = [
-    ['.hero__photo', 'wipe', 0, 0], ['.hero__title', '', 700, 0], ['.stamp', 'pop', 1150, 0], ['.hero__down', '', 1500, 0],
+    ['.hero__photo', 'wipe', 250, 0], ['.sticker', 'pop', 1250, 220], ['.hero__down', '', 1900, 0], ['.sec-next', '', 900, 0],
     ['.deck__label', '', 0, 0], ['.deck__text', '', 100, 0], ['.deck__hint', '', 1000, 0],
     ['.park__text > p', '', 260, 90], ['.seg--tabs', '', 200, 0], ['.map__circle', 'zoom', 260, 0], ['.map__side', '', 420, 0],
     ['.plan__head .statement', '', 220, 0], ['.cycle__span', '', 380, 0],
@@ -482,7 +588,7 @@ var MAILCHIMP_URL = '';
     ['.team__lead', '', 220, 0], ['.team__contact', '', 320, 0], ['.firms > li', '', 260, 45], ['.others', '', 600, 0],
     ['.faq__list > details', '', 220, 60], ['.table-wrap', '', 240, 0]
   ];
-  var TITLES = [['.hero__say', 600], ['.sec-title', 0]];
+  var TITLES = [['.hero__title', 0], ['.hero__say', 900], ['.sec-title', 0]];
   REVEAL.forEach(function (r) {
     document.querySelectorAll(r[0]).forEach(function (el, i) {
       el.setAttribute('data-rv', r[1]);
@@ -597,4 +703,6 @@ var MAILCHIMP_URL = '';
   /* start once the fonts are in (or after half a second), so titles animate in their real typeface */
   var fontsIn = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   Promise.race([fontsIn, new Promise(function (r) { setTimeout(r, 500); })]).then(watchSections);
+  /* once the real typeface is in, measure again */
+  fontsIn.then(function () { fitPlan(); fitPark(); fitStickers(); });
 })();
