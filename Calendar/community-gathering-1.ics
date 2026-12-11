@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sycamore Grove Park Master Plan//Community Gathering//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:community-gathering-1-20270306@sycamore-grove-master-plan
+DTSTAMP:20261211T000000Z
+DTSTART:20270306T190000Z
+DTEND:20270306T220000Z
+SUMMARY:Community Gathering #1 · Sycamore Grove Park Master Plan
+LOCATION:Ramona Hall Community Center\, 4580 N Figueroa St\, Los Angeles\, CA 90065
+DESCRIPTION:A public gathering for knowledge sharing: what we have learned\, what we are missing\, and what the park could be.\nQuestions: sycamore@staynerarchitects.com
+END:VEVENT
+END:VCALENDAR
