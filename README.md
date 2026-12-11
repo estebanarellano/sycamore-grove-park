@@ -46,7 +46,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - **Map photo credit:** the line under the map (`map__credit`) shows the credit for the view that is open; add one for another view with `data-view-panel="current"`.
 - **New document:** add a row to the table in `#materials`, newest first (there's a commented example), and put the file in `/Documents`. Delete the "Documents will be posted here" row once the first document is added.
 - **Text changes:** change the English in `index.html` and the matching key in `translations.js` for each language.
-- **Publishing a change:** the CSS and JS links end in `?v=16`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
+- **Publishing a change:** the CSS and JS links end in `?v=17`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
 
 ## Email list (Mailchimp)
 
@@ -54,13 +54,15 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 2. In the code it shows, find `<form action="https://....list-manage.com/subscribe/post?u=...&id=..."`. Copy the address inside the quotes.
 3. Paste it into `MAILCHIMP_URL` at the top of `main.js`.
 
-The site's own form then adds people to that audience and shows the thank-you message in the page; Mailchimp's double opt-in email still applies if it is turned on.
+The site's own form then adds people to that audience and shows the thank-you message in the page; if double opt-in is turned on, the page asks people to check their email to confirm.
+
+It is set (December 11, 2026) to the team's embedded form, from the "email signup code" tab in the Website Outline doc. To change the audience, repeat the steps above with the new form's code.
 
 ## Before launch
 
 1. Delete the blocks marked `DRAFT ONLY` in `index.html`: the review-notes dialog with its floating button, and the link in the menu.
 2. Add the CircularXX `.woff2` files to `/Fonts`, uncomment the `@font-face` rules at the top of `style.css`, and remove the Google Fonts lines from the HTML files.
-3. Set `MAILCHIMP_URL` in `main.js` (see above).
+3. Check that `MAILCHIMP_URL` in `main.js` still points to the right Mailchimp audience (see above).
 4. Add the Google Analytics tag if RAP confirms (see the comment in `<head>`).
 5. Confirm the Community Gathering #1 venue, the historic photo credits and permissions, and the consultant links. Remove the Advisory Board sticker after its deadline.
 6. Have a City translator review `translations.js`.

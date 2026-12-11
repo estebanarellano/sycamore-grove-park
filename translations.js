@@ -64,7 +64,8 @@ var TRANSLATIONS = {
     email_copy: 'Copy email address',
     email_copied: 'Copied',
     email_copied_sr: 'Email address copied',
-    new_tab: 'opens in a new tab'
+    new_tab: 'opens in a new tab',
+    msg_confirm: 'Almost done: please check your email to confirm.'
   },
 
   /* ===================== ESPAÑOL ===================== */
@@ -289,7 +290,8 @@ var TRANSLATIONS = {
     email_copy: 'Copiar el correo electrónico',
     email_copied: 'Copiado',
     email_copied_sr: 'Correo electrónico copiado',
-    new_tab: 'se abre en una pestaña nueva'
+    new_tab: 'se abre en una pestaña nueva',
+    msg_confirm: 'Ya casi: revisa tu correo electrónico para confirmar.'
   },
 
   /* ===================== 粵語 (繁體中文) ===================== */
@@ -514,7 +516,8 @@ var TRANSLATIONS = {
     email_copy: '複製電郵地址',
     email_copied: '已複製',
     email_copied_sr: '已複製電郵地址',
-    new_tab: '在新分頁開啟'
+    new_tab: '在新分頁開啟',
+    msg_confirm: '差不多完成：請查看你的電郵並確認。'
   },
 
   /* ===================== 普通话 (简体中文) ===================== */
@@ -739,7 +742,8 @@ var TRANSLATIONS = {
     email_copy: '复制电子邮件地址',
     email_copied: '已复制',
     email_copied_sr: '已复制电子邮件地址',
-    new_tab: '在新标签页中打开'
+    new_tab: '在新标签页中打开',
+    msg_confirm: '快完成了：请查收电子邮件并确认。'
   }
 };
 

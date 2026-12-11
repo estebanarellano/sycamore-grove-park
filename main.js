@@ -9,8 +9,9 @@
    MAILCHIMP_URL: the address of the team's Mailchimp signup form. In Mailchimp, open
    Audience > Signup forms > Embedded form, copy the address in the form's action="..." (it looks like
    https://xxxx.us21.list-manage.com/subscribe/post?u=...&id=...) and paste it between the quotes.
-   While empty, the form shows a message and sends nothing. */
-var MAILCHIMP_URL = '';
+   While empty, the form shows a message and sends nothing. Set December 11, 2026 from the team's
+   embedded form (the "email signup code" tab in the Website Outline doc). */
+var MAILCHIMP_URL = 'https://splashthat.us20.list-manage.com/subscribe/post?u=1b1ba0f4db8dea18a1fa2e73f&id=bac0ea4cea&f_id=007e76eef0';
 
 (function () {
   'use strict';
@@ -563,7 +564,8 @@ var MAILCHIMP_URL = '';
     if (!MAILCHIMP_URL) { status.textContent = t('msg_not_connected'); return; }
     status.textContent = '…';
     mailchimp(email).then(function (r) {
-      if (r.result === 'success') { status.textContent = t('msg_thanks_signup'); signup.reset(); }
+      /* if the list asks new people to confirm by email first, Mailchimp's reply says so */
+      if (r.result === 'success') { status.textContent = t(/confirm/i.test(r.msg || '') ? 'msg_confirm' : 'msg_thanks_signup'); signup.reset(); }
       else if (/already subscribed/i.test(r.msg || '')) { status.textContent = t('msg_already'); }
       else { status.textContent = t('msg_error'); }
     }).catch(function () { status.textContent = t('msg_error'); });
