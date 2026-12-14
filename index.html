@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <script>
     /* "motion" turns on the entrance animations (see Motion in style.css) unless the device or the
        visitor's own switch asks for reduced motion. If main.js never runs, the page shows after 4 seconds. */
@@ -198,6 +198,7 @@
        or tap the value; then its color comes in and a short note opens in its own shape. Keyboard: Tab to
        a value; Enter keeps the note open; Escape closes it. The sentence and notes live in translations.js. -->
   <section class="screen screen--cream deck" id="values" aria-labelledby="values-title">
+    <a class="sec-nav sec-prev" href="#intro" aria-label="Previous section" data-i18n-aria="prev_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 16L16 2l14 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="wrap deck__wrap">
       <h2 class="deck__label" id="values-title" data-i18n="deck_label">What guides the plan</h2>
       <p class="deck__text" data-i18n-html="deck">Imagine a park shaped by <span class="tw"><button type="button" class="val val--stability" data-tip="stability" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>neighborhood</span> voices</button>,</span> <span class="tw"><button type="button" class="val val--climate" data-tip="climate" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>climate</span> resilience</button>,</span> <span class="tw"><button type="button" class="val val--access" data-tip="access" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>accessibility</span></button>,</span> <span class="tw"><button type="button" class="val val--celebration" data-tip="celebration" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>celebration</span></button></span> and <span class="tw"><button type="button" class="val val--play" data-tip="play" aria-expanded="false" aria-controls="deck-tip"><span class="nw"><span class="val__img" aria-hidden="true"></span>play</span></button>.</span></p>
@@ -205,11 +206,12 @@
       <p class="sr-only" id="deck-tip" aria-live="polite"></p>
       <div class="deck__pop" aria-hidden="true"><div class="deck__shape"><p class="deck__note"></p></div></div>
     </div>
-    <a class="sec-next" href="#park" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sec-nav sec-next" href="#park" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
   <!-- ============ THE PARK ============ -->
   <section class="screen screen--black park" id="park" aria-labelledby="park-title">
+    <a class="sec-nav sec-prev" href="#values" aria-label="Previous section" data-i18n-aria="prev_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 16L16 2l14 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="wrap park__grid">
       <div class="park__text">
         <!-- a large DRAFT mark over this text until it is approved (requested for the RAP review) -->
@@ -329,19 +331,12 @@
               <span class="album-card__meta" data-i18n="album_past_count">12 photos</span>
             </span>
           </a>
-          <a class="album-card" href="Images/album/imm-01.jpg" data-album="immemorial" data-view-panel="immemorial" hidden>
-            <img src="Images/cover-immemorial-600.jpg" width="600" height="400" alt="" loading="lazy">
-            <span class="album-card__text">
-              <span class="album-card__title" data-i18n="album_imm">See the full photo</span>
-              <span class="album-card__meta" data-i18n="album_imm_count">1 photo</span>
-            </span>
-          </a>
         </div>
       </div>
 
       <p class="park__note"><span data-i18n="timeline_note">This is a working timeline. We anticipate errors and gaps. We appreciate your engagement and encourage you to email us with any corrections or comments.</span> <a href="mailto:sycamore@staynerarchitects.com">sycamore@staynerarchitects.com</a></p>
     </div>
-    <a class="sec-next" href="#plan" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sec-nav sec-next" href="#plan" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
   <!-- ============ THE PLAN ============
@@ -351,6 +346,7 @@
        Gathering #1 opens the event window. On short screens the title moves to the left column so the box can use
        the full height; main.js makes the box's type a little smaller if it still doesn't fit. -->
   <section class="screen screen--cream plan" id="plan" aria-labelledby="plan-title">
+    <a class="sec-nav sec-prev" href="#park" aria-label="Previous section" data-i18n-aria="prev_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 16L16 2l14 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="wrap plan__grid">
       <div class="plan__head">
         <h2 class="sec-title" id="plan-title" data-i18n="sec_plan">The Plan</h2>
@@ -478,11 +474,12 @@
         </div>
       </div>
     </div>
-    <a class="sec-next" href="#involved" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sec-nav sec-next" href="#involved" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
   <!-- ============ GET INVOLVED ============ -->
   <section class="screen screen--black involved" id="involved" aria-labelledby="involved-title">
+    <a class="sec-nav sec-prev" href="#plan" aria-label="Previous section" data-i18n-aria="prev_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 16L16 2l14 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="wrap">
       <h2 class="sec-title" id="involved-title" data-i18n="sec_involved">Get Involved</h2>
       <ol class="ways">
@@ -522,11 +519,12 @@
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
-    <a class="sec-next" href="#team" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sec-nav sec-next" href="#team" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
   <!-- ============ THE TEAM ============ -->
   <section class="screen screen--cream team-screen" id="team" aria-labelledby="team-title">
+    <a class="sec-nav sec-prev" href="#involved" aria-label="Previous section" data-i18n-aria="prev_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 16L16 2l14 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="wrap team__grid">
       <div class="team__intro">
         <h2 class="sec-title" id="team-title" data-i18n="sec_team">The Team</h2>
@@ -545,11 +543,12 @@
         <p class="others" data-i18n-html="team_others">Other consultants include: <a href="https://www.miasto-us.com/">Miasto</a> (operations &amp; maintenance), <a href="https://rebeccalattaconsulting.com/">Rebecca Latta Consulting</a> (arborist), Elizabeth Brennan Strategies (community messaging) with Guadalupe Palma (meeting facilitator), Gabrielle Rocha Crowe &amp; Marcos Aguilar (environmental science, education &amp; outreach, Traditional Ecological Knowledge), Esteban Arellano (web design), Rio Asch Phoenix (photographer), ETC Institute (statistically valid community surveying), TLC Interpreting (translation), Latitude 33 (land surveying), Westside Acoustics (sound), OCMI (cost estimator).</p>
       </div>
     </div>
-    <a class="sec-next" href="#faq" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sec-nav sec-next" href="#faq" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
   <!-- ============ FAQ ============ -->
   <section class="screen screen--black faq" id="faq" aria-labelledby="faq-title">
+    <a class="sec-nav sec-prev" href="#team" aria-label="Previous section" data-i18n-aria="prev_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 16L16 2l14 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="wrap faq__grid">
       <h2 class="sec-title" id="faq-title" data-i18n="sec_faq">FAQ</h2>
       <div class="faq__list">
@@ -571,11 +570,12 @@
         </details>
       </div>
     </div>
-    <a class="sec-next" href="#materials" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sec-nav sec-next" href="#materials" aria-label="Next section" data-i18n-aria="next_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 2l14 14L30 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
   <!-- ============ PROJECT MATERIALS ============ -->
   <section class="screen screen--cream materials" id="materials" aria-labelledby="materials-title">
+    <a class="sec-nav sec-prev" href="#faq" aria-label="Previous section" data-i18n-aria="prev_section"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 16L16 2l14 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="wrap">
       <h2 class="sec-title" id="materials-title" data-i18n="sec_materials">Project Materials</h2>
       <div class="table-wrap">
@@ -602,7 +602,7 @@
         </table>
       </div>
     </div>
-    <a class="sec-next sec-next--top" href="#intro" aria-label="Back to top" data-i18n-aria="back_top"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 16L16 2l14 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sec-nav sec-next sec-next--top" href="#intro" aria-label="Back to top" data-i18n-aria="back_top"><svg viewBox="0 0 32 18" width="28" height="16" aria-hidden="true" focusable="false"><path d="M2 16L16 2l14 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
 </main>
@@ -674,24 +674,18 @@
       <h2 id="notes-title">Review notes</h2>
       <button class="close-btn" type="button" data-close>Close <span aria-hidden="true">&times;</span></button>
     </div>
-    <p>Draft 12, December 11, 2026. From the Outline&rsquo;s FINAL COMMENTS tab, the revised Website Text doc, both docs&rsquo; comments and the team&rsquo;s two sketches:</p>
+    <p>Draft 13, December 14, 2026:</p>
     <ol class="notes">
-      <li><strong>Opening</strong> follows the sketch: the name large on the left, the photo tilted on the right with two stickers, then the line alternating English and Spanish. Join the Community Advisory Board (blue) and Save the Date (orange, Community Gathering #1, Saturday, March 6, 2027, 11&nbsp;a.m.&ndash;2&nbsp;p.m.).</li>
-      <li><strong>Save the Date</strong> no longer jumps down the page. It opens a small window with the details, the address (Ramona Hall Community Center, 4580 N Figueroa St, from Ru&rsquo;s comment) and Add to calendar (Google, Outlook.com, or an .ics file for Apple, Outlook and others). The flyer can go there when it&rsquo;s ready.</li>
-      <li><strong>Advisory Board sticker</strong> becomes a link once UNB sends the Youform address.</li>
-      <li><strong>Every section</strong> ends with an arrow to the next one; the last goes back to the top.</li>
-      <li><strong>The Park:</strong> new text. &ldquo;(channelized)&rdquo; is off the Arroyo Seco label and marker 7 no longer covers it. Recent Past: item 6 reads &ldquo;North Branch Creek (channelized ~1930s)&rdquo; and the 1931 aerial has its UC Santa Barbara credit. The past album has 12 photos with the doc&rsquo;s captions and credits.</li>
-      <li><strong>The Plan</strong> follows the sketch: the phases on the left, the chosen phase in a box on the right with every description showing. Steering Committee and Community Advisory Board meetings are separate; the master plan and EIR footnotes are added; the loop arrows no longer touch the circles; Save the Date sits beside Community Gathering #1.</li>
-      <li><strong>Email address:</strong> a click copies it everywhere on the site.</li>
-      <li><strong>Email list</strong> is connected to the team&rsquo;s Mailchimp audience (from the &ldquo;email signup code&rdquo; tab), so a test sign-up adds a real subscriber. If Mailchimp asks new people to confirm by email, the page says so.</li>
-      <li><strong>Team:</strong> links to other sites open in a new tab.</li>
-      <li><strong>Still open:</strong> softer words for &ldquo;disrepair and disuse&rdquo; (Ru); &ldquo;Montecito Recreational Center&rdquo; in the text vs. &ldquo;Montecito Heights Recreation Center&rdquo; on the map; climate &ldquo;resilience&rdquo; vs. &ldquo;readiness&rdquo; (Elizabeth); captions and credits for the photos (Jackie); the Youform link; consultant links; the March 6 venue; a City translator&rsquo;s review; the CircularXX fonts.</li>
+      <li><strong>Up and down arrows</strong> on every section after the opening. On laptops and desktops they stay hidden so nothing gets squeezed, and appear when the pointer nears the top or bottom of the screen, while the page scrolls, or with the Tab key. The up arrow sits in the middle of the header bar. On phones they always show.</li>
+      <li><strong>Time Immemorial</strong> no longer has a photo card; the large circle stays.</li>
+      <li><strong>Email list:</strong> new sign-ups from this site get the team&rsquo;s Mailchimp tag (4217564, from the updated form code).</li>
+      <li><strong>Still open:</strong> the Youform link for the Advisory Board sticker; softer words for &ldquo;disrepair and disuse&rdquo;; &ldquo;Montecito Recreational Center&rdquo; vs. &ldquo;Montecito Heights Recreation Center&rdquo;; climate &ldquo;resilience&rdquo; vs. &ldquo;readiness&rdquo;; photo captions and credits; consultant links; the March 6 venue; a City translator&rsquo;s review; the CircularXX fonts.</li>
     </ol>
   </div>
 </dialog>
 <button class="review-pill" type="button" data-open="notes">Draft · Review notes</button>
 
-<script src="translations.js?v=17"></script>
-<script src="main.js?v=17"></script>
+<script src="translations.js?v=18"></script>
+<script src="main.js?v=18"></script>
 </body>
 </html>

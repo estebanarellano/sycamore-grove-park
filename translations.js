@@ -48,7 +48,6 @@ var TRANSLATIONS = {
     a_past_06: 'The frog pond',
     a_past_07: 'People sitting in a hedge planter by the tennis courts',
     a_past_08: 'North Branch Creek running through the park, before it was buried',
-    a_imm_01: 'Sycamores at Sycamore Grove, date unknown',
     album_past: 'The park in the past',
     album_park: 'The park today',
     map_immemorial: 'Time Immemorial',
@@ -213,8 +212,6 @@ var TRANSLATIONS = {
     album_past: 'El parque en el pasado',
     album_past_count: '12 fotos',
     album_past_sum: 'Fotos históricas del parque Sycamore Grove y sus alrededores, desde 1887 y a lo largo del siglo XX.',
-    album_imm: 'Ver la foto completa',
-    album_imm_count: '1 foto',
     timeline_note: 'Esta es una cronología en construcción. Anticipamos errores y vacíos. Agradecemos tu participación y te invitamos a escribirnos con cualquier corrección o comentario.',
     a_past_01: 'El ramal norte (North Fork) del Arroyo Seco, 1887. Biblioteca Pública de Los Ángeles',
     a_past_02: 'Highland Park, 1887',
@@ -224,7 +221,6 @@ var TRANSLATIONS = {
     a_past_06: 'El estanque de las ranas',
     a_past_07: 'Personas sentadas en una jardinera de setos junto a las canchas de tenis',
     a_past_08: 'El arroyo North Branch atravesando el parque, antes de ser enterrado',
-    a_imm_01: 'Sicomoros en Sycamore Grove, fecha desconocida',
     cycle_swipe: 'Desliza hacia los lados para ver las cuatro fases.',
     phases_label: 'Fases',
     ph1: 'Entender el lugar',
@@ -291,7 +287,8 @@ var TRANSLATIONS = {
     email_copied: 'Copiado',
     email_copied_sr: 'Correo electrónico copiado',
     new_tab: 'se abre en una pestaña nueva',
-    msg_confirm: 'Ya casi: revisa tu correo electrónico para confirmar.'
+    msg_confirm: 'Ya casi: revisa tu correo electrónico para confirmar.',
+    prev_section: 'Sección anterior'
   },
 
   /* ===================== 粵語 (繁體中文) ===================== */
@@ -439,8 +436,6 @@ var TRANSLATIONS = {
     album_past: '昔日的公園',
     album_past_count: '12張相片',
     album_past_sum: 'Sycamore Grove公園及周邊土地的歷史相片，由1887年至二十世紀。',
-    album_imm: '查看完整相片',
-    album_imm_count: '1張相片',
     timeline_note: '這是一份仍在整理中的時間線，難免有錯漏。感謝你的參與，歡迎電郵告訴我們任何更正或意見。',
     a_past_01: 'Arroyo Seco北支（North Fork），1887年。洛杉磯公共圖書館',
     a_past_02: 'Highland Park，1887年',
@@ -450,7 +445,6 @@ var TRANSLATIONS = {
     a_past_06: '青蛙池',
     a_past_07: '坐在網球場旁樹籬花槽的人',
     a_past_08: '被掩埋之前流經公園的North Branch溪',
-    a_imm_01: 'Sycamore Grove的梧桐樹，日期不詳',
     cycle_swipe: '左右掃動，查看全部四個階段。',
     phases_label: '階段',
     ph1: '認識這個地方',
@@ -517,7 +511,8 @@ var TRANSLATIONS = {
     email_copied: '已複製',
     email_copied_sr: '已複製電郵地址',
     new_tab: '在新分頁開啟',
-    msg_confirm: '差不多完成：請查看你的電郵並確認。'
+    msg_confirm: '差不多完成：請查看你的電郵並確認。',
+    prev_section: '上一部分'
   },
 
   /* ===================== 普通话 (简体中文) ===================== */
@@ -665,8 +660,6 @@ var TRANSLATIONS = {
     album_past: '昔日的公园',
     album_past_count: '12张照片',
     album_past_sum: 'Sycamore Grove公园及周边土地的历史照片，从1887年到二十世纪。',
-    album_imm: '查看完整照片',
-    album_imm_count: '1张照片',
     timeline_note: '这是一份仍在完善中的时间线，难免有错误和遗漏。感谢你的参与，欢迎发邮件告诉我们任何更正或意见。',
     a_past_01: 'Arroyo Seco北支（North Fork），1887年。洛杉矶公共图书馆',
     a_past_02: 'Highland Park，1887年',
@@ -676,7 +669,6 @@ var TRANSLATIONS = {
     a_past_06: '青蛙池',
     a_past_07: '坐在网球场旁树篱花坛里的人们',
     a_past_08: '被掩埋之前流经公园的North Branch溪',
-    a_imm_01: 'Sycamore Grove的梧桐树，日期不详',
     cycle_swipe: '左右滑动，查看全部四个阶段。',
     phases_label: '阶段',
     ph1: '认识这个地方',
@@ -743,7 +735,8 @@ var TRANSLATIONS = {
     email_copied: '已复制',
     email_copied_sr: '已复制电子邮件地址',
     new_tab: '在新标签页中打开',
-    msg_confirm: '快完成了：请查收电子邮件并确认。'
+    msg_confirm: '快完成了：请查收电子邮件并确认。',
+    prev_section: '上一部分'
   }
 };
 

@@ -91,14 +91,27 @@ button { cursor: pointer; }
   scroll-snap-align: start; scroll-snap-stop: always;
 }
 .screen--cream { background: var(--cream); color: var(--black); }
-/* the arrow at the bottom of each section goes to the next one (the last one goes back to the top) */
+/* Section arrows: an up arrow at the top of each section after the opening (to the one before) and a down arrow
+   at the bottom (to the next; the last one goes back to the top).
+   On large screens, where each section is one screen, they stay out of the way and take no room: they appear
+   when the pointer nears the top or bottom of the screen, while the page scrolls, or when reached with the Tab
+   key (main.js sets nav-prev / nav-next / nav-all on <html>). The up arrow sits in the middle of the header bar.
+   On phones and small windows they always show. */
 .screen { position: relative; }
-.sec-next {
-  position: absolute; left: 50%; bottom: max(2px, calc(var(--screen-pad) * .5 - 20px)); translate: -50% 0;
+.sec-nav {
+  position: absolute; left: 50%; translate: -50% 0; z-index: 3;
   display: grid; place-items: center; width: 44px; height: 44px; color: inherit;
 }
-.sec-next:hover { color: var(--green-ink); }
-.screen--black .sec-next:hover { color: var(--t-green); }
+.sec-next { bottom: max(2px, calc(var(--screen-pad) * .5 - 20px)); }
+.sec-prev { top: calc(var(--header-h) + 4px); }
+.sec-nav:hover { color: var(--green-ink); }
+.screen--black .sec-nav:hover { color: var(--t-green); }
+@media (min-width: 900px) and (min-height: 600px) {
+  .sec-nav { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  .sec-prev { top: calc((var(--header-h) - 44px) / 2); z-index: 55; color: var(--black); }   /* above the header bar */
+  .screen--black .sec-prev:hover { color: var(--green-ink); }
+  .nav-prev .sec-prev, .nav-next .sec-next, .nav-all .sec-nav, .sec-nav:focus-visible { opacity: 1; pointer-events: auto; }
+}
 .screen--black { background: var(--black); color: var(--white); }
 
 /* ---------- Type ---------- */
@@ -770,7 +783,9 @@ html.motion { scroll-behavior: smooth; }
   .park { --map-d: min(100%, 520px); }
   .park__note { max-width: none; padding-bottom: 0; }
   main > .screen { padding-bottom: 80px; }
+  main > .screen:not(.hero) { padding-top: calc(var(--header-h) + 60px); }
   .sec-next { bottom: 12px; }
+  .sec-prev { top: calc(var(--header-h) + 8px); }
   .form-status { max-width: none; }
   .map { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .park__grid > *, .map__main { min-width: 0; }

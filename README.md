@@ -22,7 +22,8 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - Only cream (RAP Sand) and black backgrounds, alternating section by section.
 - One screen per section on laptops and desktops. The page snaps from section to section. On phones it scrolls normally.
 - The opening follows the team's sketch (December 11), in the site's own type: the site's name large on the left, the photo tilted on the right with a sticker on two corners (chosen language only), then one line that alternates between the chosen language and Spanish (English when Spanish or Chinese is chosen), and an arrow down. With motion off, both lines show.
-- Every section ends with an arrow to the next one (the last goes back to the top).
+- Every section after the opening has an up arrow (to the section before) and a down arrow (to the next; the last goes back to the top). On laptops and desktops they appear only when the pointer nears the top or bottom of the screen, while the page scrolls, or with the Tab key, so they take no room; the up arrow sits in the middle of the header bar. On phones they always show.
+- Time Immemorial has the large circle and the land acknowledgment, without a photo card.
 - The values section is one centered sentence. Each value has a small park photo; words and photos stay gray until pointed at, focused or tapped, then take their color and open a short note in their own shape.
 - Stickers can be any color except red and green (the team). Join the Community Advisory Board is RAP Blue; Save the Date is RAP Dark Orange, a shade deeper so its white text is easy to read. Save the Date opens a small window with the details and Add to calendar.
 - Each map view has its own list and photo album. Photos open in a window on the page (drag it by its top bar; arrows or arrow keys move between photos).
@@ -46,7 +47,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - **Map photo credit:** the line under the map (`map__credit`) shows the credit for the view that is open; add one for another view with `data-view-panel="current"`.
 - **New document:** add a row to the table in `#materials`, newest first (there's a commented example), and put the file in `/Documents`. Delete the "Documents will be posted here" row once the first document is added.
 - **Text changes:** change the English in `index.html` and the matching key in `translations.js` for each language.
-- **Publishing a change:** the CSS and JS links end in `?v=17`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
+- **Publishing a change:** the CSS and JS links end in `?v=18`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
 
 ## Email list (Mailchimp)
 
@@ -57,6 +58,8 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 The site's own form then adds people to that audience and shows the thank-you message in the page; if double opt-in is turned on, the page asks people to check their email to confirm.
 
 It is set (December 11, 2026) to the team's embedded form, from the "email signup code" tab in the Website Outline doc. To change the audience, repeat the steps above with the new form's code.
+
+Sign-ups from this site get a Mailchimp tag so the team can find them: `MAILCHIMP_TAG` in `main.js`, the number in the hidden `tags` field of the embedded form code (December 14, 2026: `4217564`). Leave it empty for no tag.
 
 ## Before launch
 
