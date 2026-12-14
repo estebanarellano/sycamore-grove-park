@@ -12,6 +12,9 @@
    While empty, the form shows a message and sends nothing. Set December 11, 2026 from the team's
    embedded form (the "email signup code" tab in the Website Outline doc). */
 var MAILCHIMP_URL = 'https://splashthat.us20.list-manage.com/subscribe/post?u=1b1ba0f4db8dea18a1fa2e73f&id=bac0ea4cea&f_id=007e76eef0';
+/* Mailchimp tag for this website's sign-ups (the hidden "tags" field in the team's embedded form code,
+   December 14, 2026). Leave empty for no tag. */
+var MAILCHIMP_TAG = '4217564';
 
 (function () {
   'use strict';
@@ -224,6 +227,28 @@ var MAILCHIMP_URL = 'https://splashthat.us20.list-manage.com/subscribe/post?u=1b
     swap.addEventListener('mouseleave', function () { sayHold = false; });
   }
 
+  /* ---------- Section arrows: show them when they're wanted ----------
+     On large screens the up and down arrows are hidden until the pointer nears the top or bottom of the
+     screen, or the page scrolls (they stay a moment after it stops). Keyboard focus shows them too (CSS). */
+  (function () {
+    var big = window.matchMedia ? window.matchMedia('(min-width: 900px) and (min-height: 600px)') : null;
+    var root = document.documentElement, header = document.getElementById('site-header'), scrollTimer = null;
+    if (!big) return;
+    document.addEventListener('mousemove', function (e) {
+      if (!big.matches) return;
+      var top = (header ? header.offsetHeight : 72) + 40;
+      root.classList.toggle('nav-prev', e.clientY < top);
+      root.classList.toggle('nav-next', e.clientY > window.innerHeight - 120);
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { root.classList.remove('nav-prev', 'nav-next'); });
+    window.addEventListener('scroll', function () {
+      if (!big.matches) return;
+      root.classList.add('nav-all');
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () { root.classList.remove('nav-all'); }, 1400);
+    }, { passive: true });
+  })();
+
   /* ---------- Stickers: the text always fits inside its circle ----------
      Each line of text has to fit the circle's width at that height; if one doesn't (a long word, another
      language), the sticker's type gets a little smaller until every line fits. */
@@ -366,8 +391,7 @@ var MAILCHIMP_URL = 'https://splashthat.us20.list-manage.com/subscribe/post?u=1b
      To add a photo: add the file to Images/album, a caption to translations.js, and raise count here. */
   var ALBUMS = {
     park: { count: 20, path: 'Images/album/park-', caption: 'a_park_', title: 'album_park', sizes: true },
-    past: { count: 12, path: 'Images/album/past-', caption: 'a_past_', title: 'album_past' },
-    immemorial: { count: 1, path: 'Images/album/imm-', caption: 'a_imm_', title: 'map_immemorial' }
+    past: { count: 12, path: 'Images/album/past-', caption: 'a_past_', title: 'album_past' }
   };
   var win = document.getElementById('photo-win');
   var photo = { album: null, i: 0, trigger: null, moved: false };
@@ -550,7 +574,8 @@ var MAILCHIMP_URL = 'https://splashthat.us20.list-manage.com/subscribe/post?u=1b
       function cleanup() { clearTimeout(timer); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
       window[cb] = function (r) { cleanup(); resolve(r || {}); };
       s.onerror = function () { cleanup(); reject(new Error('network')); };
-      s.src = MAILCHIMP_URL.replace(/&amp;/g, '&').replace('/post?', '/post-json?') + '&EMAIL=' + encodeURIComponent(email) + '&c=' + cb;
+      s.src = MAILCHIMP_URL.replace(/&amp;/g, '&').replace('/post?', '/post-json?') + '&EMAIL=' + encodeURIComponent(email) +
+        (MAILCHIMP_TAG ? '&tags=' + encodeURIComponent(MAILCHIMP_TAG) : '') + '&c=' + cb;
       document.body.appendChild(s);
     });
   }
@@ -581,7 +606,7 @@ var MAILCHIMP_URL = 'https://splashthat.us20.list-manage.com/subscribe/post?u=1b
   var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function motionOn() { return root.classList.contains('motion'); }
   var REVEAL = [
-    ['.hero__photo', 'wipe', 250, 0], ['.sticker', 'pop', 1250, 220], ['.hero__down', '', 1900, 0], ['.sec-next', '', 900, 0],
+    ['.hero__photo', 'wipe', 250, 0], ['.sticker', 'pop', 1250, 220], ['.hero__down', '', 1900, 0],
     ['.deck__label', '', 0, 0], ['.deck__text', '', 100, 0], ['.deck__hint', '', 1000, 0],
     ['.park__text > p', '', 260, 90], ['.seg--tabs', '', 200, 0], ['.map__circle', 'zoom', 260, 0], ['.map__side', '', 420, 0],
     ['.plan__head .statement', '', 220, 0], ['.cycle__span', '', 380, 0],
