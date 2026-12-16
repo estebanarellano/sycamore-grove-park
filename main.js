@@ -390,7 +390,7 @@ var MAILCHIMP_TAG = '4217564';
      Opens over the page instead of a new tab. Drag it by its top bar; it stays open while you scroll.
      To add a photo: add the file to Images/album, a caption to translations.js, and raise count here. */
   var ALBUMS = {
-    park: { count: 20, path: 'Images/album/park-', caption: 'a_park_', title: 'album_park', sizes: true },
+    park: { count: 17, path: 'Images/album/park-', caption: 'a_park_', title: 'album_park', sizes: true },
     past: { count: 12, path: 'Images/album/past-', caption: 'a_past_', title: 'album_past' }
   };
   var win = document.getElementById('photo-win');

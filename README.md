@@ -11,7 +11,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 | `style.css` | All styles. Colors, type and spacing are set once at the top under "Tokens" |
 | `main.js` | Menu, language switch, value notes, the opening's alternating line, stickers and the Save the Date window (with Add to calendar), map views, photo window, phases, copying the email address, new tabs for links to other sites, email list, entrance motion and its switch, fitting The Park and The Plan to one screen, help for very sensitive scroll wheels |
 | `translations.js` | Spanish, Cantonese (Traditional Chinese) and Mandarin (Simplified Chinese) for every piece of text, including map labels, notes and photo captions |
-| `Images/` | Photos by Rio Asch Phoenix (the opening photo is `hero-grove-*`; the small value photos are grayscale crops in `Images/values`), historic photos (`Images/album/past-*`, `imm-*`), the team's park maps (`map-current-*`, `map-1931-*`) and the Time Immemorial photo |
+| `Images/` | Photos by Rio Asch Phoenix (the opening photo is `hero-grove-*`; the small value photos are grayscale crops in `Images/values`), historic photos (`Images/album/past-*`), the team's park maps (`map-current-*`, `map-1931-*`) and the Time Immemorial photo |
 | `Logo/rap-logo.svg` | LA Rec & Parks logo. The pages use an inline copy so it can turn white on black |
 | `Images/rposd-logo-240.png` | The funder's logo (LA County Regional Park and Open Space District), in the footer |
 | `Calendar/community-gathering-1.ics` | The calendar file behind "Add to calendar" (Apple, Outlook and others) |
@@ -38,7 +38,6 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - **Stickers (opening):** in `index.html` under STICKERS. To link the Advisory Board sticker, add `href="FORM ADDRESS" target="_blank" rel="noopener"` to it. Take it down after January 5, 2027. Sticker text shrinks a little by itself if a language's words don't fit the circle.
 - **Event window and calendar:** the window is `#event-win` near the end of `index.html`. If the date, time or place changes, change its `data-start`, `data-end` (with the -08:00 or -07:00 time-zone offset) and `data-where`; the dates in the stickers, The Plan and Get Involved (`gathering_1_*` in `translations.js`); and `Calendar/community-gathering-1.ics` (times there are in UTC). Put the flyer where the window says FLYER.
 - **Opening text:** the line is `hero_line` in `translations.js`; English is in `index.html` and, for the alternating line on other-language pages, in the `EN` block. The large name is `site_name`.
-- **DRAFT mark on The Park:** delete the `<span class="draft-mark">` in `index.html` once the text is approved.
 - **The Plan's timeline slider:** each phase button has `data-start` and `data-end` (its dates); the slider and the dates under it follow them.
 - **Values:** the sentence is `deck` in `translations.js` (English in `index.html`); each value is a `<button class="val val--KEY">`. The notes are `tip_stability`, `tip_climate`, `tip_access`, `tip_celebration` and `tip_play` (English in the `EN` block). Each note's shape is a `.pop--KEY` rule in `style.css`; its photo is `Images/values/KEY.jpg` (grayscale, 360 x 240).
 - **Motion:** what moves and when is the `REVEAL` list in `main.js`; how it moves is the Motion part of `style.css`. Everything there runs only while the page has the class `motion`.
@@ -47,7 +46,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - **Map photo credit:** the line under the map (`map__credit`) shows the credit for the view that is open; add one for another view with `data-view-panel="current"`.
 - **New document:** add a row to the table in `#materials`, newest first (there's a commented example), and put the file in `/Documents`. Delete the "Documents will be posted here" row once the first document is added.
 - **Text changes:** change the English in `index.html` and the matching key in `translations.js` for each language.
-- **Publishing a change:** the CSS and JS links end in `?v=18`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
+- **Publishing a change:** the CSS and JS links end in `?v=19`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
 
 ## Email list (Mailchimp)
 
