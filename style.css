@@ -321,14 +321,8 @@ a.sticker[href]:hover { background: var(--black); }
 .park__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(32px, 3.6vw, 64px); row-gap: 0; align-items: center; }
 .park__text p { font-size: calc(clamp(15px, min(1.12vw, 2.05vh), 18px) * var(--tf, 1)); line-height: 1.55; max-width: 34em; margin: 0 0 1em; }
 .park__text p:last-child { margin-bottom: 0; }
-/* the large DRAFT mark over the park text (for the RAP review); remove the span in index.html when approved */
 .park__text { position: relative; }
-.draft-mark {
-  position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; overflow: hidden; pointer-events: none;
-  font-size: clamp(48px, 9vw, 150px); font-weight: 800; letter-spacing: .06em; line-height: 1;
-  color: rgba(232, 167, 149, .12); -webkit-text-stroke: 2px rgba(232, 167, 149, .8);
-}
-.draft-mark > span { transform: rotate(-16deg); }
+
 
 .map { display: grid; grid-template-columns: var(--map-d) var(--side-w); gap: clamp(20px, 2.4vw, 40px); align-items: center; }
 .map__main { display: flex; flex-direction: column; align-items: center; gap: var(--park-gap); }
