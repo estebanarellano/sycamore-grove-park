@@ -26,7 +26,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - Time Immemorial has the large circle and the land acknowledgment, without a photo card.
 - The values section (on black) starts with "A master plan is a guide for the future of the park.", then one centered sentence. Each value is written in its own color with a small park photo tinted that color; pointing at, focusing or tapping a value lights it up, brings its photo up larger and opens a short note in its own shape.
 - Stickers can be any color except red and green (the team). Both are buttons with their call to action in a pill (sentence case). Join the Community Advisory Board is RAP yellow (`--rap-yellow` in `style.css`, a stand-in until we have RAP's exact value) and goes to the Youform form; Save the Date is RAP Dark Orange, a shade deeper so its white text is easy to read, and opens a small window with the details and Add to calendar.
-- The map views read Recent Past, Current, Time Immemorial; Current is in the middle and opens first. Each view has its own list and photo album. Photos open in a lightbox over the page: big arrows (or the arrow keys, or a swipe) move between photos; Close, Escape or a click outside the photo closes it.
+- The map views read Time Immemorial, Current, Recent Past; Current is in the middle and opens first. Each view has its own list and photo album. Photos open in a lightbox over the page: big arrows (or the arrow keys, or a swipe) move between photos; Close, Escape or a click outside the photo closes it.
 - The Plan follows the team's sketch: the four phases on the left; the chosen phase in a box on the right, its circle on the box's corner, its description beside a photo, and its activities as dropdowns (the name large; the description, smaller, opens under it, one at a time). The box keeps room for the longest description, so opening one never moves the page. The phase happening today opens first.
 - The team's email address copies when clicked (everywhere on the site). Links to other sites open in a new tab and say so to screen readers.
 - RAP colors; the timeline tints (green, peach, coral, plum, blue) mark the values and the kinds of events. The map uses the red from the team's map drawings.
@@ -47,7 +47,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - **Map photo credit:** the line under the map (`map__credit`) shows the credit for the view that is open; add one for another view with `data-view-panel="current"`.
 - **New document:** add a row to the table in `#materials`, newest first (there's a commented example), and put the file in `/Documents`. Delete the "Documents will be posted here" row once the first document is added.
 - **Text changes:** change the English in `index.html` and the matching key in `translations.js` for each language.
-- **Publishing a change:** the CSS and JS links end in `?v=22`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
+- **Publishing a change:** the CSS and JS links end in `?v=23`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
 
 ## Email list (Mailchimp)
 
