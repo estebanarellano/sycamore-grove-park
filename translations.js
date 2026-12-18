@@ -61,7 +61,16 @@ var TRANSLATIONS = {
     email_copied_sr: 'Email address copied',
     new_tab: 'opens in a new tab',
     msg_confirm: 'Almost done: please check your email to confirm.',
-    learn_more: 'Learn more'
+    learn_more: 'Learn more',
+    sec_intro: 'Intro',
+    sec_values: 'A Shared Vision',
+    sec_involved: 'Get Involved',
+    sec_park: 'The Park',
+    sec_plan: 'The Plan',
+    sec_team: 'The Team',
+    sec_faq: 'FAQ',
+    sec_materials: 'Project Materials',
+    back_top: 'Back to top'
   },
 
   /* ===================== ESPAÑOL ===================== */
@@ -288,7 +297,8 @@ var TRANSLATIONS = {
     alt_phase_1: 'Un pícnic en el pasto del parque Sycamore Grove: personas sentadas en círculo sobre mantas bajo los árboles.',
     alt_phase_2: 'Personas sentadas en círculo sobre el pasto, conversando alrededor de un gran mapa impreso del parque.',
     alt_phase_3: 'Un gran mapa del parque impreso en tela, extendido sobre el pasto entre mantas de pícnic.',
-    alt_phase_4: 'Sicomoros altos junto al pasto del parque hoy.'
+    alt_phase_4: 'Sicomoros altos junto al pasto del parque hoy.',
+    nav_sections: 'Secciones'
   },
 
   /* ===================== 粵語 (繁體中文) ===================== */
@@ -515,7 +525,8 @@ var TRANSLATIONS = {
     alt_phase_1: 'Sycamore Grove公園草地上的野餐：大家圍成一圈，坐在樹下的野餐墊上。',
     alt_phase_2: '大家圍坐在草地上，圍著一大幅印出來的公園地圖傾談。',
     alt_phase_3: '一大幅印在布上的公園地圖，鋪在草地上的野餐墊之間。',
-    alt_phase_4: '今日公園草地旁高大的梧桐樹。'
+    alt_phase_4: '今日公園草地旁高大的梧桐樹。',
+    nav_sections: '頁面部分'
   },
 
   /* ===================== 普通话 (简体中文) ===================== */
@@ -742,7 +753,8 @@ var TRANSLATIONS = {
     alt_phase_1: 'Sycamore Grove公园草地上的野餐：人们围成一圈，坐在树下的野餐垫上。',
     alt_phase_2: '人们围坐在草地上，围着一大幅打印出来的公园地图交谈。',
     alt_phase_3: '一大幅印在布上的公园地图，铺在草地上的野餐垫之间。',
-    alt_phase_4: '如今公园草地旁高大的梧桐树。'
+    alt_phase_4: '如今公园草地旁高大的梧桐树。',
+    nav_sections: '页面部分'
   }
 };
 
