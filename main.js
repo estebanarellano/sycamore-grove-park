@@ -112,6 +112,7 @@ var MAILCHIMP_TAG = '4217564';
     prepareMotion();
     wireEmails();
     wireExternal();
+    if (typeof updateNav === 'function') updateNav();
     fitPlan();
     fitPark();
     fitStickers();
@@ -210,6 +211,52 @@ var MAILCHIMP_TAG = '4217564';
     document.addEventListener('click', function (e) { if (deckNow && !e.target.closest('.val')) deckNotes.reset(); });
     window.addEventListener('resize', function () { if (deckNow) { fitShape(); placePop(deckNow); } });
   }
+
+  /* ---------- Section arrows ----------
+     One pair, fixed in place. As the page scrolls they point at the sections before and after the one on screen
+     (the one across the middle of the window) and take its neighbours' names. Hidden on the opening; at the end the
+     down arrow goes back to the top. Each takes the colors of the section under it. */
+  var navPrev = document.querySelector('.page-nav__prev'), navNext = document.querySelector('.page-nav__next');
+  var navSecs = [].slice.call(document.querySelectorAll('main > section[data-nav]'));
+  var navFoot = document.querySelector('.site-footer');
+  function navPoint(a, sec) {
+    a.setAttribute('href', '#' + sec.id);
+    a.querySelector('.page-nav__name').textContent = t(sec.getAttribute('data-nav'));
+  }
+  function navDark(a) {
+    var r = a.getBoundingClientRect(), y = r.top + r.height / 2, dark = false;
+    navSecs.concat(navFoot ? [navFoot] : []).forEach(function (s) {
+      var b = s.getBoundingClientRect();
+      if (b.top <= y && b.bottom > y) dark = s === navFoot || s.classList.contains('screen--black');
+    });
+    a.classList.toggle('on-dark', dark);
+  }
+  function updateNav() {
+    if (!navPrev || !navNext || !navSecs.length) return;
+    var mid = window.innerHeight / 2, cur = 0;
+    navSecs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid + 1) cur = i; });
+    var last = navSecs.length - 1, pastEnd = navSecs[last].getBoundingClientRect().bottom <= mid;
+    var onIntro = cur === 0 && !pastEnd;
+    navPrev.hidden = navNext.hidden = onIntro;
+    if (onIntro) return;
+    navPoint(navPrev, navSecs[pastEnd ? last : cur - 1]);
+    var toTop = pastEnd || cur === last;
+    if (toTop) {
+      navNext.setAttribute('href', '#' + navSecs[0].id);
+      navNext.querySelector('.page-nav__name').textContent = t('back_top');
+    } else navPoint(navNext, navSecs[cur + 1]);
+    navNext.querySelector('.page-nav__sr').hidden = toTop;
+    navNext.classList.toggle('is-top', toTop);
+    navNext.classList.toggle('is-open', navSecs[cur].id === 'values' && !pastEnd);
+    navDark(navPrev); navDark(navNext);
+  }
+  var navTick = false;
+  window.addEventListener('scroll', function () {
+    if (navTick) return; navTick = true;
+    requestAnimationFrame(function () { navTick = false; updateNav(); });
+  }, { passive: true });
+  window.addEventListener('resize', updateNav);
+  updateNav();
 
   /* ---------- Stickers: the text always fits inside its circle ----------
      Each line of text has to fit the circle's width at that height; if one doesn't (a long word, another
@@ -578,7 +625,7 @@ var MAILCHIMP_TAG = '4217564';
   function motionOn() { return root.classList.contains('motion'); }
   var REVEAL = [
     ['.hero__where', '', 500, 0], ['.hero__photo', 'wipe', 250, 0], ['.hero .sticker', 'pop', 1250, 220], ['.hero__more', '', 1700, 0],
-    ['.deck__lead', '', 0, 0], ['.deck__text', '', 160, 0], ['.deck__hint', '', 1000, 0], ['.sec-nav--open', '', 1200, 0],
+    ['.deck__lead', '', 0, 0], ['.deck__text', '', 160, 0], ['.deck__hint', '', 1000, 0],
     ['.park__text > p', '', 260, 90], ['.seg--tabs', '', 200, 0], ['.map__circle', 'zoom', 260, 0], ['.map__side', '', 420, 0],
     ['.plan__head .statement', '', 220, 0], ['.cycle__span', '', 380, 0],
     ['.cycle__row > *', 'zoom', 420, 70], ['.phase-panels', '', 700, 0], ['.plan__foot', '', 820, 0],
