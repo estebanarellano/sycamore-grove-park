@@ -1,9 +1,9 @@
 /* Sycamore Grove Park & Ramona Hall Master Plan: page behavior.
    No libraries. The page reads fine without this file; it adds the menu, language switching,
-   the value notes, the opening's alternating line, the stickers and the Save the Date window (with
-   Add to calendar), the map views, the photo window, the phases, copying the email address, new tabs for
-   links to other sites, the email list, the entrance motion (and its switch), fitting the larger sections
-   to one screen, and help for very sensitive scroll wheels. */
+   the value notes, the stickers and the Save the Date window (with Add to calendar), the map views, the
+   photo lightbox, the phases and their dropdowns, copying the email address, new tabs for links to other
+   sites, the email list, the entrance motion (and its switch), fitting the larger sections to one screen,
+   and help for very sensitive scroll wheels. */
 
 /* ---------- Settings ----------
    MAILCHIMP_URL: the address of the team's Mailchimp signup form. In Mailchimp, open
@@ -22,7 +22,7 @@ var MAILCHIMP_TAG = '4217564';
   var LANG = 'EN';
   var T = window.TRANSLATIONS || { EN: {} };
   function t(key) { return (T[LANG] && T[LANG][key]) || (T.EN && T.EN[key]) || ''; }
-  /* the opening's second language: Spanish on the English page, English on every other page */
+  /* the opening's second language ("Learn more / Más información"): Spanish on the English page, English on every other page */
   function secondLang() { return LANG === 'EN' ? 'ES' : 'EN'; }
   function htmlLang(code) { return (window.LANGS && LANGS[code] && LANGS[code].html) || 'en'; }
 
@@ -110,7 +110,6 @@ var MAILCHIMP_TAG = '4217564';
     if (deckNotes) deckNotes.reset();
     renderPhoto();
     prepareMotion();
-    if (typeof sayReset === 'function') sayReset();
     wireEmails();
     wireExternal();
     fitPlan();
@@ -212,50 +211,18 @@ var MAILCHIMP_TAG = '4217564';
     window.addEventListener('resize', function () { if (deckNow) { fitShape(); placePop(deckNow); } });
   }
 
-  /* ---------- Opening: the large line takes turns between the two languages every 5 seconds ----------
-     Pauses while pointed at, and stops when motion is off (then both lines show, one under the other). */
-  var says = [].slice.call(document.querySelectorAll('.hero__say')), sayAt = 0, sayHold = false;
-  function sayShow(i) { sayAt = i; says.forEach(function (el, k) { el.classList.toggle('is-on', k === i); }); }
-  function sayReset() { sayShow(0); }
-  if (says.length > 1) {
-    setInterval(function () {
-      if (sayHold || document.hidden || !motionOn()) return;
-      sayShow((sayAt + 1) % says.length);
-    }, 5000);
-    var swap = document.querySelector('.hero__swap');
-    swap.addEventListener('mouseenter', function () { sayHold = true; });
-    swap.addEventListener('mouseleave', function () { sayHold = false; });
-  }
-
-  /* ---------- Section arrows: show them when they're wanted ----------
-     On large screens the up and down arrows are hidden until the pointer nears the top or bottom of the
-     screen, or the page scrolls (they stay a moment after it stops). Keyboard focus shows them too (CSS). */
-  (function () {
-    var big = window.matchMedia ? window.matchMedia('(min-width: 900px) and (min-height: 600px)') : null;
-    var root = document.documentElement, header = document.getElementById('site-header'), scrollTimer = null;
-    if (!big) return;
-    document.addEventListener('mousemove', function (e) {
-      if (!big.matches) return;
-      var top = (header ? header.offsetHeight : 72) + 40;
-      root.classList.toggle('nav-prev', e.clientY < top);
-      root.classList.toggle('nav-next', e.clientY > window.innerHeight - 120);
-    }, { passive: true });
-    document.documentElement.addEventListener('mouseleave', function () { root.classList.remove('nav-prev', 'nav-next'); });
-    window.addEventListener('scroll', function () {
-      if (!big.matches) return;
-      root.classList.add('nav-all');
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () { root.classList.remove('nav-all'); }, 1400);
-    }, { passive: true });
-  })();
-
   /* ---------- Stickers: the text always fits inside its circle ----------
      Each line of text has to fit the circle's width at that height; if one doesn't (a long word, another
      language), the sticker's type gets a little smaller until every line fits. */
   function stickerFits(st) {
     var c = st.getBoundingClientRect(), cx = c.left + c.width / 2, cy = c.top + c.height / 2, r = c.width / 2;
-    var range = document.createRange(); range.selectNodeContents(st);
-    var lines = range.getClientRects();
+    /* the lines of visible text (not the hidden words for screen readers) */
+    var lines = [], walk = document.createTreeWalker(st, NodeFilter.SHOW_TEXT), range = document.createRange();
+    while (walk.nextNode()) {
+      if (walk.currentNode.parentNode.closest('.sr-only')) continue;
+      range.selectNodeContents(walk.currentNode);
+      [].push.apply(lines, range.getClientRects());
+    }
     for (var i = 0; i < lines.length; i++) {
       var ln = lines[i]; if (!ln.width) continue;
       var dy = Math.max(Math.abs(ln.top - cy), Math.abs(ln.bottom - cy));
@@ -358,7 +325,7 @@ var MAILCHIMP_TAG = '4217564';
       a.rel = 'noopener';
       var note = a.querySelector('.ext-sr');
       if (!note) {
-        a.insertAdjacentHTML('beforeend', '<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only ext-sr"></span>');
+        (a.querySelector('.sticker__cta') || a).insertAdjacentHTML('beforeend', '<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only ext-sr"></span>');
         note = a.querySelector('.ext-sr');
       }
       note.textContent = ' (' + t('new_tab') + ')';
@@ -386,88 +353,62 @@ var MAILCHIMP_TAG = '4217564';
     });
   }
 
-  /* ---------- Photo window ----------
-     Opens over the page instead of a new tab. Drag it by its top bar; it stays open while you scroll.
-     To add a photo: add the file to Images/album, a caption to translations.js, and raise count here. */
+  /* ---------- Photo lightbox ----------
+     Covers the page (the team, December 18: simpler than the old movable window). The arrows, the keyboard's left
+     and right arrow keys or a swipe go through the photos; Close, Escape or a click outside the photo closes it, and
+     the keyboard goes back to the album link. To add a photo: add the file to Images/album, a caption to
+     translations.js, and raise count here. */
   var ALBUMS = {
     park: { count: 17, path: 'Images/album/park-', caption: 'a_park_', title: 'album_park', sizes: true },
     past: { count: 12, path: 'Images/album/past-', caption: 'a_past_', title: 'album_past' }
   };
-  var win = document.getElementById('photo-win');
-  var photo = { album: null, i: 0, trigger: null, moved: false };
+  var box = document.getElementById('lightbox');
+  var photo = { album: null, i: 0, trigger: null };
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function renderPhoto() {
-    if (!win || win.hidden || !photo.album) return;
+    if (!box || !box.open || !photo.album) return;
     var a = ALBUMS[photo.album], n = pad(photo.i + 1);
-    var img = win.querySelector('.photo-win__stage img');
-    if (a.sizes) {
-      img.srcset = a.path + n + '-600.jpg 600w, ' + a.path + n + '.jpg 1200w';
-      img.sizes = '(max-width: 600px) 94vw, 560px';
-      img.src = a.path + n + '-600.jpg';
-    } else {
-      img.removeAttribute('srcset'); img.removeAttribute('sizes');
-      img.src = a.path + n + '.jpg';
-    }
-    win.classList.toggle('is-single', a.count < 2);
-    win.querySelector('.photo-win__name').textContent = t(a.title);
-    win.querySelector('.photo-win__count').textContent = a.count > 1 ? (photo.i + 1) + ' / ' + a.count : '';
-    win.querySelector('.photo-win__cap').textContent = t(a.caption + n);
-    if (a.count > 1) { var next = new Image(); next.src = a.path + pad((photo.i + 1) % a.count + 1) + (a.sizes ? '-600.jpg' : '.jpg'); }
+    var img = box.querySelector('.lightbox__fig img');
+    img.removeAttribute('srcset'); img.removeAttribute('sizes');
+    img.src = a.path + n + '.jpg';
+    box.classList.toggle('is-single', a.count < 2);
+    box.querySelector('.lightbox__name').textContent = t(a.title);
+    box.querySelector('.lightbox__count').textContent = a.count > 1 ? (photo.i + 1) + ' / ' + a.count : '';
+    box.querySelector('.lightbox__cap').textContent = t(a.caption + n);
+    if (a.count > 1) { var next = new Image(); next.src = a.path + pad((photo.i + 1) % a.count + 1) + '.jpg'; }
   }
   function stepPhoto(d) { var c = ALBUMS[photo.album].count; photo.i = (photo.i + d + c) % c; renderPhoto(); }
-  function placeWin(x, y) {
-    var w = win.offsetWidth, h = win.offsetHeight;
-    var maxX = Math.max(8, window.innerWidth - w - 8), maxY = Math.max(8, window.innerHeight - h - 8);
-    win.style.left = Math.min(Math.max(8, x), maxX) + 'px';
-    win.style.top = Math.min(Math.max(8, y), maxY) + 'px';
-  }
   function openPhotos(album, trigger) {
-    if (!win || !ALBUMS[album]) return false;
-    var reopen = !win.hidden && photo.album === album;
-    photo.album = album; photo.trigger = trigger;
-    if (!reopen) photo.i = 0;
-    win.hidden = false;
+    if (!box || !ALBUMS[album] || typeof box.showModal !== 'function') return false;
+    photo.album = album; photo.trigger = trigger; photo.i = 0;
+    box.showModal();
     renderPhoto();
-    if (!photo.moved) placeWin((window.innerWidth - win.offsetWidth) / 2, Math.max(80, (window.innerHeight - win.offsetHeight) / 2));
-    win.querySelector(ALBUMS[album].count > 1 ? '[data-photo="next"]' : '[data-photo="close"]').focus({ preventScroll: true });
+    box.querySelector(ALBUMS[album].count > 1 ? '[data-photo="next"]' : '[data-photo="close"]').focus({ preventScroll: true });
     return true;
-  }
-  function closePhotos() {
-    if (!win || win.hidden) return;
-    win.hidden = true;
-    if (photo.trigger) photo.trigger.focus({ preventScroll: true });
   }
   document.querySelectorAll('[data-album]').forEach(function (a) {
     a.addEventListener('click', function (e) { if (openPhotos(a.getAttribute('data-album'), a)) e.preventDefault(); });
   });
-  if (win) {
-    win.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-photo]'); if (!b) return;
-      var act = b.getAttribute('data-photo');
-      if (act === 'prev') stepPhoto(-1); else if (act === 'next') stepPhoto(1); else closePhotos();
+  if (box) {
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-photo]');
+      if (b) {
+        var act = b.getAttribute('data-photo');
+        if (act === 'prev') stepPhoto(-1); else if (act === 'next') stepPhoto(1); else box.close();
+        return;
+      }
+      /* a click anywhere but the photo, its caption and the buttons closes it */
+      if (!e.target.closest('.lightbox__fig img, .lightbox__cap, .lightbox__title')) box.close();
     });
-    win.addEventListener('keydown', function (e) {
+    box.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') { stepPhoto(-1); e.preventDefault(); }
       else if (e.key === 'ArrowRight') { stepPhoto(1); e.preventDefault(); }
-      else if (e.key === 'Escape') { closePhotos(); e.preventDefault(); }
     });
-    /* drag by the top bar */
-    var bar = win.querySelector('.photo-win__bar'), drag = null;
-    bar.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('button') || e.button > 0) return;
-      var r = win.getBoundingClientRect();
-      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
-      bar.setPointerCapture(e.pointerId); win.classList.add('is-dragging'); e.preventDefault();
-    });
-    bar.addEventListener('pointermove', function (e) { if (drag) { placeWin(e.clientX - drag.dx, e.clientY - drag.dy); photo.moved = true; } });
-    function endDrag() { drag = null; win.classList.remove('is-dragging'); }
-    bar.addEventListener('pointerup', endDrag);
-    bar.addEventListener('pointercancel', endDrag);
+    box.addEventListener('close', function () { if (photo.trigger) photo.trigger.focus({ preventScroll: true }); });
     /* swipe on touch screens */
-    var stage = win.querySelector('.photo-win__stage'), sx = null;
+    var stage = box.querySelector('.lightbox__stage'), sx = null;
     stage.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') sx = e.clientX; });
     stage.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 40 && ALBUMS[photo.album].count > 1) stepPhoto(e.clientX < sx ? 1 : -1); sx = null; });
-    window.addEventListener('resize', function () { if (!win.hidden) placeWin(win.offsetLeft, win.offsetTop); });
   }
 
   /* ---------- Dates ----------
@@ -524,6 +465,30 @@ var MAILCHIMP_TAG = '4217564';
       selectPhase(tabs[(j + tabs.length) % tabs.length], true);
     });
   });
+  /* Activities are dropdowns (<details>): opening one closes the others in its phase (browsers that know the
+     name attribute do this themselves). On large screens each list keeps room for its longest description, so
+     opening one never changes the box's height or moves the page. */
+  var actLists = [].slice.call(document.querySelectorAll('.acts'));
+  actLists.forEach(function (list) {
+    list.addEventListener('toggle', function (e) {
+      if (!e.target.open) return;
+      list.querySelectorAll('details[open]').forEach(function (d) { if (d !== e.target) d.open = false; });
+    }, true);
+  });
+  function reserveActs(on) {
+    actLists.forEach(function (list) {
+      list.style.minHeight = '';
+      if (!on) return;
+      var shut = list.querySelectorAll('details'), wasOpen = list.querySelector('details[open]'), most = 0;
+      shut.forEach(function (d) { d.open = false; });
+      var closedH = list.offsetHeight;
+      shut.forEach(function (d) {
+        var li = d.parentNode, h0 = li.offsetHeight; d.open = true; most = Math.max(most, li.offsetHeight - h0); d.open = false;
+      });
+      if (wasOpen) wasOpen.open = true;
+      list.style.minHeight = (closedH + most) + 'px';
+    });
+  }
   /* On large screens the section is one screen tall. The box's type starts a little larger and gets smaller,
      step by step, until the tallest phase (which sets the box's height) fits, in the chosen language. */
   var planSec = document.getElementById('plan');
@@ -532,12 +497,14 @@ var MAILCHIMP_TAG = '4217564';
     if (!planSec) return;
     var pf = 1;
     planSec.style.setProperty('--pf', pf);
-    if (!snapSize || !snapSize.matches) return;
+    if (!snapSize || !snapSize.matches) { reserveActs(false); return; }
     pf = 1.12;   /* start a little larger; big screens have the room */
     planSec.style.setProperty('--pf', pf);
+    reserveActs(true);
     while (planSec.getBoundingClientRect().height > window.innerHeight + 0.5 && pf > 0.85) {
       pf = Math.max(0.85, Math.round((pf - 0.03) * 100) / 100);
       planSec.style.setProperty('--pf', pf);
+      reserveActs(true);
     }
   }
   /* The Park, the same way: its text gets a little smaller first, then the map. */
@@ -551,8 +518,12 @@ var MAILCHIMP_TAG = '4217564';
     var text = parkSec.querySelector('.park__text'), map = parkSec.querySelector('.map');
     function tall() { return parkSec.getBoundingClientRect().height > window.innerHeight + 0.5; }
     function textLonger() { return text.offsetHeight >= map.offsetHeight; }
-    while (tall() && textLonger() && tf > 0.86) { tf = Math.round((tf - 0.02) * 100) / 100; parkSec.style.setProperty('--tf', tf); }
-    while (tall() && !textLonger() && mf > 0.8) { mf = Math.round((mf - 0.02) * 100) / 100; parkSec.style.setProperty('--mf', mf); }
+    /* each step shrinks whichever column is the taller one (text, or the map with its list and album) */
+    while (tall()) {
+      if ((textLonger() || mf <= 0.8) && tf > 0.86) { tf = Math.round((tf - 0.02) * 100) / 100; parkSec.style.setProperty('--tf', tf); }
+      else if (mf > 0.8) { mf = Math.round((mf - 0.02) * 100) / 100; parkSec.style.setProperty('--mf', mf); }
+      else break;
+    }
   }
   var fitTimer = null;
   window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(function () { fitPlan(); fitPark(); fitStickers(); }, 120); });
@@ -598,16 +569,16 @@ var MAILCHIMP_TAG = '4217564';
 
   /* ---------- Motion ----------
      Sections ease in as they arrive: titles word by word, then their text and pictures, each a little after
-     the one before. This follows the device's "reduce motion" setting; the "Reduce motion" switch in the menu
-     and footer overrides it (and is remembered), and also stops Save the Date from switching languages.
+     the one before. This follows the device's "reduce motion" setting; the "Reduce motion" switch (in the header
+     bar, the menu and the footer) overrides it and is remembered.
      To change what moves, edit REVEAL: [what, how, first delay in ms, extra delay for each next one].
      How: '' rises in, 'zoom' grows in, 'wipe' opens upward (the photo), 'pop' pops (Save the Date). */
   var root = document.documentElement;
   var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function motionOn() { return root.classList.contains('motion'); }
   var REVEAL = [
-    ['.hero__photo', 'wipe', 250, 0], ['.sticker', 'pop', 1250, 220], ['.hero__down', '', 1900, 0],
-    ['.deck__label', '', 0, 0], ['.deck__text', '', 100, 0], ['.deck__hint', '', 1000, 0],
+    ['.hero__where', '', 500, 0], ['.hero__photo', 'wipe', 250, 0], ['.hero .sticker', 'pop', 1250, 220], ['.hero__more', '', 1700, 0],
+    ['.deck__lead', '', 0, 0], ['.deck__text', '', 160, 0], ['.deck__hint', '', 1000, 0], ['.sec-nav--open', '', 1200, 0],
     ['.park__text > p', '', 260, 90], ['.seg--tabs', '', 200, 0], ['.map__circle', 'zoom', 260, 0], ['.map__side', '', 420, 0],
     ['.plan__head .statement', '', 220, 0], ['.cycle__span', '', 380, 0],
     ['.cycle__row > *', 'zoom', 420, 70], ['.phase-panels', '', 700, 0], ['.plan__foot', '', 820, 0],
@@ -615,7 +586,7 @@ var MAILCHIMP_TAG = '4217564';
     ['.team__lead', '', 220, 0], ['.team__contact', '', 320, 0], ['.firms > li', '', 260, 45], ['.others', '', 600, 0],
     ['.faq__list > details', '', 220, 60], ['.table-wrap', '', 240, 0]
   ];
-  var TITLES = [['.hero__title', 0], ['.hero__say', 900], ['.sec-title', 0]];
+  var TITLES = [['.hero__title', 0], ['.sec-title', 0]];
   REVEAL.forEach(function (r) {
     document.querySelectorAll(r[0]).forEach(function (el, i) {
       el.setAttribute('data-rv', r[1]);
