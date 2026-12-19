@@ -36,7 +36,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 ## Updating
 
 - **Phases (The Plan):** each phase circle carries the dates it covers (`data-from`, `data-to`, as `YYYY-MM-DD`); the one that includes today opens first. Each activity is `<li class="act act--KIND">` holding a `<details name="acts-N">` (N is the phase number, so only one opens at a time): its `<summary>` has the number and the name, and the description (`act__text`) follows; KIND sets the color (`gather`, `meeting`, `doc`, `eir`, `final`, `sessions`, `survey`, `review`). The numbers (01, 02...) are typed in each item. Each phase's photo is `Images/plan/phase-N.jpg` (800 px wide, 4:3) and `phase-N-480.jpg`, with its alt text `alt_phase_N`. On laptops main.js makes the box's type a little smaller if the tallest phase wouldn't fit one screen.
-- **Stickers (opening):** in `index.html` under STICKERS. The Advisory Board sticker links to the Youform form; take it down after January 11, 2027. Sticker text shrinks a little by itself when a line would not fit its circle.
+- **Stickers (opening):** in `index.html` under STICKERS. The Advisory Board sticker links to the Youform form; take it down after January 10, 2027. Sticker text shrinks a little by itself when a line would not fit its circle.
 - **Event window and calendar:** the window is `#event-win` near the end of `index.html`. If the date, time or place changes, change its `data-start`, `data-end` (with the -08:00 or -07:00 time-zone offset) and `data-where`; the dates in the stickers, The Plan and Get Involved (`gathering_1_*` in `translations.js`); and `Calendar/community-gathering-1.ics` (times there are in UTC). Put the flyer where the window says FLYER.
 - **Opening text:** "Learn more" is `learn_more` in `translations.js` (English in `index.html`, and in the `EN` block for the second line on other-language pages); "in Northeast Los Angeles" is `ne_la`. The large name is `site_name`.
 - **The Plan's timeline slider:** each phase button has `data-start` and `data-end` (its dates); the slider and the dates under it follow them.
@@ -47,7 +47,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - **Map photo credit:** the line under the map (`map__credit`) shows the credit for the view that is open; add one for another view with `data-view-panel="current"`.
 - **New document:** add a row to the table in `#materials`, newest first (there's a commented example), and put the file in `/Documents`. Delete the "Documents will be posted here" row once the first document is added.
 - **Text changes:** change the English in `index.html` and the matching key in `translations.js` for each language.
-- **Publishing a change:** the CSS and JS links end in `?v=23`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
+- **Publishing a change:** the CSS and JS links end in `?v=24`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
 
 ## Email list (Mailchimp)
 
