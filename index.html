@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
   <script>
     /* "motion" turns on the entrance animations (see Motion in style.css) unless the device or the
        visitor's own switch asks for reduced motion. If main.js never runs, the page shows after 4 seconds. */
@@ -141,7 +141,6 @@
     </ol>
     <p class="menu__contact"><span data-i18n="contact_label">Questions or comments?</span> <a href="mailto:sycamore@staynerarchitects.com">sycamore@staynerarchitects.com</a></p>
     <p class="menu__motion"><button type="button" class="motion-switch" role="switch" aria-checked="false"><span class="motion-switch__track" aria-hidden="true"></span><span data-i18n="motion_reduce">Reduce motion</span></button></p>
-    <!-- DRAFT ONLY --><p><button class="menu__review" type="button" data-open="notes" data-close>Draft review notes</button></p>
   </div>
 </dialog>
 
@@ -704,31 +703,7 @@
   </div>
 </dialog>
 
-<!-- DRAFT ONLY: review notes. Delete this block, the button below, and the link in the menu before launch. -->
-<dialog class="sheet sheet--notes" id="notes" aria-labelledby="notes-title">
-  <div class="sheet__inner">
-    <div class="sheet__top">
-      <h2 id="notes-title">Review notes</h2>
-      <button class="close-btn" type="button" data-close>Close <span aria-hidden="true">&times;</span></button>
-    </div>
-    <p>Draft 15, December 18, 2026, from the 12/18 feedback and the revised Website Text doc:</p>
-    <ol class="notes">
-      <li><strong>Order:</strong> Get Involved now comes right after the values. To keep cream and black taking turns, the values are on black, and Get Involved, the Team, FAQ and Materials swapped colors.</li>
-      <li><strong>Section arrows:</strong> one pair that stays in place as the page scrolls: up just under the header bar, down at the bottom. Pointing at one (or tabbing to it) opens it into a button with the name of the section it goes to, which changes as you scroll. Below the values it always reads Get Involved.</li>
-      <li><strong>Header</strong>, in order: Reduce motion, Get Involved (was Join Us), language, Menu.</li>
-      <li><strong>Opening:</strong> &ldquo;in Northeast Los Angeles&rdquo; under the name (it goes to the map); &ldquo;Learn more / M&aacute;s informaci&oacute;n&rdquo; above the arrow, standing still. Both stickers are larger and have their call to action in a pill; the Advisory Board one is yellow (a stand-in until we have RAP&rsquo;s exact yellow) and goes to the Youform form (deadline January 10, 2027).</li>
-      <li><strong>Values:</strong> &ldquo;What guides the plan&rdquo; is gone; &ldquo;A master plan is a guide for the future of the park.&rdquo; sits above &ldquo;Together we can create a shared vision shaped by&hellip;&rdquo;. Each value has its own color; its photo comes up larger when pointed at.</li>
-      <li><strong>The Park:</strong> the views read Time Immemorial, Current, Recent Past, with Current open first. The albums have larger pictures with the words under them, and open in a simple lightbox (big photo, arrows, Close). &ldquo;Arroyo Seco&rsquo;s North Branch Creek&rdquo; throughout; Time Immemorial&rsquo;s new first sentence.</li>
-      <li><strong>The Plan:</strong> Understanding the Place lists Community Gathering #1 and Research &amp; Analysis only. Each phase has a photo (Rio Asch Phoenix; Designing Together, Document Production and Environmental Review are stand-ins to swap). Activities are dropdowns: the name large, the description smaller, one open at a time.</li>
-      <li><strong>The Team:</strong> links added for ETC Institute, Latitude 33 and OCMI (their company sites; to confirm with each).</li>
-      <li><strong>Font:</strong> the site is set up for CircularXX everywhere, but RAP&rsquo;s files are desktop fonts; the website needs Lineto&rsquo;s web font files (a web license). Figtree stands in until then.</li>
-      <li><strong>Waiting on:</strong> RAP&rsquo;s yellow; the web font files; links for the other consultants (and Utopias Studio); a City translator&rsquo;s review.</li>
-    </ol>
-  </div>
-</dialog>
-<button class="review-pill" type="button" data-open="notes">Draft · Review notes</button>
-
-<script src="translations.js?v=24"></script>
-<script src="main.js?v=24"></script>
+<script src="translations.js?v=25"></script>
+<script src="main.js?v=25"></script>
 </body>
 </html>

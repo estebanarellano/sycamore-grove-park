@@ -229,7 +229,6 @@ button { cursor: pointer; }
 .menu__list a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .menu__contact { margin-top: auto; padding-top: 40px; font-size: 16px; }
 .menu__motion { margin: 14px 0 0; }
-.menu__review { margin-top: 12px; padding: 0; border: 0; background: none; font-size: 15px; text-decoration: underline; text-underline-offset: .18em; }
 
 /* ---------- Opening ----------
    From the team's sketches, in the site's own type: the name large on the left with "in Northeast Los Angeles" (a
@@ -742,20 +741,7 @@ details[open] .plus { transform: rotate(45deg); }
 .ext { display: inline-block; margin-left: .15em; font-size: .85em; text-decoration: none; }
 
 /* ---------- Dialog sheets ---------- */
-.sheet { width: min(640px, calc(100% - 24px)); max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: 18px; background: var(--white); color: var(--black); }
-.sheet::backdrop { background: rgba(0, 0, 0, .6); }
-.sheet__inner { padding: 22px 26px 28px; }
-.sheet__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
-.sheet__top h2 { font-size: 28px; letter-spacing: -.015em; }
-.notes { padding-left: 1.2em; }
-.notes li { margin-bottom: 12px; font-size: 16px; line-height: 1.5; }
 
-.review-pill {
-  position: fixed; right: 16px; bottom: 16px; z-index: 40; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px;
-  background: var(--black); color: var(--white); font-size: 13px; font-weight: 500; box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 6px 20px -6px rgba(0,0,0,.5);
-  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
-}
-.past-hero .review-pill, .no-io .review-pill { opacity: 1; visibility: visible; }
 
 /* ---------- Motion ----------
    Runs only while <html> has the class "motion". The small script in the page head adds it unless the device
@@ -881,7 +867,6 @@ html.motion { scroll-behavior: smooth; }
   .page-nav__btn { left: auto; right: 14px; translate: none; }
   .page-nav__prev { top: auto; bottom: 64px; }
   .page-nav__next { bottom: 14px; }
-  .review-pill { right: auto; left: 14px; }   /* draft only: keep it clear of the arrows */
   .sticker--mini { right: -8px; }
   .act:has(.sticker--mini) summary, .act:has(.sticker--mini) .act__text { margin-right: calc(var(--st) - 8px); }
   .phase-panel__top { grid-template-columns: minmax(0, 1fr); }
@@ -948,6 +933,6 @@ html.motion { scroll-behavior: smooth; }
 }
 
 @media print {
-  .site-header, .review-pill { display: none; }
+  .site-header { display: none; }
   .screen { min-height: 0; }
 }
