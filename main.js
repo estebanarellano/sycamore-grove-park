@@ -26,17 +26,7 @@ var MAILCHIMP_TAG = '4217564';
   function secondLang() { return LANG === 'EN' ? 'ES' : 'EN'; }
   function htmlLang(code) { return (window.LANGS && LANGS[code] && LANGS[code].html) || 'en'; }
 
-  /* ---------- Review-notes button shows once the opening has scrolled past (draft only) ---------- */
-  var intro = document.getElementById('intro');
-  if (intro && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      document.body.classList.toggle('past-hero', !entries[0].isIntersecting);
-    }, { threshold: 0.2 }).observe(intro);
-  } else {
-    document.body.classList.add('no-io');
-  }
-
-  /* ---------- Dialogs: menu, review notes ---------- */
+  /* ---------- Dialogs: the menu ---------- */
   function openDialog(d) { if (!d) return; if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }
   function closeDialog(d) { if (!d) return; if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); }
   document.querySelectorAll('dialog').forEach(function (d) {

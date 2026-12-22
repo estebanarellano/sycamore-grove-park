@@ -47,7 +47,7 @@ A single scrolling page plus two photo-album pages, in plain HTML, CSS and JavaS
 - **Map photo credit:** the line under the map (`map__credit`) shows the credit for the view that is open; add one for another view with `data-view-panel="current"`.
 - **New document:** add a row to the table in `#materials`, newest first (there's a commented example), and put the file in `/Documents`. Delete the "Documents will be posted here" row once the first document is added.
 - **Text changes:** change the English in `index.html` and the matching key in `translations.js` for each language.
-- **Publishing a change:** the CSS and JS links end in `?v=24`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
+- **Publishing a change:** the CSS and JS links end in `?v=25`. Raise the number in all three HTML files whenever `style.css`, `main.js` or `translations.js` change, so browsers fetch the new files instead of reusing saved ones.
 
 ## Email list (Mailchimp)
 
@@ -75,9 +75,8 @@ The layout has been checked with CircularXX (on a desktop copy, locally only): e
 
 ## Before launch
 
-1. Delete the blocks marked `DRAFT ONLY` in `index.html`: the review-notes dialog with its floating button, and the link in the menu.
-2. Fonts: see Fonts below. Then remove the Google Fonts lines from the HTML files.
-3. Check that `MAILCHIMP_URL` in `main.js` still points to the right Mailchimp audience (see above).
-4. Add the Google Analytics tag if RAP confirms (see the comment in `<head>`).
-5. Confirm the Community Gathering #1 venue, the historic photo credits and permissions, and the consultant links. Remove the Advisory Board sticker after its deadline.
-6. Have a City translator review `translations.js`.
+1. Fonts: see Fonts below. Then remove the Google Fonts lines from the HTML files.
+2. Check that `MAILCHIMP_URL` in `main.js` still points to the right Mailchimp audience (see above).
+3. Add the Google Analytics tag if RAP confirms (see the comment in `<head>`).
+4. Confirm the Community Gathering #1 venue, the historic photo credits and permissions, and the consultant links. Remove the Advisory Board sticker after its deadline.
+5. Have a City translator review `translations.js`.
